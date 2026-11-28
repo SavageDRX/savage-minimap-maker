@@ -14,6 +14,9 @@ Make and edit minimaps (`mapname_overhead.jpg`) for **Savage DRX** maps, right i
 - **Icons:** redstone and gold mines, autominers, flags, trees, bridges, waterfalls, sawmills, infirmaries, Grimm's walls, creatures and more. You can also upload your own icons.
 - **Export:** download `mapname_overhead.jpg`, ready to drop next to your map.
 - **Make a playable map:** draw a layout, place mines and flags, and download a real `.s2z` for the Savage editor.
+- **Props (beta):** place any of the 505 props from the map editor in X-ray, with a turning 3D preview. Optional snapping against cliffs or to other props. They go into your map with **Update my map**.
+- **Photo mode:** walk round your map in 3D as it looks in the game (textures, fog, lighting, grass, props and tunnels). Press **3D** next to Mirror.
+- **Pictures:** upload a PNG or JPEG (such as an old minimap) to add icons and a title on top.
 - **Your work is kept:** it autosaves in your browser and reopens your last project. Save project files to carry on later.
 
 ## Using your minimap in the game
@@ -35,4 +38,4 @@ Everything runs in your browser. Map files, pictures and projects never leave yo
 
 ## Running it yourself
 
-It's a single file. Download `index.html` and open it in Chrome, Edge or Firefox, or host it on any web server.
+Host the whole folder on any web server (GitHub Pages works). `index.html` on its own still works for minimaps, but the 3D previews and photo mode need the `props` and `drx3d` folders next to it, and browsers only load those from a web address, not straight from your disk.
