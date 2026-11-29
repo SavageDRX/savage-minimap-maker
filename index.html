@@ -235,7 +235,7 @@ a.proj:hover{background:var(--panel2)}
 .apptheme.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
 .apptheme i{width:20px;height:20px;border-radius:50%;border:1px solid rgba(128,128,128,.45);flex:0 0 20px}
 .apptheme i b{flex:1}
-#propBrowser{display:none;position:fixed;inset:0;z-index:62;background:rgba(0,0,0,.55);align-items:center;justify-content:center}
+#propBrowser{display:none;position:fixed;inset:0;z-index:66;background:rgba(0,0,0,.55);align-items:center;justify-content:center}
 #propBrowser.open{display:flex}
 #propBrowser .pbp{width:min(1040px,96vw);height:min(660px,92vh);display:grid;grid-template-columns:210px 1fr 300px;grid-template-rows:auto 1fr;background:var(--panel);border:1px solid var(--accent);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.5);overflow:hidden}
 #propBrowser .pbh{grid-column:1/-1;display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
@@ -271,7 +271,26 @@ a.proj:hover{background:var(--panel2)}
 #phTip{display:none;position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:min(620px,92vw);background:rgba(20,16,12,.9);border:1px solid var(--accent);color:var(--text);font-size:13px;line-height:1.5;padding:12px 14px;border-radius:11px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
 #phTip.on{display:block}
 #phTip .btn{display:block;margin-top:9px}
-#phNote{flex:1;background:rgba(20,16,12,.78);color:var(--text);font-size:12.5px;padding:7px 12px;border-radius:9px;pointer-events:none!important}
+#phTips{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);max-width:min(900px,calc(100vw - 24px));display:flex;align-items:center;gap:6px;background:rgba(20,16,12,.8);color:var(--text);font-size:12.5px;padding:7px 8px 7px 12px;border-radius:9px;z-index:2}
+#phTips.off,#phTipsOpen{display:none}
+#phTips.off~#phTipsOpen{display:block;position:absolute;left:12px;bottom:14px;z-index:2}
+#phTipsX{background:none;border:0;color:var(--mute);font-size:17px;line-height:1;cursor:pointer;padding:0 4px}#phTipsX:hover{color:var(--text)}
+#syncModal{z-index:70!important}
+#upList{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:8px 0 2px;font-size:12px;color:var(--mute)}
+#upList[hidden]{display:none}
+#upList .uph{font-weight:600;color:var(--text)}
+#upList .upf{display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#upList .upf i{font-style:normal;color:var(--mute);font-size:11px}
+#upList .upf.bad{opacity:.65;text-decoration:line-through}
+#upList .upf.bad i{text-decoration:none}
+#upList .upx{background:none;border:0;color:var(--mute);font-size:15px;cursor:pointer;padding:0 4px;margin-left:auto}#upList .upx:hover{color:var(--text)}
+#photoMode .ph-bar .btn:disabled{opacity:.45;cursor:default}
+#phMM.on,#phMiniBtn.on{border-color:var(--accent);color:var(--accent2)}
+#phMini{display:none;position:absolute;right:12px;bottom:14px;z-index:3;padding:5px;background:rgba(20,16,12,.85);border:1px solid rgba(255,255,255,.12);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+#phMini.on{display:block}
+#photoMode.mini #phTips{left:12px;transform:none;max-width:calc(100vw - 290px)}
+#phMiniCv{display:block;width:240px;height:240px;border-radius:6px;cursor:crosshair}
+#phMiniX{position:absolute;top:6px;right:8px;background:rgba(0,0,0,.55);border:0;border-radius:6px;color:#eee;font-size:15px;line-height:1;padding:2px 6px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -363,7 +382,9 @@ a.proj:hover{background:var(--panel2)}
     <button class="btn primary" id="pbPlace" style="margin-top:auto">Place it on the map</button></div>
 </div></div>
 <div id="photoMode" role="dialog" aria-label="Photo mode"><canvas id="phView"></canvas>
-  <div class="ph-bar"><span id="phNote"></span><button class="btn" id="phFog" title="Turn the map's fog off to see further (F)" style="display:none">Fog: on</button><button class="btn" id="phShot" title="Save this view as a picture">Save picture</button><button class="btn primary" id="phClose">Back to the map (Esc)</button></div>
+  <div class="ph-bar"><button class="btn" id="phAdd" title="Add a prop from the map editor's list where you're looking" style="display:none">+ Add prop</button><button class="btn" id="phUndo" title="Undo (Ctrl+Z)" aria-label="Undo" style="display:none">&#8630; Undo</button><button class="btn" id="phRedo" title="Redo (Ctrl+Y or Ctrl+Shift+Z)" aria-label="Redo" style="display:none">&#8631; Redo</button><button class="btn" id="phMM" title="Off: changes you make in 3D only change the map, not the minimap picture. On: things that have a minimap icon (trees, NPCs, mines, buildings…) move, turn, appear or disappear on the minimap too. Props without an icon never go on it" style="display:none">Update minimap: off</button><span style="flex:1"></span><button class="btn" id="phMiniBtn" title="Show the minimap with where you are and which way you're looking (M). Click the minimap to jump there" style="display:none">&#128506; Minimap</button><button class="btn" id="phFog" title="Turn the map's fog off to see further (F)" style="display:none">Fog: on</button><button class="btn" id="phSaveMap" title="Write the changes you've made (moved, added, turned, resized or removed objects) into a copy of your map" style="display:none">&#128190; Save map changes</button><button class="btn" id="phShot" title="Save this view as a picture">Save picture</button><button class="btn primary" id="phClose">Back to the map (Esc)</button></div>
+  <div id="phMini"><canvas id="phMiniCv" width="240" height="240"></canvas><button id="phMiniX" title="Hide the minimap" aria-label="Hide the minimap">&times;</button></div>
+  <div id="phTips"><span id="phNote"></span><button id="phTipsX" title="Hide the tips" aria-label="Hide the tips">&times;</button></div><button class="btn" id="phTipsOpen" title="Show the tips">? Tips</button>
   <div id="phTip"><b>This is the simple view.</b> To see the detailed version, with the game's real textures, lighting, fog, grass and buildings, download your map first. Photo mode then shows it the way it will look in the game.<button class="btn primary" id="phTipBtn">Download playable map</button></div></div>
 <div class="wrap">
   <!-- LEFT: preview + edit tools -->
@@ -448,7 +469,7 @@ a.proj:hover{background:var(--panel2)}
     </div>
     <div class="summary" id="summary"><div class="summary-h">Map summary</div><div class="summary-g" id="summaryGrid"></div></div>
     <div id="checks" class="checksbox"></div>
-    <div class="statusrow"><div class="status" id="status">No map yet — start a new map, or upload one of yours (<b>.s2z</b>) to make its minimap.</div><button class="btn resetmini" id="resetStatus" title="Reset everything back to the start (asks first)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/></svg>Reset all</button></div>
+    <div class="statusrow"><button class="btn" id="ownPicBtn" style="display:none;padding:3px 9px;font-size:12px;white-space:nowrap" title="Switch between the map's own minimap picture and drawing a new one from the map"></button><div class="status" id="status">No map yet — start a new map, or upload one of yours (<b>.s2z</b>) to make its minimap.</div><button class="btn resetmini" id="resetStatus" title="Reset everything back to the start (asks first)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/></svg>Reset all</button></div>
   </div>
 
   <!-- RIGHT: the sketch layout + more options -->
@@ -459,6 +480,7 @@ a.proj:hover{background:var(--panel2)}
       <button class="btn primary" id="quickGenBtn" title="Random map: make a new random map straight away (click again for another)">&#127922;</button>
       <label class="btn primary" id="drop" for="file" data-help-id="upload" title="Open a Savage .s2z map, a picture (PNG/JPEG) to add icons to, or a saved .json project. You can also drop a file anywhere on the page.">&#11014; Upload map…<input type="file" id="file" accept=".s2z,.zip,.json,.png,.bmp,.jpg,.jpeg" multiple hidden></label>
       <span data-help="blank"></span></div>
+    <div id="upList" hidden></div>
 
     <div class="row">
       <label class="t">Terrain</label>
@@ -558,8 +580,8 @@ a.proj:hover{background:var(--panel2)}
       <div class="ctl two"><label>File name</label><input type="text" data-k="name" id="fileNameBox" placeholder="Uses the map's name"></div>
       <div class="btns">
         <button class="btn primary" id="expJpg">Download overhead .jpg</button>
-        <button class="btn" id="expPng">.png</button>
         <button class="btn" id="expProj">Save project</button>
+        <button class="btn" id="expBoth" title="The overhead .jpg and the project together in one .zip, plus your updated .s2z map if you uploaded one and changed it">Both (.zip)</button>
       </div>
       <p class="hint">What each button gives you <span data-help="exports"></span></p>
     </details>
@@ -608,7 +630,7 @@ a.proj:hover{background:var(--panel2)}
 (function () {
   'use strict';
   const TILE = 100,
-    EXT = 36,
+    EXT = 1,
     MODEL_SCALE = 0.390625; // Savage model units -> world units (fit from how modular walls/fences join)                       // tiles of flat skirt drawn past the map edge
 
   /* ---------- small math ---------- */
@@ -996,6 +1018,7 @@ void main(){ vec2 t=vW.xy/${TILE}.; ivec2 i=ivec2(floor(t)); vec2 f=fract(t);
         sh = new Float32Array(GW * GH);
       const cl = (v, a, b) => (v < a ? a : v > b ? b : v);
       const H0 = (x, y) => hm[cl(y, 0, H - 1) * W + cl(x, 0, W - 1)];
+      let hMin = Infinity; for (let q = 0; q < W * H; q++) if (hm[q] < hMin) hMin = hm[q];
       for (let j = 0; j < GH; j++)
         for (let i = 0; i < GW; i++) {
           const x = i - EXT,
@@ -1004,9 +1027,9 @@ void main(){ vec2 t=vW.xy/${TILE}.; ivec2 i=ivec2(floor(t)); vec2 f=fract(t);
           const out = Math.max(0, -x, -y, x - (W - 1), y - (H - 1));
           const ox = out > 0 ? (x < 0 ? x * 1.0 : x > W - 1 ? W - 1 + (x - (W - 1)) * 1.0 : x) : x,
             oy = out > 0 ? (y < 0 ? y : y > H - 1 ? y : y) : y;
-          pos[k * 3] = ox * TILE;
-          pos[k * 3 + 1] = oy * TILE;
-          pos[k * 3 + 2] = H0(x, y) + Math.min(out * out * 6, 420) * (0.6 + 0.4 * Math.sin(x * 0.7 + y * 0.45));
+          pos[k * 3] = cl(ox, 0, W - 1) * TILE;
+          pos[k * 3 + 1] = cl(oy, 0, H - 1) * TILE;
+          pos[k * 3 + 2] = out > 0 ? hMin - 400 : H0(x, y);   // the map ends at its real edge: a clean cut down, no extra land around it
           const dx = (H0(x + 1, y) - H0(x - 1, y)) / (2 * TILE),
             dy = (H0(x, y + 1) - H0(x, y - 1)) / (2 * TILE);
           const l = Math.hypot(dx, dy, 1);
@@ -1175,6 +1198,11 @@ void main(){ vec2 t=vW.xy/${TILE}.; ivec2 i=ivec2(floor(t)); vec2 f=fract(t);
       gl.bindVertexArray(null);
       let layer = (d.tex || []).findIndex(k => /rock|cliff|canyon|mountain|stone/.test(k || ''));
       this.tun = { vao, count: I.length, layer: Math.max(0, layer) };
+    }
+    setInstances(nm, arr) {   // move/turn things of one kind without rebuilding everything
+      const e = this.real3d.find(r => r.nm === nm); if (!e) return false; const gl = this.gl;
+      for (const g of e.m.groups) { gl.bindBuffer(gl.ARRAY_BUFFER, g.ib); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.DYNAMIC_DRAW); }
+      e.n = arr.length / 10; return true;
     }
     inTunnel(x, y, z, m = 0) {
       for (const [ax, ay, az, bx, by, bz, r] of this.caps || []) {
@@ -1461,7 +1489,7 @@ void main(){ vec2 t=vW.xy/${TILE}.; ivec2 i=ivec2(floor(t)); vec2 f=fract(t);
           gl.bindBuffer(gl.ARRAY_BUFFER, g.ib);
           gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW);
         }
-        this.real3d.push({ m, n: arr.length / 10 });
+        this.real3d.push({ m, n: arr.length / 10, nm });
       }
     }
     hAt(x, y) {
@@ -1975,15 +2003,26 @@ const THEMES = [
  {name:'Shoreline', terStyle:'sand',terCol:'#cdb27a',bgStyle:'canvas',bgCol:'#1d4b78',lineCol:'#e9dcb0',lw:0,edge:30,hillT:35,hillB:10,glow:16,vig:30,ledge:'soft'},
  {name:'Swamp',     terStyle:'grass',terCol:'#4d5a2a', bgStyle:'water',bgCol:'#2c4a46', lineCol:'#0b120c',lw:2.5,edge:45,hillT:55,hillB:20},
 ];
+function groundTheme(c){ if(!c) return null;   // style from the ground's colour: grey, sandy, autumn, dark or bright green…
+  const [r,g,b]=c.map(v=>clamp(v/255,0,1)), mx=Math.max(r,g,b), mn=Math.min(r,g,b), v=mx, s=mx?(mx-mn)/mx:0;
+  let h=0; if(mx>mn){ h=mx===r?((g-b)/(mx-mn))%6:mx===g?(b-r)/(mx-mn)+2:(r-g)/(mx-mn)+4; h*=60; if(h<0) h+=360; }
+  if(s<.25) return v>.6?'Snow':'Stone';
+  if(h<60) return v>.62?'Wheat':h<42?'Autumn':'Moss';
+  if(h>110) return 'Swamp';
+  if(v<.2) return 'Jungle';
+  if(v>.45) return 'Meadow';
+  return 'Grassland'; }
+// average colour of each of the game's terrain textures, so a loaded map's style can follow its real ground colour
+const TEX_AVG={"tiledgrassroads2_ng_m_azg_botleft":"3d3c15","pavement_ng_pavement12":"55514b","tiledgrassroads2_ng_m_azg_road_topright":"363b12","tiledgrassroads_nm_ng_handgrassroadside":"363911","_bump_512_grass_grassydirtya":"515621","wheat2_m_azw_pine_topleft_corner":"7e642d","wheat2_ng_m_azw_topmid":"614d24","mossgrass_mossgrass_1":"282d18","pavement_ng_pavement10":"483c28","_bump_1024_nograss_ng_water_bed_1_dark":"1e3237","mossgrass_mossgrass_double_right":"2b2e1b","_bump_512_nograss_ng_rockfaceb":"868986","mossgrass_mossgrass_dirt":"3e352b","_bump_1024_nograss_ng_rockg":"654938","grass_grass_1":"4c5522","_bump_512_nograss_ng_rocka":"595b61","wheat2_ng_m_azw_midright":"634f25","_bump_512_nograss_ng_dirt1red":"75553a","western_ng_sandrockwall":"886746","tiledgrassroads2_ng_m_azg_midright":"4c3f1c","wheat_nm_ng_wheatrightroadblend":"5b4824","tiledgrassroads_nm_ng_leftroadblend":"4d3f1e","western_ng_dirt2":"7a6a57","tiledgrassroads_nm_ng_handgrassroadbrcorner":"343910","_bump_512_grass_snowb":"bec1c7","tiledgrassroads_nm_ng_handgrasstshapeleft":"393912","tiledgrassroads_nm_ng_trcornersm":"483b1a","pavement_ng_pavement3":"5e542a","pavement_ng_pavement11":"5f5441","tiledgrassroads2_ng_m_azg_road_topblend":"544320","snow_nm_ng_snow_dirt":"574d3f","tiledgrassroads_nm_ng_brcornersm":"4d3d1d","_bump_1024_nograss_ng_lava_dark":"23130d","wheat_nm_ng_wheatroadtshapeleft":"725f2d","_bump_1024_grass_snowd":"98b6cb","grass_grass_2":"5d6e40","wheat_nm_ng_wheatscornerur":"52401f","_bump_1024_nograss_ng_rockc":"645f5b","tiledgrassroads_nm_ng_handgrasstshaperight":"3a3a13","tropical_tropicalgrass_512x512":"306023","mossgrass_mossgrass_3":"272d17","tiledgrassroads_nm_ng_dirttrcorner":"3e3a15","_bump_1024_nograss_ng_rockd":"686a63","_bump_1024_grass_grassf":"a59f67","mossgrass_mossgrass_double_top":"2a2e1a","western_ng_riverbed":"6a6a61","canyon_wall_ng_sandstone_yella":"867c54","pavement_ng_pavement8":"796646","wheat_nm_ng_wheatroadside":"837035","_bump_1024_grass_grassj":"87813e","tiledgrassroads2_ng_m_azg_road_leftblend":"544320","tiledgrassroads_nm_ng_cross":"423a17","snow_snow_cliff":"b6b1ae","mossgrass_mossgrass_basic":"242d14","wheat2_ng_m_azw_botright":"837032","tiledgrassroads2_ng_m_azg_botright":"373c13","wheat_nm_ng_wheatllcorner":"826f33","_bump_512_grass_deadleavesc":"b58644","aztec_ng_mossy_cliff":"3c3e1c","_bump_1024_grass_grassg":"79895f","wheat2_ng_m_azw_road_topleft":"857233","wheat2_ng_m_azw_botmid":"655126","wheat2_ng_m_azw_topright_corner":"5a4621","_bump_1024_nograss_ng_groundc":"8f816c","_bump_512_grass_grassyrocky":"4c5630","_bump_1024_grass_grasswheata":"ab8d37","tiledgrassroads_nm_ng_dirtleftedge":"4a3b1b","tiledgrassroads_nm_ng_tlcornersm":"4d3c1c","pavement_ng_pavement5":"3c3220","_bump_1024_nograss_ng_rockb":"6f6a66","tiledgrassroads2_ng_m_az_pine":"7c622d","tiledgrassroads2_ng_m_azg_road_botblend":"51411e","tiledgrassroads2_ng_m_azg_topmid":"4d3f1c","wheat2_m_azw_pine_botright_corner":"7e642d","_bump_512_grass_grassydirtyb":"554731","wheat_nm_ng_wheatdark":"654722","tiledgrassroads_nm_ng_wheat":"817133","western_ng_linedstone":"a8884b","_bump_1024_nograss_ng_lava_hot":"500b05","mossgrass_mossgrass_double_left":"2b2e1b","wheat_nm_ng_wheatroad":"847236","_bump_512_grass_grassa":"606d35","wheat2_ng_m_azw_topleft":"6b5828","tiledgrassroads2_ng_m_azg_road_botleft":"333a11","wheat2_ng_m_azw_midleft":"5f4b23","_bump_512_nograss_ng_acracked_dark":"1f1a16","western_ng_dirt":"706456","pavement_ng_pavement7":"585546","snow_snow3_1":"a3afbe","snow_finesnow_test":"eaeceb","_bump_512_nograss_ng_lightdirt":"d0caac","wheat2_m_azw_pine_botright":"968038","tiledgrassroads_nm_ng_wheatbright":"c0aa58","wheat_nm_ng_wheateftroadblend":"544220","snow_roughsnow1":"a2a5a8","tiledgrassroads2_ng_m_azg_topleft_corner":"53411e","wheat2_m_azw_pine_midleft":"81682f","tiledgrassroads_nm_ng_dirtbr":"373911","wheat_nm_ng_wheatbmiddle":"614e25","samurai_grass":"1e2e04","tiledgrassroads_ng_dirt":"503d1e","tiledgrassroads_nm_ng_dirtbl":"3d3a15","tiledgrassroads2_ng_m_moss_stone":"222a10","wheat_nm_wheatbright":"af9a46","canyon_wall_ng_sandstone_rocks":"a49278","wheat_nm_ng_wheatrmiddle":"5c4a23","tiledgrassroads2_ng_m_azg_topright":"3d3b15","snow_snow1_1":"a4aeb8","aztec_ng_aztec_dirt":"523f1f","wheat_nm_ng_wheatroadtshape":"74612e","_bump_512_grass_deadleavesa":"836d52","wheat2_m_azw_pine_midright":"836a30","wheat2_ng_m_azw_botright_corner":"594521","_bump_1024_nograss_ng_rockf":"888477","wheat2_ng_m_azw_topright":"75622c","tiledgrassroads_nm_ng_stoneroad":"717465","_bump_1024_nograss_ng_roadbrick":"7d7265","wheat2_ng_m_azw_topleft_corner":"594521","tropical_tropicalgrass":"2b3e24","_bump_512_nograss_ng_lriverbed":"7b7062","wheat2_m_azw_pine_wheat":"7c622d","tiledgrassroads2_ng_m_azg_road_leftright":"373b12","tropical_ng_tropicalsand":"847e72","tiledgrassroads2_ng_m_azg_road_rightblend":"52431f","_bump_512_nograss_ng_rockfacea":"656763","pavement_ng_pavement9":"4b483b","tiledgrassroads2_ng_m_azg_topright_corner":"503f1d","tiledgrassroads_nm_ng_broadblend":"4b3c1c","tiledgrassroads2_ng_m_azg_botright_corner":"53411e","samurai_ng_dirt2":"655033","wheat_nm_ng_wheatroadblcorner":"877436","wheat_nm_ng_wheatscornerbr":"523f1f","wheat2_m_azw_pine_topright_corner":"7e652d","wheat_nm_ng_wheatroadcross":"6c5a2c","mossgrass_mossgrass_2":"2b2d1b","wheat_nm_ng_wheatlmiddle":"5d4b24","_bump_1024_nograss_ng_groundb":"957d66","wheat2_m_azw_pine_topmid":"82692f","_bump_1024_nograss_ng_mossy_stone":"77756e","canyon_wall_ng_sandstone_veins2_rocks":"98714f","snow_snow":"bcbfc6","_bump_512_grass_grassgreen":"6f8423","tiledgrassroads_nm_ng_handgrassroadtrcorner":"34390f","wheat_nm_ng_wheaturcorner":"8f7b38","_bump_512_nograss_ng_mountainrock_ultimate":"63594d","wheat_nm_ng_wheatroadtshaperight":"786631","canyon_wall_ng_sandstone_veins_rocks":"98714f","tiledgrassroads2_ng_m_azg_xsection":"453d18","wheat_nm_ng_wheatlrcorner":"6f5c2b","snow_snow2_1":"aab6c4","tiledgrassroads_handgrass2":"273807","_bump_1024_nograss_ng_rocke":"6d6c68","wheat2_ng_m_azw_botleft_corner":"5a4621","wheat2_m_azw_pine_botleft":"907935","tiledgrassroads_nm_ng_dirttlcorner":"433b17","_bump_512_grass_grassypaved":"313729","tiledgrassroads2_ng_m_azg_road_leftt":"3b3c14","wheat2_ng_m_azw_road_topt":"79662e","_bump_512_grass_deadleavesb":"a5734c","tiledgrassroads_nm_ng_dirttop":"483c1a","tiledgrassroads_nm_ng_handgrasstshape":"3b3a13","tiledgrassroads2_m_azg_grass":"243a0a","wheat2_ng_m_azw_road_updown":"847133","_bump_512_nograss_ng_mountainrock_gray":"737268","western_ng_scortched_earth":"454545","samurai_grass2":"233105","wheat_nm_ng_wheatumiddle":"604e25","tiledgrassroads_nm_ng_handgrassroadtlcorner":"32380f","wheat2_m_azw_wheat":"ac9a44","aztec_ng_mountain_rocks":"474a43","wheat2_ng_m_azw_road_botright":"867433","tiledgrassroads_nm_ng_toproadblend":"4e3f1e","_bump_1024_nograss_ng_road":"76796f","_bump_512_grass_snowa":"bfc4d9","wheat2_m_azw_pine_topright":"8e7734","_bump_1024_grass_grassc":"9ba351","wheat_nm_ng_wheatroadtlcorner":"847135","grass_wheat":"b59d62","wheat2_ng_m_azw_road_botleft":"897634","wheat_nm_ng_wheatroadbrcorner":"867336","aztec_aztec_grass":"375b1b","_bump_512_nograss_ng_acracked_earth":"6f5d44","wheat_nm_ng_wheatroadtrcorner":"847134","grass_grass_4":"868551","tiledgrassroads2_ng_m_gr_dirt":"574220","tropical_ng_tropicalsand_512x512":"ba9e70","wheat2_m_azw_pine_botleft_corner":"7e642d","tiledgrassroads_nm_ng_handgrassroad":"363910","wheat2_ng_m_azw_road_botblend":"5c4822","wheat_nm_ng_wheatroadtshapeupsidedown":"776531","_bump_1024_nograss_ng_acracked_light":"6f6249","_bump_1024_grass_grassk":"a08f5b","wheat_nm_ng_wheatscornerul":"52401f","_bump_512_grass_grasswheatb":"837b3d","tiledgrassroads_nm_ng_dirtright":"483c1a","wheat2_ng_m_azw_botleft":"78652d","_bump_512_nograss_ng_sandb":"e28c51","tiledgrassroads_nm_ng_handgrasstshapeupsidedown":"3a3a13","tiledgrassroads_nm_ng_orientationcheck":"dfedd4","wheat_nm_ng_wheatscornerbl":"52401f","wheat2_m_azw_pine_botmid":"856c31","_bump_1024_nograss_ng_grounda":"91806a","wheat2_ng_m_azw_road_topright":"857233","wheat2_ng_m_azw_road_leftblend":"5f4b24","tiledgrassroads_nm_moss_grass":"213508","_bump_1024_nograss_ng_dirt2brown":"7b7166","grass_grass_3":"5a6221","_bump_512_nograss_ng_mountainrock_orange":"7f694f","_bump_1024_nograss_ng_lpebbles":"7f8182","tiledgrassroads2_ng_m_azg_midleft":"4f401d","tiledgrassroads2_ng_m_azg_road_topleft":"353b11","mossgrass_mossgrass_double_bottom":"2b2e1b","_bump_1024_grass_grasswheatc":"7e654e","tiledgrassroads_nm_ng_blcornersm":"4c3c1c","tiledgrassroads2_ng_m_azg_road_updown":"383c13","tiledgrassroads2_ng_m_azg_botleft_corner":"51401d","pavement_ng_pavement2":"595244","tiledgrassroads_nm_ng_handgrassroadlrcorner":"33380f","tiledgrassroads_nm_ng_rightroadblend":"4d3f1e","tiledgrassroads2_ng_m_azg_road_botright":"343b11","tiledgrassroads2_ng_m_azg_botmid":"4c401c","wheat2_ng_m_azw_road_bott":"77642c","tiledgrassroads2_ng_m_azg_topleft":"453d18","_bump_1024_grass_grasse":"a19858","wheat_nm_ng_wheatulcorner":"836f33","_bump_512_nograss_ng_mountainrock_salmon":"7a6159","pavement_ng_pavement6":"463d2a","_bump_512_grass_grassb":"505e19","pavement_ng_pavement4":"44443e","wheat2_m_azw_pine_topleft":"897132","canyon_wall_ng_canyon_rocks":"7f623e","wheat2_ng_m_azw_road_leftright":"847133","tiledgrassroads_nm_ng_dirtbottom":"473b1a","pavement_ng_pavement1":"332c1c","_bump_1024_grass_grassi":"6e913c","tiledgrassroads2_ng_m_azg_road_topt":"3c3c15","_bump_1024_nograss_ng_gravel":"a49480"};
 const SHDREF_THEME = {snow:'Snow',tropical:'Desert',western:'Meadow',wheat:'Moss',wheat2:'Wheat',aztec:'Red clay',mossgrass:'Jungle',pavement:'Stone',samurai:'Jungle',canyon_wall:'Grassland',grass:'Grassland',tiledgrassroads:'Grassland',tiledgrassroads2:'Grassland'};
 
 /* ---------------- State ---------------- */
 const S = {
   terStyle:'grass',terCol:'#5b6a1b',bgStyle:'rock',bgCol:'#604b2e',lineCol:'#0b0905',lw:3,edge:45,hillT:55,hillB:70,
   detail:100,vig:25,seed:7,water:false,wl:8,waterCol:'#2f5d7a',
-  ledge:false,detect:'game',capHigh:true,thr:40,invert:false,grow:0,maxSlope:45,glow:7,smooth:4,rough:25,clean:400,isz:20,
+  ledge:false,detect:'game',capHigh:true,thr:59,invert:false,grow:0,maxSlope:45,glow:7,smooth:4,rough:25,clean:400,isz:20,
   wallH:900,wallSlope:false,caveRad:140,occl:true,scnProps:true,scnTex:true,scnNpc:true,scnDense:'1',scnLook:'auto',mdlTree:'birch_tree',mdlDark:'oak_tree',mdlPine:'pinetree',title:'',credit:'',font:'Cinzel',tpos:'tc',cpos:'br',tsz:30,tx:R/2,ty:40,cx:R-80,cy:R-20,tcol:'#f3ead2',tline:'#120d06',name:'',
-  cats:{},treeStyle:'auto',treeAmt:100,hideOut:true,merge:true,syncOn:false
+  cats:{},treeStyle:'auto',treeAmt:45,hideOut:true,merge:false,syncOn:false
 };
 let themeIdx = 0;
 let map = null;           // {name,W,H,hm:Float32Array(W*H) normalised & flipped, objs:[], terrainFolders}
@@ -2220,7 +2259,9 @@ function pbPick(n){ pbSel=n; for(const b of $$('.pb-item')) b.classList.toggle('
   const b=d.bb, sz=[b[3]-b[0],b[4]-b[1],b[5]-b[2]].map(v=>Math.round(v));
   $('#pbName').textContent=n; $('#pbInfo').innerHTML=`${d.cat}<br>${sz[0]} × ${sz[1]} wide, ${sz[2]} tall${d.lo!==1||d.hi!==1?`<br>Editor size ${d.lo===d.hi?d.lo:d.lo+' to '+d.hi}`:''}`;
   if(!pbSpin) pbSpin=propSpinner($('#pbView')); pbSpin.show(n); }
-function pbPlace(n){ n=n||pbSel; if(!n) return; closePropBrowser(); noteRecent(n); refreshPick(); buildPalette(); choosePlace('prop:'+n); if(!S.xray) toggleXray(); toast(`Click the map to place ${n}`); }
+function pbPlace(n){ n=n||pbSel; if(!n) return;
+  if(PH.on&&PH.real&&PR.R){ closePropBrowser(); noteRecent(n); refreshPick(); buildPalette(); phAddProp(n); return; }
+  closePropBrowser(); noteRecent(n); refreshPick(); buildPalette(); choosePlace('prop:'+n); if(!S.xray) toggleXray(); toast(`Click the map to place ${n}`); }
 
 // a turning 3D view on a canvas (used by the browser and the pop-out); drag to turn it yourself
 function propSpinner(cv){
@@ -2308,7 +2349,7 @@ function phClearView(focusIc){   // turn the camera until nothing big stands bet
 function phDraw(){ if(!PH.on||!PH.r) return; const c=PH.cam, cp=Math.cos(c.pitch), eye=[c.tx-Math.cos(c.yaw)*cp*c.dist, c.ty-Math.sin(c.yaw)*cp*c.dist, c.tz+Math.sin(c.pitch)*c.dist];
   const g=PH.hAt?PH.hAt(eye[0],eye[1])+60:0; if(eye[2]<g) eye[2]=g;
   PH.r.draw(PH.items||[],{fov:1.0,eye,at:[c.tx,c.ty,c.tz],near:Math.max(4,c.dist*.01),far:PH.ter.WS*2.5},{bg:[.74,.79,.86,1],extra:PH.ground?[PH.ground]:[]}); }
-function closePhoto(){ setTimeout(()=>{ if(popSpin) popSpin.kick(); if(pbSpin) pbSpin.kick(); },0); $('#phTip').classList.remove('on'); $('#phFog').style.display='none'; $('#photoMode').classList.remove('open'); PH.on=false; PH.real=false; const c2=$('#phView2'); if(c2) c2.style.display='none'; $('#phView').style.display=''; }
+function closePhoto(){ $('#phAdd').style.display='none'; $('#phSaveMap').style.display='none'; $('#phUndo').style.display=$('#phRedo').style.display=$('#phMM').style.display=$('#phMiniBtn').style.display='none'; $('#phMini').classList.remove('on'); $('#photoMode').classList.remove('mini'); if(PR){ PR.sel=null; } { const ps=document.getElementById('phSel'); if(ps) ps.getContext('2d').clearRect(0,0,ps.width,ps.height); } setTimeout(()=>{ if(popSpin) popSpin.kick(); if(pbSpin) pbSpin.kick(); },0); $('#phTip').classList.remove('on'); $('#phFog').style.display='none'; $('#photoMode').classList.remove('open'); PH.on=false; PH.real=false; const c2=$('#phView2'); if(c2) c2.style.display='none'; $('#phView').style.display=''; }
 // ---- photo mode, the full version: the map rebuilt from its own .s2z with Lost in Savage's renderer
 const DRX3D='drx3d/', MODEL_SCALE=0.390625;
 const DRX_TEXIDX={"_bump_1024_grass_grassc":0,"_bump_1024_grass_grasse":1,"_bump_1024_grass_grassf":2,"_bump_1024_grass_grassg":0,"_bump_1024_grass_grassi":1,"_bump_1024_grass_grassj":2,"_bump_1024_grass_grassk":0,"_bump_1024_grass_grasswheata":1,"_bump_1024_grass_grasswheatc":2,"_bump_1024_grass_snowd":0,"_bump_1024_nograss_ng_acracked_light":1,"_bump_1024_nograss_ng_dirt2brown":2,"_bump_1024_nograss_ng_gravel":0,"_bump_1024_nograss_ng_grounda":1,"_bump_1024_nograss_ng_groundb":2,"_bump_1024_nograss_ng_groundc":0,"_bump_1024_nograss_ng_lava_dark":1,"_bump_1024_nograss_ng_lava_hot":2,"_bump_1024_nograss_ng_lpebbles":0,"_bump_1024_nograss_ng_mossy_stone":1,"_bump_1024_nograss_ng_road":2,"_bump_1024_nograss_ng_roadbrick":0,"_bump_1024_nograss_ng_rockb":1,"_bump_1024_nograss_ng_rockc":2,"_bump_1024_nograss_ng_rockd":0,"_bump_1024_nograss_ng_rocke":1,"_bump_1024_nograss_ng_rockf":2,"_bump_1024_nograss_ng_rockg":0,"_bump_1024_nograss_ng_water_bed_1_dark":1,"_bump_512_grass_deadleavesa":2,"_bump_512_grass_deadleavesb":0,"_bump_512_grass_deadleavesc":1,"_bump_512_grass_grassa":2,"_bump_512_grass_grassb":0,"_bump_512_grass_grassgreen":1,"_bump_512_grass_grasswheatb":2,"_bump_512_grass_grassydirtya":0,"_bump_512_grass_grassydirtyb":1,"_bump_512_grass_grassypaved":2,"_bump_512_grass_grassyrocky":0,"_bump_512_grass_snowa":1,"_bump_512_grass_snowb":2,"_bump_512_nograss_ng_acracked_dark":0,"_bump_512_nograss_ng_acracked_earth":1,"_bump_512_nograss_ng_dirt1red":2,"_bump_512_nograss_ng_lightdirt":0,"_bump_512_nograss_ng_lriverbed":1,"_bump_512_nograss_ng_mountainrock_gray":2,"_bump_512_nograss_ng_mountainrock_orange":0,"_bump_512_nograss_ng_mountainrock_salmon":1,"_bump_512_nograss_ng_mountainrock_ultimate":2,"_bump_512_nograss_ng_rocka":0,"_bump_512_nograss_ng_rockfacea":1,"_bump_512_nograss_ng_rockfaceb":2,"_bump_512_nograss_ng_sandb":0,"aztec_aztec_grass":1,"aztec_ng_aztec_dirt":2,"aztec_ng_mossy_cliff":0,"aztec_ng_mountain_rocks":1,"canyon_wall_ng_canyon_rocks":2,"canyon_wall_ng_sandstone_rocks":0,"canyon_wall_ng_sandstone_veins2_rocks":1,"canyon_wall_ng_sandstone_veins_rocks":2,"canyon_wall_ng_sandstone_yella":0,"grass_grass_1":1,"grass_grass_2":2,"grass_grass_3":0,"grass_grass_4":1,"grass_wheat":2,"mossgrass_mossgrass_1":0,"mossgrass_mossgrass_2":1,"mossgrass_mossgrass_3":2,"mossgrass_mossgrass_basic":0,"mossgrass_mossgrass_dirt":1,"mossgrass_mossgrass_double_bottom":2,"mossgrass_mossgrass_double_left":0,"mossgrass_mossgrass_double_right":1,"mossgrass_mossgrass_double_top":2,"pavement_ng_pavement1":0,"pavement_ng_pavement10":1,"pavement_ng_pavement11":2,"pavement_ng_pavement12":0,"pavement_ng_pavement2":1,"pavement_ng_pavement3":2,"pavement_ng_pavement4":0,"pavement_ng_pavement5":1,"pavement_ng_pavement6":2,"pavement_ng_pavement7":0,"pavement_ng_pavement8":1,"pavement_ng_pavement9":2,"samurai_grass":0,"samurai_grass2":1,"samurai_ng_dirt2":2,"snow_finesnow_test":0,"snow_nm_ng_snow_dirt":1,"snow_roughsnow1":2,"snow_snow":0,"snow_snow1_1":1,"snow_snow2_1":2,"snow_snow3_1":0,"snow_snow_cliff":1,"tiledgrassroads2_m_azg_grass":2,"tiledgrassroads2_ng_m_az_pine":0,"tiledgrassroads2_ng_m_azg_botleft":1,"tiledgrassroads2_ng_m_azg_botleft_corner":2,"tiledgrassroads2_ng_m_azg_botmid":0,"tiledgrassroads2_ng_m_azg_botright":1,"tiledgrassroads2_ng_m_azg_botright_corner":2,"tiledgrassroads2_ng_m_azg_midleft":0,"tiledgrassroads2_ng_m_azg_midright":1,"tiledgrassroads2_ng_m_azg_road_botblend":2,"tiledgrassroads2_ng_m_azg_road_botleft":0,"tiledgrassroads2_ng_m_azg_road_botright":1,"tiledgrassroads2_ng_m_azg_road_leftblend":2,"tiledgrassroads2_ng_m_azg_road_leftright":0,"tiledgrassroads2_ng_m_azg_road_leftt":1,"tiledgrassroads2_ng_m_azg_road_rightblend":2,"tiledgrassroads2_ng_m_azg_road_topblend":0,"tiledgrassroads2_ng_m_azg_road_topleft":1,"tiledgrassroads2_ng_m_azg_road_topright":2,"tiledgrassroads2_ng_m_azg_road_topt":0,"tiledgrassroads2_ng_m_azg_road_updown":1,"tiledgrassroads2_ng_m_azg_topleft":2,"tiledgrassroads2_ng_m_azg_topleft_corner":0,"tiledgrassroads2_ng_m_azg_topmid":1,"tiledgrassroads2_ng_m_azg_topright":2,"tiledgrassroads2_ng_m_azg_topright_corner":0,"tiledgrassroads2_ng_m_azg_xsection":1,"tiledgrassroads2_ng_m_gr_dirt":2,"tiledgrassroads2_ng_m_moss_stone":0,"tiledgrassroads_handgrass2":1,"tiledgrassroads_ng_dirt":2,"tiledgrassroads_nm_moss_grass":0,"tiledgrassroads_nm_ng_blcornersm":1,"tiledgrassroads_nm_ng_brcornersm":2,"tiledgrassroads_nm_ng_broadblend":0,"tiledgrassroads_nm_ng_cross":1,"tiledgrassroads_nm_ng_dirtbl":2,"tiledgrassroads_nm_ng_dirtbottom":0,"tiledgrassroads_nm_ng_dirtbr":1,"tiledgrassroads_nm_ng_dirtleftedge":2,"tiledgrassroads_nm_ng_dirtright":0,"tiledgrassroads_nm_ng_dirttlcorner":1,"tiledgrassroads_nm_ng_dirttop":2,"tiledgrassroads_nm_ng_dirttrcorner":0,"tiledgrassroads_nm_ng_handgrassroad":1,"tiledgrassroads_nm_ng_handgrassroadbrcorner":2,"tiledgrassroads_nm_ng_handgrassroadlrcorner":0,"tiledgrassroads_nm_ng_handgrassroadside":1,"tiledgrassroads_nm_ng_handgrassroadtlcorner":2,"tiledgrassroads_nm_ng_handgrassroadtrcorner":0,"tiledgrassroads_nm_ng_handgrasstshape":1,"tiledgrassroads_nm_ng_handgrasstshapeleft":2,"tiledgrassroads_nm_ng_handgrasstshaperight":0,"tiledgrassroads_nm_ng_handgrasstshapeupsidedown":1,"tiledgrassroads_nm_ng_leftroadblend":2,"tiledgrassroads_nm_ng_orientationcheck":0,"tiledgrassroads_nm_ng_rightroadblend":1,"tiledgrassroads_nm_ng_stoneroad":2,"tiledgrassroads_nm_ng_tlcornersm":0,"tiledgrassroads_nm_ng_toproadblend":1,"tiledgrassroads_nm_ng_trcornersm":2,"tiledgrassroads_nm_ng_wheat":0,"tiledgrassroads_nm_ng_wheatbright":1,"tropical_ng_tropicalsand":2,"tropical_ng_tropicalsand_512x512":0,"tropical_tropicalgrass":1,"tropical_tropicalgrass_512x512":2,"western_ng_dirt":0,"western_ng_dirt2":1,"western_ng_linedstone":2,"western_ng_riverbed":0,"western_ng_sandrockwall":1,"western_ng_scortched_earth":2,"wheat2_m_azw_pine_botleft":0,"wheat2_m_azw_pine_botleft_corner":1,"wheat2_m_azw_pine_botmid":2,"wheat2_m_azw_pine_botright":0,"wheat2_m_azw_pine_botright_corner":1,"wheat2_m_azw_pine_midleft":2,"wheat2_m_azw_pine_midright":0,"wheat2_m_azw_pine_topleft":1,"wheat2_m_azw_pine_topleft_corner":2,"wheat2_m_azw_pine_topmid":0,"wheat2_m_azw_pine_topright":1,"wheat2_m_azw_pine_topright_corner":2,"wheat2_m_azw_pine_wheat":0,"wheat2_m_azw_wheat":1,"wheat2_ng_m_azw_botleft":2,"wheat2_ng_m_azw_botleft_corner":0,"wheat2_ng_m_azw_botmid":1,"wheat2_ng_m_azw_botright":2,"wheat2_ng_m_azw_botright_corner":0,"wheat2_ng_m_azw_midleft":1,"wheat2_ng_m_azw_midright":2,"wheat2_ng_m_azw_road_botblend":0,"wheat2_ng_m_azw_road_botleft":1,"wheat2_ng_m_azw_road_botright":2,"wheat2_ng_m_azw_road_bott":0,"wheat2_ng_m_azw_road_leftblend":1,"wheat2_ng_m_azw_road_leftright":2,"wheat2_ng_m_azw_road_topleft":0,"wheat2_ng_m_azw_road_topright":1,"wheat2_ng_m_azw_road_topt":2,"wheat2_ng_m_azw_road_updown":0,"wheat2_ng_m_azw_topleft":1,"wheat2_ng_m_azw_topleft_corner":2,"wheat2_ng_m_azw_topmid":0,"wheat2_ng_m_azw_topright":1,"wheat2_ng_m_azw_topright_corner":2,"wheat_nm_ng_wheatbmiddle":0,"wheat_nm_ng_wheatdark":1,"wheat_nm_ng_wheateftroadblend":2,"wheat_nm_ng_wheatllcorner":0,"wheat_nm_ng_wheatlmiddle":1,"wheat_nm_ng_wheatlrcorner":2,"wheat_nm_ng_wheatrightroadblend":0,"wheat_nm_ng_wheatrmiddle":1,"wheat_nm_ng_wheatroad":2,"wheat_nm_ng_wheatroadblcorner":0,"wheat_nm_ng_wheatroadbrcorner":1,"wheat_nm_ng_wheatroadcross":2,"wheat_nm_ng_wheatroadside":0,"wheat_nm_ng_wheatroadtlcorner":1,"wheat_nm_ng_wheatroadtrcorner":2,"wheat_nm_ng_wheatroadtshape":0,"wheat_nm_ng_wheatroadtshapeleft":1,"wheat_nm_ng_wheatroadtshaperight":2,"wheat_nm_ng_wheatroadtshapeupsidedown":0,"wheat_nm_ng_wheatscornerbl":1,"wheat_nm_ng_wheatscornerbr":2,"wheat_nm_ng_wheatscornerul":0,"wheat_nm_ng_wheatscornerur":1,"wheat_nm_ng_wheatulcorner":2,"wheat_nm_ng_wheatumiddle":0,"wheat_nm_ng_wheaturcorner":1,"wheat_nm_wheatbright":2};
@@ -2363,14 +2404,15 @@ function drxObjects(d,MI){   // the map's objects as they stand now: your moves,
   const WS=W*100, list=[], byOi=new Map(); for(const ic of icons) if(ic.oi!=null&&ic.src==='map') byOi.set(ic.oi,ic);
   const ok=n=>(MI[n]||PROPS[n])&&!DRX_SKIP.test(n);
   (map.objs||[]).forEach((o,oi)=>{ const n=o.n.toLowerCase(), tl=d._lines[oi]||{tx:0,ty:0};
-    if(map.iconOi&&map.iconOi.has(oi)){ const ic=byOi.get(oi); if(!ic) return;   // deleted
-      if(ic.moved||Math.abs(ic.x/R*WS-o.x)>2||Math.abs((R-ic.y)/R*WS-o.y)>2||Math.abs(((ic.rot||0)-(o.rot||0))%360)>.5){ const x=ic.x/R*WS, y=(R-ic.y)/R*WS;
-        list.push({n,x,y,z:hAt(x,y)+((o.z||0)-hAt(o.x,o.y)),rot:ic.rot||0,sc:ic.t==='prop'?(ic.sc||o.sc||1):(o.sc||1),tx:tl.tx,ty:tl.ty,ic}); return; }
-      list.push({n,x:o.x,y:o.y,z:o.z,rot:o.rot,sc:o.sc,tx:tl.tx,ty:tl.ty,ic}); return; }
-    list.push({n,x:o.x,y:o.y,z:o.z,rot:o.rot,sc:o.sc,tx:tl.tx,ty:tl.ty}); });
-  for(const ic of icons){ if(ic.oi!=null&&ic.src==='map') continue; if(ic.link||/^(cave|water|text|label|arrow)$/.test(ic.t)) continue;
-    const o=ic.t==='base'?['command_center',.75]:ic.t==='prop'?[ic.n,ic.sc||1]:objFor(ic); if(!o||!o[0]) continue; const x=ic.x/R*WS, y=(R-ic.y)/R*WS;
-    list.push({n:String(o[0]).toLowerCase(),x,y,z:hAt(x,y),rot:ic.rot||0,sc:o[1]||1,tx:0,ty:0,ic}); }
+    if(map.iconOi&&map.iconOi.has(oi)){ const ic=byOi.get(oi); if(!ic||ic.del3) return;   // deleted
+      const E=phE(ic);
+      if(ic.moved||ic.wsc!=null||ic.zoff!=null||ic.wx!=null||ic.wrot!=null||Math.abs(E.x/R*WS-o.x)>2||Math.abs((R-E.y)/R*WS-o.y)>2||Math.abs(((E.rot||0)-(o.rot||0))%360)>.5){ const x=E.x/R*WS, y=(R-E.y)/R*WS;
+        list.push({n,x,y,z:hAt(x,y)+(ic.zoff!=null?ic.zoff:(o.z||0)-hAt(o.x,o.y)),rot:E.rot||0,sc:ic.wsc!=null?ic.wsc:ic.t==='prop'?(ic.sc||o.sc||1):(o.sc||1),tx:tl.tx,ty:tl.ty,ic,oi}); return; }
+      list.push({n,x:o.x,y:o.y,z:o.z,rot:o.rot,sc:o.sc,tx:tl.tx,ty:tl.ty,ic,oi}); return; }
+    list.push({n,x:o.x,y:o.y,z:o.z,rot:o.rot,sc:o.sc,tx:tl.tx,ty:tl.ty,oi}); });
+  for(const ic of icons){ if(ic.oi!=null&&ic.src==='map') continue; if(ic.del3||ic.link||/^(cave|water|text|label|arrow)$/.test(ic.t)) continue;
+    const o=ic.t==='base'?['command_center',.75]:ic.t==='prop'?[ic.n,ic.sc||1]:objFor(ic); if(!o||!o[0]) continue; const E=phE(ic), x=E.x/R*WS, y=(R-E.y)/R*WS;
+    list.push({n:String(o[0]).toLowerCase(),x,y,z:hAt(x,y)+(ic.zoff||0),rot:E.rot||0,sc:ic.wsc!=null?ic.wsc:o[1]||1,tx:0,ty:0,ic}); }
   let ncc=0; const rn=[], ro=[], keep=[];
   for(const o of list){ let n=o.n; if(n==='command_center'&&++ncc===2) n='lair'; if(!ok(n)) continue;
     if(!rn.includes(n)) rn.push(n); ro.push(rn.indexOf(n),Math.round(o.x),Math.round(o.y),Math.round(o.z),Math.round(o.rot||0),Math.round((o.sc||1)*1000)/1000,o.tx||0,o.ty||0); keep.push({...o,n}); }
@@ -2393,7 +2435,7 @@ async function openPhotoReal(focusIc,bytes){
     if(!PR.R){ PR.R=new SavageRenderer(cv); PR.R.asset=async(kind,k)=>{ if(kind==='fol') return (await drxGet('foliage.json'))[k]||null; const c=DRX_TEXIDX[k]; return c==null?null:(await drxGet('tex'+c+'.json'))[k]||null; }; }
     const R3=PR.R;
     if(!R3.mIndex){ const mi=await drxGet('mpack/models.json'); R3.mIndex={...mi,g:{}}; R3.gChunks={}; R3.tChunks={}; }
-    const d=await drxMapData(bytes); const o=drxObjects(d,R3.mIndex.models); d.rn=o.rn; d.ro=o.ro; PR.d=d; PR.hAt=o.hAt;
+    const d=await drxMapData(bytes); const o=drxObjects(d,R3.mIndex.models); d.rn=o.rn; d.ro=o.ro; PR.d=d; PR.hAt=o.hAt; PR.list=o.list; PR.sel=null;
     $('#phNote').textContent=`Loading ${o.rn.length} kinds of props and objects…`;
     R3.extra=await drxExtraModels(o.rn,R3.mIndex.models);
     await R3.loadMap(d,DRX3D+'tex/');
@@ -2408,25 +2450,166 @@ async function openPhotoReal(focusIc,bytes){
         for(let q=1;q<10;q++){ const f=q/10; if(o.hAt(e[0]+(x-e[0])*f,e[1]+(y-e[1])*f)>e[2]+(tz-e[2])*f) hit+=400; }
         if(!best||hit<best.hit) best={hit,e,yaw,pt}; }
       R3.eye=best.e; R3.yaw=best.yaw; R3.pitch=-best.pt; }
-    else { let hx=0; for(const v of d._hm) hx=Math.max(hx,v); R3.eye=[WS/2,-WS*.08,hx+WS*.42]; R3.yaw=0; R3.pitch=-.62; }
-    PR.fog0=null; $('#phFog').textContent='Fog: on'; $('#phFog').style.display=''; PR.walk=false;
+    else {
+      const cc=o.list.find(it=>it.n==='command_center')||o.list.find(it=>/redstone|gold_mine/.test(it.n));
+      const bx=cc?cc.x:WS/2, by=cc?cc.y:WS/2, dx=WS/2-bx, dy=WS/2-by, L=Math.hypot(dx,dy)||1, ux=cc&&L>50?dx/L:0, uy=cc&&L>50?dy/L:1;
+      // stand out in front of team 1's base, on the same ground, and look back at it so you can see where you are
+      const gb=o.hAt(bx,by), tz=gb+120, base0=Math.atan2(uy,ux);
+      const sph=o.list.filter(it=>it!==cc).map(it=>{ const b=R3.mIndex.models[it.n]; if(!b) return null; const k=(it.sc||1)*MODEL_SCALE; return [it.x,it.y,it.z+(b[2]+b[5])/2*k,Math.hypot(b[3]-b[0],b[4]-b[1],b[5]-b[2])/2*k*.75]; }).filter(Boolean);
+      let best=null;
+      for(let a=0;a<16;a++) for(const dd of [750,600,480]){ const ang=base0+(a%2?1:-1)*Math.ceil(a/2)*Math.PI/8, vx=Math.cos(ang), vy=Math.sin(ang), e=[bx+vx*dd,by+vy*dd,gb+260];
+        let ok=true; for(let t=40;t<=dd;t+=40) if(Math.abs(o.hAt(bx+vx*t,by+vy*t)-gb)>60){ ok=false; break; } if(!ok) continue;
+        let hit=0; for(const [sx,sy,sz,r] of sph){ const dx=bx-e[0],dy=by-e[1],dz=tz-e[2],L=dx*dx+dy*dy+dz*dz,u=clamp(((sx-e[0])*dx+(sy-e[1])*dy+(sz-e[2])*dz)/L,0,1); if(Math.hypot(e[0]+dx*u-sx,e[1]+dy*u-sy,e[2]+dz*u-sz)<r) hit+=r; if(Math.hypot(e[0]-sx,e[1]-sy,e[2]-sz)<r*1.2) hit+=r*3; }
+        if(!best||hit<best.hit-1e-6) best={hit,e,vx,vy}; if(hit===0) break; }
+      if(!best) best={e:[bx+ux*450,by+uy*450,gb+280],vx:ux,vy:uy};
+      R3.eye=best.e; R3.yaw=Math.atan2(-best.vx,-best.vy); R3.pitch=-.2; }
+    PR.fog0=null; $('#phFog').textContent='Fog: on'; $('#phFog').style.display=''; $('#phAdd').style.display=PROPS_ON?'':'none'; $('#phSaveMap').style.display=syncable()?'':'none'; $('#phUndo').style.display=$('#phRedo').style.display=''; $('#phMM').style.display=syncable()||map?'':'none'; phMMButton(); phHist(); $('#phMiniBtn').style.display=''; { let on=false; try{ on=localStorage.getItem('mm_phMini')==='1'; }catch(e){} phMiniOpen(on); } PR.walk=false;
     PR.lastGrass=null; phGrass(); phRender();
-    $('#phNote').textContent=`${o.ro.length/8} props and objects · drag to look · WASD to fly, Q/E down/up, Shift faster · scroll to move · G to stand on the ground · F for fog`;
+    phSelNote();
   }catch(e){ console.warn(e); $('#phNote').textContent='Couldn’t build the full 3D view ('+e.message+'). Showing the simple one.'; PH.real=false; cv.style.display='none'; $('#phView').style.display=''; return openPhotoSimple(focusIc); } }
-function phRender(){ if(!PH.on||!PH.real||!PR.R||!PR.R.ter) return; if(PR.raf) return; PR.raf=requestAnimationFrame(()=>{ PR.raf=0; PR.R.render(); }); }
+function phRender(){ if(!PH.on||!PH.real||!PR.R||!PR.R.ter) return; if(PR.raf) return; PR.raf=requestAnimationFrame(()=>{ PR.raf=0; PR.R.render(); phDrawSel(); phMiniDraw(); }); }
 function phGrass(){ const R3=PR.R, e=R3.eye, g=PR.hAt(e[0],e[1]); if(e[2]-g>700){ R3.showGrass=false; return; } R3.showGrass=true;
   if(!PR.lastGrass||Math.hypot(e[0]-PR.lastGrass[0],e[1]-PR.lastGrass[1])>350){ PR.lastGrass=[e[0],e[1]]; try{ R3.grass(e[0],e[1]); }catch(err){} } }
 function phFly(f,r,u){ const R3=PR.R, cy=Math.cos(R3.yaw), sy=Math.sin(R3.yaw), cp=Math.cos(R3.pitch), sp=Math.sin(R3.pitch), e=R3.eye, WS=PR.d.W*100;
   e[0]=clamp(e[0]+sy*cp*f+cy*r,-WS*.3,WS*1.3); e[1]=clamp(e[1]+cy*cp*f-sy*r,-WS*.3,WS*1.3); e[2]+=sp*f+u; let gnd=PR.hAt(e[0],e[1]); const tn=R3.inTunnel(e[0],e[1],Math.min(e[2],gnd-1),20);
   if(tn&&(e[2]<gnd-20||PR.walk&&tn)) gnd=tn[2]-tn[3]*.85;   // inside a carved tunnel: its floor is the ground
   const g=gnd+(PR.walk?52:24); if(e[2]<g||PR.walk) e[2]=PR.walk?g:Math.max(e[2],g); if(tn&&!PR.walk) e[2]=Math.min(e[2],Math.max(g,tn[2]+tn[3]*.8)); e[2]=Math.min(e[2],g+WS*1.2); phGrass(); phRender(); }
+// ---- editing in photo mode: click a prop or object to pick it, drag it to move it, R to turn it, Delete to remove it
+function phRay(cx,cy){ const R3=PR.R, cv=$('#phView2'), r=cv.getBoundingClientRect(), nx=((cx-r.left)/r.width)*2-1, ny=1-((cy-r.top)/r.height)*2, t=Math.tan(R3.fov/2), asp=r.width/r.height;
+  const cp=Math.cos(R3.pitch), f=[Math.sin(R3.yaw)*cp,Math.cos(R3.yaw)*cp,Math.sin(R3.pitch)], rt=[Math.cos(R3.yaw),-Math.sin(R3.yaw),0], up=[rt[1]*f[2]-rt[2]*f[1],rt[2]*f[0]-rt[0]*f[2],rt[0]*f[1]-rt[1]*f[0]];
+  const d=[0,1,2].map(k=>f[k]+rt[k]*nx*t*asp+up[k]*ny*t), l=Math.hypot(...d); return {o:R3.eye.slice(),d:d.map(v=>v/l)}; }
+function phProject(p){ const R3=PR.R, cv=$('#phView2'), r=cv.getBoundingClientRect(), t=Math.tan(R3.fov/2), asp=r.width/r.height;
+  const cp=Math.cos(R3.pitch), f=[Math.sin(R3.yaw)*cp,Math.cos(R3.yaw)*cp,Math.sin(R3.pitch)], rt=[Math.cos(R3.yaw),-Math.sin(R3.yaw),0], up=[rt[1]*f[2]-rt[2]*f[1],rt[2]*f[0]-rt[0]*f[2],rt[0]*f[1]-rt[1]*f[0]];
+  const v=[p[0]-R3.eye[0],p[1]-R3.eye[1],p[2]-R3.eye[2]], z=v[0]*f[0]+v[1]*f[1]+v[2]*f[2]; if(z<5) return null;
+  return [(1+(v[0]*rt[0]+v[1]*rt[1]+v[2]*rt[2])/(z*t*asp))*r.width/2, (1-(v[0]*up[0]+v[1]*up[1]+v[2]*up[2])/(z*t))*r.height/2, z]; }
+function phBox(it){ const b=PR.R.mIndex.models[it.n]; if(!b) return null; const s=(it.sc||1)*MODEL_SCALE; return {b,s,w:((it.rot||0)+180)*Math.PI/180}; }
+const PH_FOLIAGE=/tree|pine|oak|birch|willow|palm|bush|shrub|fern|cypress|sapling|spruce|fir_|cedar|bamboo|reed|grass|leaf|foliage|plant|flower|vine|ivy/i;
+function phPick(cx,cy,only){ const {o,d}=phRay(cx,cy); const hits=[];
+  const slab=(lo,ld,mn,mx)=>{ let t0=0, t1=1e9; for(let k=0;k<3;k++){ if(Math.abs(ld[k])<1e-9){ if(lo[k]<mn[k]||lo[k]>mx[k]) return null; continue; } let a=(mn[k]-lo[k])/ld[k], c2=(mx[k]-lo[k])/ld[k]; if(a>c2) [a,c2]=[c2,a]; t0=Math.max(t0,a); t1=Math.min(t1,c2); if(t0>t1) return null; } return [t0,t1]; };
+  for(const it of (only?[only]:PR.list)){ const B=phBox(it); if(!B) continue; const {b,s,w}=B, c=Math.cos(w), sn=Math.sin(w);
+    const ox=o[0]-it.x, oy=o[1]-it.y, oz=o[2]-it.z, lo=[ c*ox+sn*oy, -sn*ox+c*oy, oz], ld=[ c*d[0]+sn*d[1], -sn*d[0]+c*d[1], d[2]];
+    const mn=[b[0]*s,b[1]*s,b[2]*s], mx=[b[3]*s,b[4]*s,b[5]*s], full=slab(lo,ld,mn,mx); if(!full) continue;
+    const v=(mx[0]-mn[0])*(mx[1]-mn[1])*(mx[2]-mn[2]);
+    if(!only&&PH_FOLIAGE.test(it.n)){
+      // trees: only the trunk counts as a solid hit; the leafy box is a fallback when nothing else is under the cursor
+      const cx2=(mn[0]+mx[0])/2, cy2=(mn[1]+mx[1])/2, r=clamp(Math.min(mx[0]-mn[0],mx[1]-mn[1])*.06,10,30);
+      const tr=slab(lo,ld,[cx2-r,cy2-r,mn[2]],[cx2+r,cy2+r,mn[2]+(mx[2]-mn[2])*.55]);
+      if(tr&&tr[0]>0) hits.push({t:tr[0],t1:tr[1],it,v:v*.05,tier:0}); else hits.push({t:full[0],t1:full[1],it,v,tier:1});
+    } else hits.push({t:full[0],t1:full[1],it,v,tier:full[0]>0||only?0:1}); }   // a box the camera is inside only counts if nothing else is aimed at
+  let best=null;
+  for(const tier of [0,1]){ const hs=hits.filter(q=>q.tier===tier).sort((p,q)=>p.t-q.t);
+    // nearest first, but a smaller thing inside it along the aim wins (a unit standing in a doorway, or when the camera is inside a box)
+    for(const hh of hs){ if(!best){ best=hh; continue; } if(hh.t<best.t1&&hh.v<best.v*.6) best=hh; }
+    if(best) break; }
+  // the ground in front of it hides it
+  if(best){ for(let t=20;t<best.t;t+=25){ const p=[o[0]+d[0]*t,o[1]+d[1]*t,o[2]+d[2]*t]; if(PR.hAt(p[0],p[1])>p[2]+5&&!PR.R.inTunnel(p[0],p[1],p[2])) return null; } }
+  return best&&best.it; }
+function phGroundAt(cx,cy){ const {o,d}=phRay(cx,cy); for(let t=10;t<20000;t+=t<600?8:25){ const p=[o[0]+d[0]*t,o[1]+d[1]*t,o[2]+d[2]*t]; if(p[2]<=PR.hAt(p[0],p[1])) return p; } return null; }
+function phDrawSel(){ const c=$('#phSel'); if(!c) return; const r=c.getBoundingClientRect(); if(c.width!==Math.round(r.width)){ c.width=Math.round(r.width); c.height=Math.round(r.height); } const x=c.getContext('2d'); x.clearRect(0,0,c.width,c.height);
+  const it=PR.sel; if(!it) return; const B=phBox(it); if(!B) return; const {b,s,w}=B, cw=Math.cos(w), sw=Math.sin(w), pts=[];
+  for(const [i,j] of [[0,1],[3,1],[3,4],[0,4]]) for(const k of [2,5]){ const lx=b[i]*s, ly=b[j]*s; pts.push([it.x+cw*lx-sw*ly, it.y+sw*lx+cw*ly, it.z+b[k]*s]); }
+  const P=pts.map(phProject); if(P.some(q=>!q)) return; x.strokeStyle='#ffd34d'; x.lineWidth=2; x.setLineDash([6,4]); x.beginPath();
+  for(const [a,bb] of [[0,2],[2,4],[4,6],[6,0],[1,3],[3,5],[5,7],[7,1],[0,1],[2,3],[4,5],[6,7]]){ x.moveTo(P[a][0],P[a][1]); x.lineTo(P[bb][0],P[bb][1]); } x.stroke(); x.setLineDash([]);
+  const H=phHandles(it); if(!H) return; x.lineWidth=2;
+  x.strokeStyle='#ffd34d'; x.beginPath(); x.moveTo(H.height[0],H.height[1]); x.lineTo(H.rotate[0],H.rotate[1]); x.stroke();
+  x.fillStyle='#ffd34d'; x.strokeStyle='#1a1209';
+  x.beginPath(); x.arc(H.rotate[0],H.rotate[1],9,0,Math.PI*2); x.fill(); x.stroke(); x.fillStyle='#1a1209'; x.font='bold 12px sans-serif'; x.textAlign='center'; x.textBaseline='middle'; x.fillText('↻',H.rotate[0],H.rotate[1]+1);
+  x.fillStyle='#ffd34d'; x.fillRect(H.scale[0]-6,H.scale[1]-6,12,12); x.strokeRect(H.scale[0]-6,H.scale[1]-6,12,12);
+  x.beginPath(); const [hx,hy]=H.height; x.moveTo(hx,hy-11); x.lineTo(hx+7,hy-3); x.lineTo(hx+3,hy-3); x.lineTo(hx+3,hy+3); x.lineTo(hx+7,hy+3); x.lineTo(hx,hy+11); x.lineTo(hx-7,hy+3); x.lineTo(hx-3,hy+3); x.lineTo(hx-3,hy-3); x.lineTo(hx-7,hy-3); x.closePath(); x.fill(); x.stroke(); }
+function phHandles(it){ const B=phBox(it); if(!B) return null; const {b,s,w}=B, cw=Math.cos(w), sw=Math.sin(w), top=it.z+b[5]*s, hgt=Math.max(30,(b[5]-b[2])*s);
+  const mx=(b[0]+b[3])/2*s, my=(b[1]+b[4])/2*s, cx=it.x+cw*mx-sw*my, cy=it.y+sw*mx+cw*my;
+  const corner=[it.x+cw*b[3]*s-sw*b[4]*s, it.y+sw*b[3]*s+cw*b[4]*s, top];
+  const c=phProject([cx,cy,it.z+(b[2]+b[5])/2*s]), t=phProject([cx,cy,top]), r=phProject([cx,cy,top+hgt*.35+25]), sc=phProject(corner);
+  return c&&t&&r&&sc?{center:c,height:t,rotate:r,scale:sc}:null; }
+function phHandleAt(mx,my){ const H=PR.sel&&phHandles(PR.sel); return H?['rotate','scale','height'].find(k=>Math.hypot(H[k][0]-mx,H[k][1]-my)<13)||null:null; }
+function phSelNote(){ const it=PR.sel; $('#phNote').textContent=it?`${it.n} selected · drag it to move · ↻ handle (or R) turns it · square handle (or [ ]) resizes · arrow handle (or Page Up/Down) raises or sinks it · Ctrl+C / Ctrl+V copies it · Delete removes it`:`${PR.list.length} props and objects · click one to move, turn or delete it · drag to look · WASD to fly, Q/E down/up · G to stand on the ground · F for fog · M for the minimap`; }
+// make sure an object has an icon (so Update my map can move or remove it); returns the icon
+function phIconFor(it){ if(it.ic&&icons.includes(it.ic)) return it.ic; if(it.oi==null) return null; const WS=PR.d.W*100;
+  const t=classify(it.n)||'prop', ic={t,x:it.x/WS*R,y:R-it.y/WS*R,rot:it.rot||0,sc:clamp(it.sc||1,.05,60),src:'map',oi:it.oi,n:map.objs[it.oi].n,osc:it.sc||1}; if(t==='prop') ic.xr=true; if(!phIsProp(ic)&&!(PH_MM&&phHasMM(ic))) ic.h3=true;   // it had no minimap icon: it only gets one when Update minimap is on
+  icons.push(ic); map.iconOi.add(it.oi); it.ic=ic; return ic; }
+function phInstancesFor(nm){ const out=[]; for(const it of PR.list){ if(it.n!==nm) continue; const s=(it.sc||1)*MODEL_SCALE, j=.92+(((Math.round(it.x)*7+Math.round(it.y)*13)%17+17)%17)/17*.16;
+    out.push(it.x,it.y,it.z,((it.rot||0)+180)*Math.PI/180,j,j,j,s,-(it.tx||0)*Math.PI/180,-(it.ty||0)*Math.PI/180); } return new Float32Array(out); }
+function phQuickUpdate(it){ if(!PR.R.setInstances(it.n,phInstancesFor(it.n))) return phRebuild(); phRender(); }
+async function phAddProp(n){ const cv=$('#phView2').getBoundingClientRect(); let g=phGroundAt(cv.left+cv.width/2,cv.top+cv.height*.62)||[PR.R.eye[0],PR.R.eye[1],0], WS=PR.d.W*100;
+  { const d=PROPS[n], me=d?Math.hypot(d.bb[3]-d.bb[0],d.bb[4]-d.bb[1])/2*MODEL_SCALE*propInfo(n)[3]:60, g0=PR.hAt(g[0],g[1]);
+    const foot=PR.list.map(it=>{ const B=phBox(it); return B?[it.x,it.y,Math.hypot(B.b[3]-B.b[0],B.b[4]-B.b[1])/2*B.s*.8]:null; }).filter(Boolean);
+    const clear=(x,y)=>foot.every(([fx,fy,fr])=>Math.hypot(x-fx,y-fy)>fr+me)&&Math.abs(PR.hAt(x,y)-g0)<60;   // off other things, on the same level
+    if(!clear(g[0],g[1])) for(let r=60;r<1500;r+=60){ let hit=null; for(let k=0;k<16;k++){ const a=k/16*Math.PI*2, x=g[0]+Math.cos(a)*r, y=g[1]+Math.sin(a)*r; if(x>0&&y>0&&x<WS&&y<WS&&clear(x,y)){ hit=[x,y]; break; } } if(hit){ g=[hit[0],hit[1],0]; break; } } }
+  pushUndo(); const ic={t:'prop',n,x:clamp(g[0],0,WS)/WS*R,y:R-clamp(g[1],0,WS)/WS*R,rot:nearRot(((-PR.R.yaw*180/Math.PI)+360)%360,0),sc:propInfo(n)[3],xr:true,src:'user'}; icons.push(ic);
+  if(PROPS_MIRROR) icons.push({...ic,x:R-ic.x,y:R-ic.y,rot:((ic.rot||0)+180)%360});
+  await phRebuild(true); PR.sel=PR.list.find(it=>it.ic===ic)||null; phSelNote(); phRender(); render(); drawUI(); toast(`${n} added: drag it into place`); }
+// 3D edits don't touch the minimap unless "Update minimap" is on (and only for things that have a minimap icon).
+// Otherwise the 3D position lives in wx/wy/wrot, deletions in del3, and things made in 3D carry h3 (hidden on the minimap).
+var PH_MM=false; try{ PH_MM=localStorage.getItem('mm_ph3mm')==='1'; }catch(e){}
+function phHasMM(ic){ return !!ic&&ic.t!=='prop'&&!ic.xr; }
+function phIsProp(ic){ return !!ic&&(ic.t==='prop'||ic.xr); }   // props only show in X-ray, so 3D changes always reach them
+function phLive(ic){ return !ic.h3&&(phIsProp(ic)||PH_MM&&phHasMM(ic)); }
+function phE(ic){ return {x:ic.wx!=null?ic.wx:ic.x, y:ic.wy!=null?ic.wy:ic.y, rot:ic.wrot!=null?ic.wrot:(ic.rot||0)}; }
+function phSetPos(ic,x,y){ if(ic.h3||phIsProp(ic)){ ic.x=x; ic.y=y; ic.moved=true; delete ic.wx; delete ic.wy; } else if(phLive(ic)){ markMoved(ic); ic.x=x; ic.y=y; delete ic.wx; delete ic.wy; } else { ic.wx=x; ic.wy=y; } }
+function phSetRot(ic,r){ r=((r%360)+360)%360; if(ic.h3||phIsProp(ic)){ ic.rot=r; ic.moved=true; delete ic.wrot; } else if(phLive(ic)){ markMoved(ic); ic.rot=r; delete ic.wrot; } else ic.wrot=r; }
+function phMMButton(){ const b=document.getElementById('phMM'); if(b){ b.textContent='Update minimap: '+(PH_MM?'on':'off'); b.classList.toggle('on',PH_MM); } }
+function phToggleMM(){ PH_MM=!PH_MM; try{ localStorage.setItem('mm_ph3mm',PH_MM?'1':'0'); }catch(e){} phMMButton();
+  if(PH_MM){ // bring what you already changed in 3D onto the minimap, for things that have an icon there
+    const todo=icons.filter(ic=>phHasMM(ic)&&(ic.h3||ic.del3||ic.wx!=null||ic.wrot!=null)); if(todo.length){ pushUndo();
+      for(const ic of todo){ if(ic.del3){ icons.splice(icons.indexOf(ic),1); continue; } if(ic.h3){ delete ic.h3; continue; }
+        markMoved(ic); if(ic.wx!=null){ ic.x=ic.wx; ic.y=ic.wy; } if(ic.wrot!=null) ic.rot=ic.wrot; delete ic.wx; delete ic.wy; delete ic.wrot; }
+      phRebuild(true); render(); drawUI(); toast(`Minimap updated with ${todo.length} change${todo.length===1?'':'s'} from 3D`); return; } }
+  toast(PH_MM?'3D changes now update the minimap icons (props without an icon stay off it)':'3D changes no longer change the minimap'); }
+function phSizeRange(it){ return PROPS[it.n]?propRange(it.n):[.2,6]; }
+function phApply(it,ch){ const ic=phIconFor(it); if(!ic) return;
+  if('rot' in ch){ phSetRot(ic,ch.rot); it.rot=phE(ic).rot; }
+  if('sc' in ch){ const [mn,mx]=phSizeRange(it); const v=Math.round(clamp(ch.sc,mn,mx)*1000)/1000; ic.wsc=v; if(phIsProp(ic)) ic.sc=v; it.sc=v; }
+  if('zoff' in ch){ const v=Math.round(clamp(ch.zoff,-3000,3000)); ic.zoff=v; it.z=PR.hAt(it.x,it.y)+v; }
+  phQuickUpdate(it); }
+// copy & paste in 3D (shares the clipboard with the minimap's Ctrl+C / Ctrl+V)
+function phCopy(){ const it=PR.sel; if(!it) return toast('Click something first, then Ctrl+C'); const ic=phIconFor(it); if(!ic) return toast('That one can\u2019t be copied');
+  iconClip=JSON.parse(JSON.stringify(ic)); Object.assign(iconClip,phE(ic)); delete iconClip.wx; delete iconClip.wy; delete iconClip.wrot; delete iconClip.del3; delete iconClip.h3; if(iconClip.wsc==null&&it.sc) iconClip.wsc=it.sc; if(iconClip.zoff==null) iconClip.zoff=Math.round(it.z-PR.hAt(it.x,it.y)); pasteN=0; iconClip._n3=it.n;
+  toast(`Copied ${it.n} \u2014 Ctrl+V to paste where you point`); }
+async function phPaste(){ if(!iconClip) return toast('Nothing copied yet: select something and press Ctrl+C'); const WS=PR.d.W*100;
+  let g=PR.mouse?phGroundAt(PR.mouse[0],PR.mouse[1]):null;
+  if(!g||g[0]<0||g[1]<0||g[0]>WS||g[1]>WS){ pasteN++; const src=PR.sel||PR.list.find(q=>q.ic&&q.ic.x===iconClip.x&&q.ic.y===iconClip.y); const B=src&&phBox(src); const step=B?Math.max(60,(B.b[3]-B.b[0])*B.s*.8):80;
+    const bx=iconClip.x/R*WS, by=(R-iconClip.y)/R*WS; g=[bx+step*pasteN,by+step*pasteN*.3,0]; }
+  pushUndo(); const c=JSON.parse(JSON.stringify(iconClip)); delete c.link; delete c.oi; delete c.osc; delete c._n3; delete c.wx; delete c.wy; delete c.wrot; delete c.del3; c.src='user'; c.moved=true; if(phIsProp(c)||PH_MM&&phHasMM(c)) delete c.h3; else c.h3=true;
+  c.x=clamp(g[0],0,WS)/WS*R; c.y=R-clamp(g[1],0,WS)/WS*R; icons.push(c);
+  await phRebuild(true); PR.sel=PR.list.find(q=>q.ic===c)||null; phSelNote(); phRender(); render(); drawUI(); toast(`Pasted ${iconClip._n3||'a copy'}`); }
+let phRebuildT=0;
+async function phRebuild(now){ if(!now){ if(phRebuildT) return; phRebuildT=setTimeout(()=>{ phRebuildT=0; phRebuild(true); },70); return; }
+  const R3=PR.R, d=PR.d, o=drxObjects(d,R3.mIndex.models); d.rn=o.rn; d.ro=o.ro; PR.list=o.list;
+  const missing=o.rn.filter(n=>!R3.mIndex.models[n]&&!(R3.extra&&R3.extra.models[n])); if(missing.length){ const ex=await drxExtraModels(missing,R3.mIndex.models); for(const k of ['models','g','tex','texData']) Object.assign(R3.extra[k],ex[k]); }
+  await R3.loadReal(d,DRX3D); if(PR.sel){ const s=PR.sel; PR.sel=o.list.find(it=>(s.ic&&it.ic===s.ic)||(s.oi!=null&&it.oi===s.oi))||null; } phRender(); phSelNote(); }
+function phEditKey(e){ if(!PH.real||!PR.sel) return false; const it=PR.sel;
+  if(e.code==='Delete'||e.code==='Backspace'){ pushUndo(); const ic=phIconFor(it); if(ic){ if(ic.h3||phLive(ic)){ const i=icons.indexOf(ic); if(i>=0) icons.splice(i,1); } else ic.del3=true; } PR.sel=null; phRebuild(true); render(); drawUI(); toast(`${it.n} removed (Ctrl+Z to bring it back)`); return true; }
+  if(e.code==='BracketLeft'||e.code==='BracketRight'){ pushUndo(); phApply(it,{sc:(it.sc||1)*(e.code==='BracketRight'?1.1:1/1.1)}); render(); return true; }
+  if(e.code==='PageUp'||e.code==='PageDown'){ pushUndo(); phApply(it,{zoff:(it.z-PR.hAt(it.x,it.y))+(e.code==='PageUp'?20:-20)*(e.shiftKey?5:1)}); render(); return true; }
+  if(e.code==='KeyR'){ pushUndo(); const ic=phIconFor(it); if(!ic) return true; const step=e.shiftKey?-15:15; phSetRot(ic,phE(ic).rot+step); it.rot=phE(ic).rot; phQuickUpdate(it); render(); return true; }
+  return false; }
 function phWire2(cv){ let dr=null;
+  const sel=document.createElement('canvas'); sel.id='phSel'; sel.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none'; cv.after(sel);
   cv.addEventListener('contextmenu',e=>e.preventDefault());
-  cv.addEventListener('pointerdown',e=>{ dr={x:e.clientX,y:e.clientY,pan:e.button===2}; cv.setPointerCapture(e.pointerId); cv.style.cursor='grabbing'; });
-  cv.addEventListener('pointermove',e=>{ if(!dr||!PR.R) return; const dx=e.clientX-dr.x, dy=e.clientY-dr.y; dr.x=e.clientX; dr.y=e.clientY;
+  cv.addEventListener('mousedown',e=>{ if(e.button===1) e.preventDefault(); });   // no browser auto-scroll on the middle button
+  cv.addEventListener('pointerdown',e=>{ if(dr&&dr.drag) return;   // a second button while holding a prop: handled in pointermove
+    dr={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,pan:e.button===2,look:e.button===1,moved:false}; cv.setPointerCapture(e.pointerId);
+    { const r=cv.getBoundingClientRect(), mx=e.clientX-r.left, my=e.clientY-r.top, near=e.button===0&&phHandleAt(mx,my);
+      if(near){ pushUndo(); const it=PR.sel, H=phHandles(it); dr.handle=near; dr.moved=true; dr.c=H.center; dr.rot0=it.rot||0; dr.sc0=it.sc||1; dr.z0=it.z-PR.hAt(it.x,it.y);
+        dr.a0=Math.atan2(my-H.center[1],mx-H.center[0]); dr.d0=Math.max(8,Math.hypot(mx-H.center[0],my-H.center[1])); dr.my0=my; dr.wpp=H.center[2]*2*Math.tan(PR.R.fov/2)/r.height;
+        cv.style.cursor=near==='height'?'ns-resize':near==='scale'?'nwse-resize':'alias'; return; } }
+    if(e.button===0&&PR.sel&&phPick(e.clientX,e.clientY,PR.sel)===PR.sel){ dr.drag=true; const g=phGroundAt(e.clientX,e.clientY); dr.off=g?[PR.sel.x-g[0],PR.sel.y-g[1]]:[0,0]; pushUndo(); }
+    cv.style.cursor=dr.drag?'move':'grabbing'; });
+  cv.addEventListener('pointermove',e=>{ PR.mouse=[e.clientX,e.clientY]; if(!dr||!PR.R){ if(PR.R&&PR.sel&&!dr){ const r=cv.getBoundingClientRect(), hn=phHandleAt(e.clientX-r.left,e.clientY-r.top); cv.style.cursor=hn?(hn==='height'?'ns-resize':hn==='scale'?'nwse-resize':'alias'):phPick(e.clientX,e.clientY,PR.sel)===PR.sel?'move':'grab'; } return; }
+    if(dr.handle){ const r=cv.getBoundingClientRect(), mx=e.clientX-r.left, my=e.clientY-r.top, it=PR.sel; if(!it) return;
+      if(dr.handle==='rotate'){ let d=-(Math.atan2(my-dr.c[1],mx-dr.c[0])-dr.a0)*180/Math.PI; if(e.shiftKey) d=Math.round(d/15)*15; phApply(it,{rot:dr.rot0+d}); }
+      else if(dr.handle==='scale') phApply(it,{sc:dr.sc0*Math.hypot(mx-dr.c[0],my-dr.c[1])/dr.d0});
+      else phApply(it,{zoff:dr.z0-(my-dr.my0)*dr.wpp});
+      return; }
+    const dx=e.clientX-dr.x, dy=e.clientY-dr.y; dr.x=e.clientX; dr.y=e.clientY; if(Math.hypot(e.clientX-dr.x0,e.clientY-dr.y0)>4) dr.moved=true;
+    if(dr.drag&&(e.buttons&4)){ PR.R.yaw+=dx*.005; PR.R.pitch=clamp(PR.R.pitch-dy*.005,-1.5,1.2); phRender(); return; }   // middle button while holding a prop: look around, the prop stays put
+    if(dr.drag){ const g=phGroundAt(e.clientX,e.clientY); if(!g) return; const ic=phIconFor(PR.sel); if(!ic) return; const WS=PR.d.W*100;
+      const nx=clamp(g[0]+dr.off[0],0,WS), ny=clamp(g[1]+dr.off[1],0,WS), dz=PR.sel.z-PR.hAt(PR.sel.x,PR.sel.y); phSetPos(ic,nx/WS*R,R-ny/WS*R); PR.sel.x=nx; PR.sel.y=ny; PR.sel.z=PR.hAt(nx,ny)+dz; phQuickUpdate(PR.sel); return; }
     if(dr.pan){ const k=Math.max(1,(PR.R.eye[2]-PR.hAt(PR.R.eye[0],PR.R.eye[1]))*.004); phFly(0,-dx*k,dy*k); }
     else { PR.R.yaw+=dx*.005; PR.R.pitch=clamp(PR.R.pitch-dy*.005,-1.5,1.2); phRender(); } });
-  cv.addEventListener('pointerup',()=>{ dr=null; cv.style.cursor='grab'; });
+  cv.addEventListener('pointerup',e=>{ if(dr&&dr.drag&&e.button===1){ const g=phGroundAt(e.clientX,e.clientY); if(g){ dr.off=[PR.sel.x-g[0],PR.sel.y-g[1]]; } dr.x=e.clientX; dr.y=e.clientY; return; }   // let go of the middle button: carry on holding the prop
+    if(dr&&!dr.moved&&!dr.pan&&!dr.look&&e.button===0&&PR.R){ PR.sel=phPick(e.clientX,e.clientY); phSelNote(); phDrawSel(); }
+    if(dr&&(dr.drag||dr.handle)){ phRebuild(true); render(); drawUI(); } dr=null; cv.style.cursor='grab'; });
   cv.addEventListener('wheel',e=>{ e.preventDefault(); if(!PR.R) return; const k=Math.max(40,(PR.R.eye[2]-PR.hAt(PR.R.eye[0],PR.R.eye[1]))*.25); phFly(e.deltaY<0?k:-k,0,0); },{passive:false}); }
 
 function phMove(r,f){ const c=PH.cam, s=c.dist*.0018, fx=Math.cos(c.yaw), fy=Math.sin(c.yaw); c.tx=clamp(c.tx+(fy*r+fx*f)*s,-500,PH.ter.WS+500); c.ty=clamp(c.ty+(-fx*r+fy*f)*s,-500,PH.ter.WS+500); c.tz=PH.hAt(c.tx,c.ty); }
@@ -2485,15 +2668,29 @@ async function loadS2Z(file){
     for(const line of txt.split(/\r?\n/)){ const p=line.trim().split(/\s+/); if(p.length<5||!/^create(object|reference)$/i.test(p[0])) continue;
       const x=parseFloat(p[2]),y=parseFloat(p[3]); if(!isFinite(x)||!isFinite(y)) continue;
       objs.push({n:p[1],x,y,z:parseFloat(p[4])||0,rot:parseFloat(p[5])||0,sc:parseFloat(p[6])||1}); } }
-  const folders={}; const shName=pickF('.shdref');
+  const folders={}; let groundCol=null; const shName=pickF('.shdref');
   if(shName){ const txt=new TextDecoder('latin1').decode(await z.read(shName));
-    for(const m of txt.matchAll(/\/textures\/terrain\/([^\/]+)\//gi)){const k=m[1].toLowerCase();folders[k]=(folders[k]||0)+1;} }
+    // which terrain folder each texture slot comes from, then how much of the map each one actually covers
+    const slot={}; for(const m of txt.matchAll(/(\d+)\s*=\s*(?:\S*\/)?textures\/terrain\/([^\/]+)\//gi)) slot[+m[1]]=m[2].toLowerCase();
+    const grid=async ext=>{ const n=pickF(ext); if(!n) return null; const b=await z.read(n); const v=new DataView(b.buffer,b.byteOffset,b.byteLength), w=v.getInt32(0,true), hh=v.getInt32(4,true); return w>0&&hh>0&&b.byteLength>=8+w*hh?b.subarray(8,8+w*hh):null; };
+    const sm=await grid('.sm'), sm2=await grid('.sm2'), am=await grid('.am');
+    if(sm&&Object.keys(slot).length){ for(let i=0;i<sm.length;i++){ const a=am&&sm2?am[i]/255:0, f1=slot[sm[i]], f2=sm2&&slot[sm2[i]];
+        if(f1) folders[f1]=(folders[f1]||0)+(1-a); if(f2&&a>0) folders[f2]=(folders[f2]||0)+a; }
+      // the ground's real colour: textures (not cliffs) weighted by how much they cover, tinted by the colour map
+      const key={}; for(const m of txt.matchAll(/(\d+)\s*=\s*(?:\S*\/)?textures\/terrain\/(\S+)/gi)) key[+m[1]]=m[2].toLowerCase().replace(/\.[^.\/]*$/,'').replace(/[^a-z0-9]+/g,'_');
+      const cm=await (async()=>{ const n=pickF('.cm'); if(!n) return null; const b=await z.read(n); return b.byteLength>=8+sm.length*3?b.subarray(8,8+sm.length*3):null; })();
+      let R=0,G=0,B=0,Wt=0; for(let i=0;i<sm.length;i++){ const a=am&&sm2?am[i]/255:0;
+        for(const [s,w] of [[sm[i],1-a],[sm2?sm2[i]:0,a]]){ const k=key[s]; if(w<=0||!k||/canyon|cliff/.test(k)||!TEX_AVG[k]) continue; const c=TEX_AVG[k], t=cm?[cm[i*3]/180,cm[i*3+1]/180,cm[i*3+2]/180]:[1,1,1];
+          R+=parseInt(c.slice(0,2),16)*t[0]*w; G+=parseInt(c.slice(2,4),16)*t[1]*w; B+=parseInt(c.slice(4,6),16)*t[2]*w; Wt+=w; } }
+      if(Wt>sm.length*.2) groundCol=[R/Wt,G/Wt,B/Wt]; }
+    else for(const m of txt.matchAll(/(?:^|\/|=\s*)textures\/terrain\/([^\/]+)\//gim)){const k=m[1].toLowerCase();folders[k]=(folders[k]||0)+1;} }
   const name=file.name.replace(/\.(s2z|zip)$/i,'');
-  return {name,W,H,raw,objs,folders,src:new Uint8Array(fileBuf),srcName:file.name};   // the original file, kept for the Update-my-map button
+  const carves=[]; { const cn=pickF('.carve'); if(cn) for(const m of new TextDecoder('latin1').decode(await z.read(cn)).matchAll(/carve\s+capsule\s+([-\d.eE+\s]+)/gi)){ const v=m[1].trim().split(/\s+/).map(Number); if(v.length>=6&&v.slice(0,6).every(isFinite)) carves.push(v.slice(0,7)); } }
+  return {name,W,H,raw,objs,folders,groundCol,carves,src:new Uint8Array(fileBuf),srcName:file.name};   // the original file, kept for the Update-my-map button
 }
 
 /* ---------------- Map processing ---------------- */
-function setMap(m, {keepEdits=false, autoTheme=true}={}){
+function setMap(m, {keepEdits=false, autoTheme=true}={}){ if(typeof showUploads==='function') showUploads(null);
   // normalise and flip (heightmap row 0 is the south edge)
   let mn=Infinity,mx=-Infinity; for(const v of m.raw){if(v<mn)mn=v;if(v>mx)mx=v;}
   const rng=(mx-mn)||1, W=m.W, H=m.H, hm=new Float32Array(W*H);
@@ -2548,9 +2745,16 @@ function setMap(m, {keepEdits=false, autoTheme=true}={}){
   baseKey=null;
   if(!keepEdits){
     S.water=false;   // ponds and rivers in Savage are water objects (shown as waterfall icons), not a water plane
-    paint=new Int8Array(N); S.thr=Math.round(otsu()*1000)/10; S.detect=tiles.seeds.length?'game':'height'; S.name=''; S.title=''; resetIcons(); }
-  if(autoTheme && m.folders){ let best=null,bc=0; for(const [f,c] of Object.entries(m.folders)) if(c>bc&&SHDREF_THEME[f]){best=f;bc=c;}
-    const t=THEMES.findIndex(t=>t.name===(SHDREF_THEME[best]||'Grassland')); applyTheme(t<0?0:t,true); }
+    paint=new Int8Array(N); S.thr=59; S.detect=tiles.seeds.length?'game':'height'; S.name=''; S.title=''; resetIcons(); }
+  if(autoTheme && m.folders){ let best=null,bc=0; for(const [f,c] of Object.entries(m.folders)) if(c>bc&&SHDREF_THEME[f]&&f!=='canyon_wall'){best=f;bc=c;}
+    if(!best&&m.folders.canyon_wall) best='canyon_wall';
+    const tot=Object.values(m.folders).reduce((a,b)=>a+b,0)||1, snowy=(m.folders.snow||0)/tot>.5;   // a snow map stays snowy even when its snow is greyish
+    const base=snowy?'Snow':groundTheme(m.groundCol)||SHDREF_THEME[best]||'Grassland';
+    // like a made map, a loaded map gets one of the styles that suit its ground, the same one every time for the same map
+    const kin={Grassland:['Basic','Classic','Meadow'],Meadow:['Basic','Meadow','Classic'],Jungle:['Jungle','Swamp','Meadow'],Swamp:['Swamp','Jungle'],Moss:['Moss','Autumn','Classic'],
+      Autumn:['Autumn','Wheat'],Wheat:['Wheat','Autumn','Desert'],Desert:['Desert','Red clay'],Snow:['Snow','Ice night'],Stone:['Stone'],'Red clay':['Red clay','Desert']}[base]||(base==='Grassland'?['Basic']:[base]);
+    const pick=kin[seedNum(String(m.name||'map').toLowerCase()+'|look')%kin.length];
+    const t=THEMES.findIndex(t=>t.name===pick); applyTheme(t<0?0:t,true); }
   undoStack.length=0; redoStack.length=0;
   syncInputs(); updateStatus(); render();
 }
@@ -2564,6 +2768,16 @@ function otsu(){
   return (bt+1)/256;
 }
 
+// only one waterfall icon per stretch of map: maps often stack several waterfall pieces (falls, split streams, rapids) in one spot
+const isFallIcon=ic=>ic.t==='waterfall'||ic.t==='stamp'&&/^(waterfall2|riverfalls|m26_wf_)/.test(String(ic.k||''));
+function thinWaterfalls(list,tiles=4){ const gap=tiles*R/((map&&map.W)||64), kept=[];
+  return list.filter(ic=>{ if(!isFallIcon(ic)||ic.link) return true; if(kept.some(k=>Math.hypot(k.x-ic.x,k.y-ic.y)<gap)) return false; kept.push(ic); return true; }); }
+// which way a waterfall's pool should point: towards the most walkable ground around it (the picture's pool is at the bottom)
+const FALL_FACE=new WeakMap();
+function fallFacing(ic){ if(!finalMask) return 0; const key=Math.round(ic.x)+','+Math.round(ic.y)+','+(lastDOut?lastDOut.length:0)+','+renderStamp;
+  const c=FALL_FACE.get(ic); if(c&&c[0]===key) return c[1]; let sx=0,sy=0; const reach=R/((map&&map.W)||64)*3.5;
+  for(let k=0;k<48;k++){ const t=k/48*Math.PI*2, cx=Math.cos(t), cy=Math.sin(t); for(let r=reach*.25;r<=reach;r+=reach/6){ const x=Math.round(ic.x+cx*r), y=Math.round(ic.y+cy*r); if(x<0||y<0||x>=R||y>=R) continue; if(finalMask[y*R+x]===1){ sx+=cx/r; sy+=cy/r; } } }
+  const a=(sx||sy)?Math.atan2(-sx,sy)*180/Math.PI:0; FALL_FACE.set(ic,[key,a]); return a; }
 function resetIcons(){
   icons=[]; if(!map) return;
   const ww=map.W*100, hh=map.H*100;
@@ -2572,6 +2786,10 @@ function resetIcons(){
   map.objs.forEach((o,oi)=>{ let t=classify(o.n); if(!t) return;
     // ladders are kept (hidden) so a remade map still has them
     const ic={t,x:o.x/ww*R,y:R-o.y/hh*R,rot:o.rot,sc:clamp(o.sc,.5,2.5),src:'map',oi}; ic.n=o.n; ic.osc=o.sc; icons.push(ic); });
+  { const main=icons.filter(ic=>ic.t==='waterfall'&&/^waterfall$/i.test(ic.n)), keep=new Set(thinWaterfalls([...main,...icons.filter(ic=>!main.includes(ic))]));   // the main falls win over split streams and rapids
+    icons=icons.filter(ic=>keep.has(ic)); }
+  // the map's own tunnels (its .carve file): a cave at each end, joined by the dotted tunnel line
+  (map.carves||[]).slice(0,32).forEach((v,k)=>{ const id=900001+k; for(const [X,Y] of [[v[0],v[1]],[v[3],v[4]]]) icons.push({t:'cave',x:clamp(X/ww*R,0,R),y:clamp(R-Y/hh*R,0,R),rot:0,sc:.65,moved:true,link:id,src:'map'}); });
   map.iconOi=new Set(icons.map(ic=>ic.oi));
 }
 
@@ -2812,7 +3030,8 @@ let finalMask=null, lastDOut=null, raf=0;
 
 function render(){ if(!raf) raf=requestAnimationFrame(()=>{raf=0;doRender();}); }
 var autoDirty=false;
-function doRender(){ autoDirty=true;
+let renderStamp=0;
+function doRender(){ autoDirty=true; renderStamp++;
   if(!Hs) return;
   const base=getBaseMask(); const M=new Uint8Array(N);
   for(let i=0;i<N;i++) M[i]=paint[i]>0?1:paint[i]<0?0:base[i];
@@ -2879,7 +3098,7 @@ const CAT_OF={infirmary:'infirmary',sawmill:'sawmill',plank:'plank',woodplat:'pl
 const CAT_LABEL={yours:'Your icons',sawmill:'Sawmills',infirmary:'Infirmaries',redstone:'Redstone mines',gold:'Gold mines',auto:'Autominers',flag:'Spawn flags',bridge:'Bridges & platforms',ladder:'Stairs',
   cave:'Caves',tower:'Ruined towers',grimm:"Grimm's walls",water:'Waterfalls',wall:'Walls',fence:'Fences',tree:'Trees',rock:'Rocks',npc:'NPCs / creatures',deco:'Your decorations',base:'Bases (and the way they face)',prop:'Props (huts, ruins…)'};
 const catOf=ic=>ic.t==='stamp'&&String(ic.k).startsWith('u_')?'yours':CAT_OF[ic.t];
-const CAT_DEFAULT={yours:true,sawmill:true,infirmary:true,plank:false,grimm:true,tower:true,redstone:true,gold:true,auto:true,flag:true,bridge:true,ladder:true,cave:true,water:true,wall:true,fence:false,tree:false,rock:false,npc:false,deco:true,base:false,prop:false};
+const CAT_DEFAULT={yours:true,sawmill:true,infirmary:true,plank:false,grimm:true,tower:true,redstone:true,gold:true,auto:true,flag:true,bridge:true,ladder:true,cave:true,water:true,wall:true,fence:false,tree:true,rock:false,npc:false,deco:true,base:false,prop:false};
 const TYPE_NAME={sawmill:'Sawmill',infirmary:'Infirmary',plank:'Wooden platform (square)',woodplat:'Wooden platform',snowpine:'Snowy pine',grimm:"Grimm's wall",grimmrope:"Grimm's wall 2",tower:'Ruined tower',goldretro:'Retro Goldstone',gold:'Gold mine',redstone:'Redstone mine',redsmall:'Small redstone mine',redauto:'Redstone autominer',goldauto:'Gold autominer',flag:'Spawn flag',npc:'Creature',tree:'Leafy tree',treedark:'Dark tree',pine:'Pine tree',
   snowtree:'Snowy tree',palm:'Palm',deadtree:'Dead tree',bridge:'Wooden bridge',stonebridge:'Stone bridge',platform:'Tree platform',stairs:'Stairs',
   cave:'Cave',waterfall:'Waterfall',rock:'Rocks',snowrock:'Snowy rocks',wall:'Stone wall',fence:'Fence'};
@@ -3051,6 +3270,7 @@ function drawIcon0(ctx,ic){
   else if(t==='plank') ctx.rotate((-(ic.rot||0)+(ic.urot||0))*Math.PI/180);   // follows the object's angle
   else if(TURNS(t)) ctx.rotate(((ic.rot??299)-299)*Math.PI/180);   // the copied picture already faces like a rot-299 platform
   else if(ic.urot) ctx.rotate(ic.urot*Math.PI/180);          // your own turn (R key / Rotate slider)
+  else if(isFallIcon(ic)){ const a=fallFacing(ic); if(a) ctx.rotate(a*Math.PI/180); }   // a waterfall's pool faces the playable ground
   ctx.shadowColor=tree?'rgba(0,0,0,.55)':'rgba(0,0,0,.4)'; ctx.shadowBlur=(tree?7:3)*k;
   ctx.shadowOffsetX=(tree?-5:-2)*k; ctx.shadowOffsetY=(tree?3:1.5)*k;
   if(d&&im&&(im instanceof HTMLCanvasElement||im.complete&&im.naturalWidth)){
@@ -3076,8 +3296,11 @@ function computeMerge(){
     if(list.some(k=>Math.hypot(k.x-ic.x,k.y-ic.y)<r*(S.isz/20))) mergedHidden.add(ic); else list.push(ic); }
 }
 function iconVisible(ic){
+  if(ic.h3&&!phIsProp(ic)) return false;          // made or changed only in 3D, with Update minimap off
+  if(ic.del3&&phIsProp(ic)) return false;
   if(catOf(ic)==='yours') return S.cats.yours!==false;   // your own uploaded icons: the "Your icons" tick box
   if(ic.src==='user') return true;                 // icons you placed always show, whatever the tick boxes say
+  if(map&&map.ownPic&&map.picture&&ic.src==='map') return false;   // the map's own minimap already shows them
   if(!S.cats[catOf(ic)]) return false;
   if(mergedHidden.has(ic)) return false;
   if(TREE_TYPES.has(ic.t) && ic.src!=='user' && !ic.moved && S.treeAmt<100 && hash(Math.round(ic.x*7),Math.round(ic.y*7),5)*100>=S.treeAmt) return false;
@@ -3104,7 +3327,7 @@ function drawIcons(ctx,forScreen){
 // X-ray: creatures, bases and anything you've marked "X-ray only" can be seen and edited on screen, but they
 // never appear on the finished minimap (they still go into the playable map export).
 function onMinimap(ic){ return iconVisible(ic)&&!ic.xr; }
-function xrayIcon(ic){ return ic.xr||((catOf(ic)==='npc'||catOf(ic)==='base'||catOf(ic)==='prop')&&!S.cats[catOf(ic)]); }
+function xrayIcon(ic){ if(ic.h3&&!phIsProp(ic)||ic.del3&&phIsProp(ic)) return false; return ic.xr||((catOf(ic)==='npc'||catOf(ic)==='base'||catOf(ic)==='prop')&&!S.cats[catOf(ic)]); }
 function xrayOrder(){ return icons.filter(ic=>xrayIcon(ic)&&(ic.xr?iconVisible(ic)||ic.t==='npc'||ic.t==='base'||ic.t==='prop':true)); }
 function drawGhost(ctx,ic){
   ctx.save(); ctx.globalAlpha=.6; drawIcon(ctx,ic); ctx.globalAlpha=1;
@@ -3244,7 +3467,7 @@ for(const b of $$('[data-mirror]')) b.onclick=()=>mirrorCopy(b.dataset.mirror);
 /* ---------------- Undo ---------------- */
 const undoStack=[], redoStack=[];
 function snap(){ return {paint:paint.slice(),icons:JSON.stringify(icons),text:JSON.stringify([S.tpos,S.tx,S.ty,S.cpos,S.cx,S.cy])}; }
-function pushUndo(){ autoDirty=true; undoStack.push(snap()); if(undoStack.length>40) undoStack.shift(); redoStack.length=0; }
+function pushUndo(){ autoDirty=true; undoStack.push(snap()); if(undoStack.length>40) undoStack.shift(); redoStack.length=0; phHist(); }
 function restoreSnap(s){ paint=s.paint; icons=JSON.parse(s.icons); if(s.text) [S.tpos,S.tx,S.ty,S.cpos,S.cx,S.cy]=JSON.parse(s.text); syncInputs(); selected=-1; updateSel(); render(); }
 // Whole-map snapshots, so loading a map or starting a blank layout can be undone too
 function fullSnap(){ return {kind:'map', map, S:JSON.stringify(S), paint:paint.slice(), icons:JSON.stringify(icons), theme:themeIdx}; }
@@ -3260,10 +3483,10 @@ function beforeMapChange(){ return map ? {snapState:fullSnap(), u:undoStack.slic
 function afterMapChange(b){ if(!b) return; undoStack.length=0; undoStack.push(...b.u, b.snapState); if(undoStack.length>40) undoStack.shift(); redoStack.length=0; }
 function undo(){ if(!undoStack.length) return; const top=undoStack.pop();
   if(top.kind==='map'){ redoStack.push(fullSnap()); restoreFull(top); toast('Previous map restored'); return; }
-  redoStack.push(snap()); restoreSnap(top); }
+  redoStack.push(snap()); restoreSnap(top); phHist(); }
 function redo(){ if(!redoStack.length) return; const top=redoStack.pop();
   if(top.kind==='map'){ undoStack.push(fullSnap()); restoreFull(top); return; }
-  undoStack.push(snap()); restoreSnap(top); }
+  undoStack.push(snap()); restoreSnap(top); phHist(); }
 
 /* ---------------- Pointer editing ---------------- */
 function pt(e){ const r=ui.getBoundingClientRect(); return {x:PANX+(e.clientX-r.left)/r.width*R/ZOOM, y:PANY+(e.clientY-r.top)/r.height*R/ZOOM}; }
@@ -3569,6 +3792,7 @@ function copyIcon(){ const ic=icons[selected]; iconClip=JSON.parse(JSON.stringif
 function pasteIcon(){ if(!map) return; pushUndo(); pasteN++;
   const c=JSON.parse(JSON.stringify(iconClip)), off=14*pasteN; delete c.link;
   const p=hover&&hover.x>=0&&hover.x<=R&&hover.y>=0&&hover.y<=R ? hover : {x:clamp(iconClip.x+off,0,R),y:clamp(iconClip.y+off,0,R)};
+  delete c.h3; delete c.wx; delete c.wy; delete c.wrot; delete c.del3;
   if(c.src==='map'){ markMoved(c); }                           // a copy is yours: it keeps its size and always shows
   c.src='user'; c.x=p.x; c.y=p.y; delete c.osc;
   icons.push(c); if(mode!=='select') setMode('select'); selected=icons.length-1; updateSel(); render(); drawUI(); }
@@ -3669,33 +3893,62 @@ for(const el of [box,dropZone,document.body]){
   el.addEventListener('dragleave',e=>{ if(e.target===el) box.classList.remove('dragging');});
   el.addEventListener('drop',e=>{e.preventDefault();box.classList.remove('dragging');handleFiles([...e.dataTransfer.files]);});
 }
+function showUploads(list){ const el=$('#upList'); if(!el) return; if(!list||!list.length){ el.hidden=true; el.innerHTML=''; return; }
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  el.innerHTML='<span class="uph">Added:</span>'+list.map(([n,r,bad])=>`<span class="upf${bad?' bad':''}" title="${esc(n)}">${esc(n)}<i>${esc(r)}</i></span>`).join('')+'<button class="upx" title="Hide this list" aria-label="Hide this list">&times;</button>';
+  el.hidden=false; el.querySelector('.upx').onclick=()=>showUploads(null); }
 async function handleFiles(files){
+  const upl=[], role=f=>/\.s2z$/i.test(f.name)?'map':/\.zip$/i.test(f.name)?'zip':/\.json$/i.test(f.name)?'project':/\.(jpe?g|png|bmp)$/i.test(f.name)?'picture':'file';
+  const allIn=files.slice();
+  try{ await handleFiles0(files,upl); }
+  finally{ // what was added, and what each file was used as
+    const used=new Map(upl.map(u=>[u[0],u])); showUploads(allIn.flatMap(f=>{ const u=used.get(f.name); if(u) return [u,...upl.filter(x=>x[3]===f.name)]; return [[f.name,'not used',true]]; }).filter((u,i,a)=>a.findIndex(v=>v[0]===u[0]&&v[1]===u[1])===i)); }
+}
+async function handleFiles0(files,upl){
   files.sort((a,b)=>(/\.(s2z|zip|json)$/i.test(b.name))-(/\.(s2z|zip|json)$/i.test(a.name)));
+  const withPic=files.some(f=>/\.(s2z|zip)$/i.test(f.name))?files.find(f=>/\.(jpe?g|png|bmp)$/i.test(f.name)):null;   // a map and its minimap, uploaded together
   if(files.some(f=>/\.(s2z|zip|json)$/i.test(f.name))) files=files.filter(f=>/\.(s2z|zip|json)$/i.test(f.name));
+  const hasMap=files.some(f=>/\.(s2z|zip)$/i.test(f.name)), projFile=hasMap?files.find(f=>/\.json$/i.test(f.name)):null;   // a map and its project, uploaded together
+  if(projFile) files=files.filter(f=>f!==projFile);
   for(const f of files){
     try{
       if(f.size>MAX_FILE) throw new Error(f.name+' is too large (over 100 MB).');
       const bm=/\.(s2z|zip|json|jpe?g|png|bmp)$/i.test(f.name)?beforeMapChange():null;
-      if(/\.(s2z|zip)$/i.test(f.name)){ $('#status').textContent='Reading '+f.name+'…'; const m=await loadS2Z(f); S.syncOn=false;   // every map starts with map updates off
+      if(/\.(s2z|zip)$/i.test(f.name)){ $('#status').textContent='Reading '+f.name+'…'; const inner=await unwrapMapZip(f); const m=await loadS2Z(inner.map); S.syncOn=false;   // every map starts with map updates off
+        S.cats.tree=true;   // trees always show on a newly loaded map, whatever an old project or autosave remembered
         S.cats.wall=false;   // the map's own walls stay off the minimap (tick Walls under Icons to show them)
-        if(typeof edenDefaults!=='undefined'&&edenDefaults){ edenDefaults=false; S.cats.tree=CAT_DEFAULT.tree; S.treeAmt=100; S.merge=true; S.capHigh=true; S.title=''; } setMap(m); buildCatChecks();
-        toast(`Loaded ${m.name} — style auto-picked: ${THEMES[themeIdx].name}`); }
-      else if(/\.json$/i.test(f.name)){ await loadProject(JSON.parse(await f.text())); toast('Project loaded'); }
-      else if(/\.(jpe?g|png|bmp)$/i.test(f.name)){ const m=await loadPictureMap(f); setMap(m,{autoTheme:false}); buildCatChecks(); toast(`Picture loaded: add icons, a title and a credit on top, then save it`); }
+        if(typeof edenDefaults!=='undefined'&&edenDefaults){ edenDefaults=false; S.cats.tree=CAT_DEFAULT.tree; S.capHigh=true; S.title=''; }
+        S.treeAmt=45; S.merge=false; setMap(m);   // trees drawn the same way as on a made map
+        buildCatChecks();
+        let proj=null; try{ if(projFile) proj=JSON.parse(await projFile.text()); else if(inner.proj) proj=JSON.parse(inner.proj); }catch(e){ toast('Couldn\u2019t read the project: '+e.message); }
+        upl.push([f.name,/\.zip$/i.test(f.name)?'map zip':'map']);
+        if(/\.zip$/i.test(f.name)&&inner.map!==f){ upl.push([inner.map.name,'map (in zip)',false,f.name]); if(inner.proj) upl.push([inner.projName||'project','project (in zip)',false,f.name]); if(inner.pic&&!proj) upl.push([inner.picName||'picture','minimap picture (in zip)',false,f.name]); }
+        if(projFile) upl.push([projFile.name,'project']); if(withPic&&!proj) upl.push([withPic.name,'minimap picture']);
+        if(proj){ const r=projOntoMap(proj); toast(`Loaded ${m.name} with your project's look${r.kept?` and ${r.kept} of your own icon${r.kept===1?'':'s'}`:''}`); }
+        const pic=proj?null:(withPic||inner.pic);
+        if(proj){}
+        else if(pic){ await useOwnPicture(pic); toast(`Loaded ${m.name} with its minimap: add or move icons on top, or switch to drawing a new one under the map`); }
+        else toast(`Loaded ${m.name} — style auto-picked: ${THEMES[themeIdx].name}`); }
+      else if(/\.json$/i.test(f.name)){ await loadProject(JSON.parse(await f.text())); upl.push([f.name,'project']); toast('Project loaded'); }
+      else if(/\.(jpe?g|png|bmp)$/i.test(f.name)){ const m=await loadPictureMap(f); setMap(m,{autoTheme:false}); buildCatChecks(); upl.push([f.name,'picture']); toast(`Picture loaded: add icons, a title and a credit on top, then save it`); }
       else toast('Not sure what to do with '+f.name);
       afterMapChange(bm);
-    }catch(err){ console.error(err); toast(err.message||String(err)); updateStatus(); }
+    }catch(err){ console.error(err); toast(err.message||String(err)); updateStatus(); upl.push([f.name,'couldn\u2019t load',true]); }
   }
 }
 function syncable(){ return !!(map&&map.src&&!map.blank&&!map.sample&&map.iconOi); }
 function updateWelcome(){ const sw=$('#syncWrap'); if(sw) sw.hidden=!syncable(); const sb=$('#syncBody'); if(sb) sb.hidden=!S.syncOn; const w=$('#welcome'); if(w) w.hidden=!(map&&map.sample)||welcomeOff; }
 let welcomeOff=false;
-function updateStatus(){ updateWelcome();
+function photoAllowed(){ return !!(map&&(!map.picture||map.ownPic)&&(map.raw||finalMask)); }   // a real map, not just a picture of one
+function updatePhotoBtn(){ const ok=photoAllowed(), b=$('#photoBtn'), p=$('#ppPhoto');
+  if(b){ b.disabled=!ok; b.style.opacity=ok?'':'.45'; b.title=ok?'Photo mode: walk around the map in 3D, as it looks in the game':'Photo mode needs a real map: upload a .s2z or make one (a minimap picture has no terrain to show in 3D)'; }
+  if(p){ p.disabled=!ok; p.style.opacity=ok?'':'.45'; } }
+function updateStatus(){ updateWelcome(); updatePhotoBtn(); updateOwnPicBtn();
   if(!map){ $('#status').innerHTML='No map loaded'; return; }
   const c={}; for(const ic of icons){c[catOf(ic)]=(c[catOf(ic)]||0)+1;}
   $('#status').innerHTML = map.sample ? (welcomeOff?'Showing <b>eden2</b> as an example — start a new map or upload your own <b>.s2z</b> map.':'No map yet — start a new map, or upload one of yours (<b>.s2z</b>) to make its minimap.')
     : map.blank ? `<b>Blank ${map.W}×${map.H} layout</b> (editor starter map) — paint walls with <b>Background</b>, then save it as an editor map.`
-    : map.picture ? `<b>${esc(map.name)}</b> · picture` : map.fromImage ? `<b>${esc(map.name)}</b> · heightmap image ${map.W}×${map.H}`
+    : map.picture&&map.ownPic ? `<b>${esc(map.name)}</b> · with its own minimap` : map.picture ? `<b>${esc(map.name)}</b> · picture` : map.fromImage ? `<b>${esc(map.name)}</b> · heightmap image ${map.W}×${map.H}`
     : `<b>${esc(map.name)}</b> · ${map.W}×${map.H} grid`;
 }
 
@@ -3708,18 +3961,10 @@ function projectJSON(){
   return JSON.stringify({app:'savage-minimap-maker',v:1,map:{name:map.name,W:map.W,H:map.H,raw:b64(new Uint8Array(map.raw.buffer.slice(0))),objs:map.objs,folders:map.folders,sample:!!map.sample,picture:map.pictureURL||undefined},
     settings:S,theme:themeIdx,paint:rle(paint),icons,userIcons:{...Object.fromEntries(icons.filter(ic=>ic.t==='stamp'&&String(ic.k).startsWith('u_')&&ICON_DATA[ic.k]).map(ic=>{ const {src,w,h,label}=ICON_DATA[ic.k]; return [ic.k,{src,w,h,label}]; })),...USER_ICONS}});
 }
-async function loadProject(p){
-  if(!p||p.app!=='savage-minimap-maker'||!p.map) throw new Error('That JSON is not a minimap project.');
-  const W=Math.round(num(p.map.W,2,4096,0)), H=Math.round(num(p.map.H,2,4096,0));
-  if(!W||!H||typeof p.map.raw!=='string') throw new Error('That project file looks damaged.');
-  const u=unb64(p.map.raw); if(u.byteLength<W*H*4) throw new Error('That project file looks damaged.');
-  const raw=new Float32Array(u.buffer.slice(0,W*H*4)); for(let i=0;i<raw.length;i++) if(!Number.isFinite(raw[i])) raw[i]=0;
-  const objs=(Array.isArray(p.map.objs)?p.map.objs:[]).slice(0,60000).filter(o=>o&&typeof o.n==='string')
-    .map(o=>({n:cleanName(o.n),x:num(o.x,-1e6,1e6,0),y:num(o.y,-1e6,1e6,0),z:num(o.z,-1e6,1e6,0),rot:num(o.rot,-1e4,1e4,0),sc:num(o.sc,0,100,1)}));
-  const folders={}; if(p.map.folders&&typeof p.map.folders==='object') for(const [k,v] of Object.entries(p.map.folders).slice(0,200)) if(/^[\w\-]{1,64}$/.test(k)) folders[k]=num(v,0,1e6,0);
-  let pic=null, picURL=null; if(typeof p.map.picture==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(p.map.picture)){ try{ const im=new Image(); im.src=p.map.picture; await im.decode(); pic=pictureCanvas(im); picURL=p.map.picture; }catch(e){} }
-  setMap({name:cleanName(p.map.name)||'map',W,H,raw,objs,folders,sample:!!p.map.sample,...(pic?{fromImage:true,picture:pic,pictureURL:picURL}:{})},{autoTheme:false});
+function projUserIcons(p){
   if(p.userIcons&&typeof p.userIcons==='object'){ for(const [k,v] of Object.entries(p.userIcons).slice(0,500)) addUserIcon(k,v); buildPalette(); }
+}
+function projSettings(p){
   // settings: only known options, each kept to its own type
   const st=p.settings&&typeof p.settings==='object'?p.settings:{};
   for(const k of Object.keys(S_DEFAULT)){ if(!Object.prototype.hasOwnProperty.call(st,k)||k==='cats') continue;
@@ -3732,14 +3977,44 @@ async function loadProject(p){
   S.cats={...CAT_DEFAULT}; if(st.cats&&typeof st.cats==='object') for(const k of Object.keys(CAT_LABEL)) if(k in st.cats) S.cats[k]=!!st.cats[k];
   themeIdx=Math.round(num(p.theme,0,THEMES.length-1,0)); $('#themeName').textContent=THEMES[themeIdx].name; $('#themeCount').textContent=`${themeIdx+1} / ${THEMES.length}`;
   paint=Array.isArray(p.paint)?unrle(p.paint):new Int8Array(N);
+}
+function projIcons(p){
   // icons: only known kinds and fields
-  const ICON_KEYS={link:[1,1e6],tr:[80,175],x:[0,R],y:[0,R],rot:[-1e4,1e4],sc:[.1,10],urot:[-1e4,1e4],op:[0,1],zo:[-1e6,1e6],osc:[0,100]};
-  icons=(Array.isArray(p.icons)?p.icons:[]).slice(0,60000).filter(ic=>ic&&Object.prototype.hasOwnProperty.call(CAT_OF,ic.t)).map(ic=>{
+  const ICON_KEYS={wx:[0,R],wy:[0,R],wrot:[-1e4,1e4],oi:[0,1e7],wsc:[.01,100],zoff:[-5000,5000],link:[1,1e6],tr:[80,175],x:[0,R],y:[0,R],rot:[-1e4,1e4],sc:[.1,10],urot:[-1e4,1e4],op:[0,1],zo:[-1e6,1e6],osc:[0,100]};
+  return (Array.isArray(p.icons)?p.icons:[]).slice(0,60000).filter(ic=>ic&&Object.prototype.hasOwnProperty.call(CAT_OF,ic.t)).map(ic=>{
     const o={t:ic.t}; for(const [k,[lo,hi]] of Object.entries(ICON_KEYS)) if(ic[k]!=null) o[k]=num(ic[k],lo,hi,0);
     if(ic.t==='stamp'){ if(typeof ic.k!=='string'||!Object.prototype.hasOwnProperty.call(ICON_DATA,ic.k)) return null; o.k=ic.k; }
     if(typeof ic.n==='string') o.n=cleanName(ic.n);
     if(typeof ic.col==='string'&&/^#[0-9a-f]{6}$/i.test(ic.col)) o.col=ic.col;
-    o.src=ic.src==='map'?'map':'user'; if(ic.moved) o.moved=true; if(ic.xr) o.xr=true; return o; }).filter(Boolean);
+    o.src=ic.src==='map'?'map':'user'; if(ic.moved) o.moved=true; if(ic.xr) o.xr=true; if(ic.h3) o.h3=true; if(ic.del3) o.del3=true; return o; }).filter(Boolean);
+}
+// A map (.s2z) and its project (.json) uploaded together: the map's own objects, with the project's look and your own icons on top
+function projOntoMap(p){ if(!p||p.app!=='savage-minimap-maker') throw new Error('That JSON is not a minimap project.');
+  projUserIcons(p); projSettings(p); S.syncOn=false; S.cats.tree=true;
+  const ww=map.W*100, hh=map.H*100, mine=projIcons(p), fresh=icons.slice(); let kept=0, tweaked=0;
+  const near=(a,b,d)=>Math.hypot(a.x-b.x,a.y-b.y)<d;
+  for(const ic of mine){ delete ic.wx; delete ic.wy; delete ic.wrot; delete ic.h3; delete ic.del3; delete ic.wsc; delete ic.zoff;
+    if(ic.src==='map'){ // the same object in the map now: keep how you styled its icon
+      const f=fresh.find(q=>q.t===ic.t&&(q.n||'')===(ic.n||'')&&near(q,ic,3)); if(f){ for(const k of ['sc','urot','op','zo','col']) if(ic[k]!=null) f[k]=ic[k]; tweaked++; } continue; }
+    if(ic.t==='cave'&&ic.link&&fresh.some(q=>q.t==='cave'&&q.link&&near(q,ic,6))) continue;          // that tunnel is already in the map
+    const o=SYNC_SKIP.test(ic.t)||ic.link||ic.t==='stamp'?null:(ic.t==='base'?['command_center']:ic.t==='prop'?[ic.n]:objFor(ic));
+    if(o&&o[0]&&fresh.some(q=>q.src==='map'&&near(q,ic,3)&&String((q.t==='prop'?q.n:(objFor(q)||[q.n])[0])||'').toLowerCase()===String(o[0]).toLowerCase())) continue;   // already saved into the map
+    delete ic.oi; ic.src='user'; icons.push(ic); kept++; }
+  baseKey=null; buildCatChecks(); syncInputs(); updateStatus(); render(); return {kept,tweaked}; }
+async function loadProject(p){
+  if(!p||p.app!=='savage-minimap-maker'||!p.map) throw new Error('That JSON is not a minimap project.');
+  const W=Math.round(num(p.map.W,2,4096,0)), H=Math.round(num(p.map.H,2,4096,0));
+  if(!W||!H||typeof p.map.raw!=='string') throw new Error('That project file looks damaged.');
+  const u=unb64(p.map.raw); if(u.byteLength<W*H*4) throw new Error('That project file looks damaged.');
+  const raw=new Float32Array(u.buffer.slice(0,W*H*4)); for(let i=0;i<raw.length;i++) if(!Number.isFinite(raw[i])) raw[i]=0;
+  const objs=(Array.isArray(p.map.objs)?p.map.objs:[]).slice(0,60000).filter(o=>o&&typeof o.n==='string')
+    .map(o=>({n:cleanName(o.n),x:num(o.x,-1e6,1e6,0),y:num(o.y,-1e6,1e6,0),z:num(o.z,-1e6,1e6,0),rot:num(o.rot,-1e4,1e4,0),sc:num(o.sc,0,100,1)}));
+  const folders={}; if(p.map.folders&&typeof p.map.folders==='object') for(const [k,v] of Object.entries(p.map.folders).slice(0,200)) if(/^[\w\-]{1,64}$/.test(k)) folders[k]=num(v,0,1e6,0);
+  let pic=null, picURL=null; if(typeof p.map.picture==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(p.map.picture)){ try{ const im=new Image(); im.src=p.map.picture; await im.decode(); pic=pictureCanvas(im); picURL=p.map.picture; }catch(e){} }
+  setMap({name:cleanName(p.map.name)||'map',W,H,raw,objs,folders,sample:!!p.map.sample,...(pic?{fromImage:true,picture:pic,pictureURL:picURL}:{})},{autoTheme:false});
+  projUserIcons(p);
+  projSettings(p);
+  icons=projIcons(p);
   baseKey=null; buildCatChecks(); syncInputs(); updateStatus(); render();
 }
 
@@ -3750,6 +4025,7 @@ async function getDownloads(){
   return null;
 }
 async function saveFile(filename,blob){
+  filename=String(filename).toLowerCase();   // Savage won't load maps whose names have capitals, so every saved file is lowercase
   const dl=await getDownloads();
   if(dl){ try{ await dl.save({filename,data:blob}); toast('Saved '+filename); return; }
     catch(e){ if(e&&e.code==='declined') return; if(e&&e.code==='rate_limited'){toast('A save prompt is already open');return;}
@@ -3762,7 +4038,12 @@ function exportCanvas(size){ const c=document.createElement('canvas'); c.width=c
 const blobOf=(c,type,q)=>new Promise(r=>c.toBlob(r,type,q));
 const fname=()=> (S.name||(map&&map.name)||'map').replace(/[^\w\-!^.]+/g,'_');
 $('#expJpg').onclick=async()=>saveFile(fname()+'_overhead.jpg',await blobOf(exportCanvas(R),'image/jpeg',.92));
-$('#expPng').onclick=async()=>saveFile(fname()+'_overhead.png',await blobOf(exportCanvas(R),'image/png'));
+$('#expBoth').onclick=async()=>{ const n=fname().toLowerCase(), jpg=new Uint8Array(await (await blobOf(exportCanvas(R),'image/jpeg',.92)).arrayBuffer()), js=new TextEncoder().encode(projectJSON());
+  const parts=[[n+'_overhead.jpg',jpg],[n+'_minimap.json',js]]; let note='';
+  // a map you uploaded and changed: the updated map goes in too, ready for the world folder
+  if(syncable()){ try{ const P=syncPlan(); if(P.moved.length||P.removed.length||P.added.length){ const tc=$('#syncTer'), z=await syncWrite(P,!!(tc&&tc.checked),{bytes:true});
+      parts.push([String(map.srcName||n+'.s2z').replace(/\.zip$/i,'.s2z').toLowerCase(),new Uint8Array(await z.arrayBuffer())]); note=' with your updated map'; } }catch(e){ console.warn(e); toast('Couldn’t add the updated map: '+e.message); } }
+  await saveFile(n+'.zip',await zipStore(parts)); if(note) setTimeout(()=>toast('Saved '+n+'.zip'+note),400); };
 $('#expProj').onclick=async()=>saveFile(fname()+'_minimap.json',new Blob([projectJSON()],{type:'application/json'}));
 
 /* ---------------- Sample map so the page is never empty ---------------- */
@@ -3788,6 +4069,17 @@ function blankBorder(){
 $$('[data-blank]').forEach(b=>b.onclick=async()=>{ const n=+b.dataset.blank, bm=beforeMapChange(); setMap(await blankMap(n),{autoTheme:false}); afterMapChange(bm); blankBorder(); render(); S.title=''; syncInputs(); buildCatChecks(); updateStatus();
   toast(`Blank ${n}×${n} layout — paint walls with Background, ground with Terrain`); setMode('erase'); });
 
+// A .zip that holds a map and its overhead (like the ones this app saves): pull both out
+async function unwrapMapZip(f){ if(!/\.zip$/i.test(f.name)) return {map:f};
+  try{ const z=await readZip(await f.arrayBuffer()); if(z.names.some(n=>/\.hm$/i.test(n))) return {map:f};
+    const s=z.names.find(n=>/\.s2z$/i.test(n)); if(!s) return {map:f};
+    const im=z.names.find(n=>/_overhead\.(jpe?g|png)$/i.test(n))||z.names.find(n=>/\.(jpe?g|png)$/i.test(n));
+    const pj=z.names.find(n=>/_minimap\.json$/i.test(n))||z.names.find(n=>/\.json$/i.test(n)), proj=pj?new TextDecoder().decode(await z.read(pj)):null;
+    return {proj, projName:pj?pj.split('/').pop():null, picName:im?String(im).split('/').pop():null, map:new File([await z.read(s)],s.split('/').pop()), pic:im&&!pj?new File([await z.read(im)],im.split('/').pop(),{type:/png$/i.test(im)?'image/png':'image/jpeg'}):null}; }catch(e){ return {map:f}; } }
+// show the map's own minimap picture instead of drawing one (the map's icons are already in it, so they're hidden)
+async function useOwnPicture(file){ const im=new Image(); im.src=URL.createObjectURL(file); await im.decode();
+  const pic=pictureCanvas(im); map.picture=pic; map.ownPic=true; map.pictureURL=pic.toDataURL('image/jpeg',.92); baseKey=null; updateOwnPicBtn(); buildCatChecks(); render(); drawUI(); updateStatus(); }
+function updateOwnPicBtn(){ const b=$('#ownPicBtn'); if(!b) return; const on=!!(map&&map.ownPic); b.style.display=on?'':'none'; if(on) b.textContent=map.picture?'Draw a new minimap':'Show its own minimap'; }
 // A picture (PNG/JPEG/BMP), e.g. an existing minimap or overhead: shown as it is, so you can add icons and a title on top
 function pictureCanvas(im){ const c=document.createElement('canvas'); c.width=c.height=R; const x=c.getContext('2d');
   x.fillStyle='#000'; x.fillRect(0,0,R,R); const w=im.naturalWidth||im.width, hh=im.naturalHeight||im.height, f=Math.min(R/w,R/hh);
@@ -4463,12 +4755,13 @@ function syncPlan(){
   const ww=map.W*100, hh=map.H*100, byOi=new Map(); for(const ic of icons) if(ic.oi!=null&&ic.src==='map') byOi.set(ic.oi,ic);
   const moved=[], removed=[], added=[];
   map.objs.forEach((o,oi)=>{ if(!map.iconOi.has(oi)) return; const ic=byOi.get(oi);
-    if(!ic){ removed.push(oi); return; }
-    const x=ic.x/R*ww, y=(R-ic.y)/R*hh, rot=((ic.rot||0)%360+360)%360, r0=((o.rot||0)%360+360)%360;
-    if(Math.hypot(x-o.x,y-o.y)>2||(Math.abs(rot-r0)>.5&&Math.abs(Math.abs(rot-r0)-360)>.5)) moved.push({oi,x,y,rot}); });
-  for(const ic of icons){ if(ic.oi!=null&&ic.src==='map') continue; if(SYNC_SKIP.test(ic.t)||ic.link) continue;
+    if(!ic||ic.del3){ removed.push(oi); return; }
+    const E=phE(ic), x=E.x/R*ww, y=(R-E.y)/R*hh, rot=((E.rot||0)%360+360)%360, r0=((o.rot||0)%360+360)%360;
+    const sc=ic.wsc!=null?ic.wsc:null, zoff=ic.zoff!=null?ic.zoff:null;
+    if(Math.hypot(x-o.x,y-o.y)>2||(Math.abs(rot-r0)>.5&&Math.abs(Math.abs(rot-r0)-360)>.5)||sc!=null&&Math.abs(sc-(o.sc||1))>.005||zoff!=null) moved.push({oi,x,y,rot,sc,zoff}); });
+  for(const ic of icons){ if(ic.oi!=null&&ic.src==='map') continue; if(ic.del3||SYNC_SKIP.test(ic.t)||ic.link) continue;
     const o=ic.t==='base'?['command_center',.75]:objFor(ic); if(!o||!o[0]||/^(cave|waterfall)$/.test(o[0])) continue;
-    added.push({n:String(o[0]).toLowerCase().replace(/[^a-z0-9_]/g,''),x:ic.x/R*ww,y:(R-ic.y)/R*hh,rot:ic.rot||0,sc:o[1]||1}); }
+    const E=phE(ic); added.push({n:String(o[0]).toLowerCase().replace(/[^a-z0-9_]/g,''),x:E.x/R*ww,y:(R-E.y)/R*hh,rot:E.rot||0,sc:ic.wsc!=null?ic.wsc:o[1]||1,zoff:ic.zoff||0}); }
   // terrain: height points whose cell you painted to the opposite of what the map has
   const W=map.W, H=map.H, cell=R/W, base=getBaseMask(), ter=[];
   for(let j=0;j<H;j++) for(let i=0;i<W;i++){ const cx=i*cell, cy=R-j*cell; let up=0,dn=0,n=0;
@@ -4488,7 +4781,7 @@ $('#syncMap').onclick=()=>{ if(!syncable()) return toast('Upload a .s2z map firs
 $('#syncNo').onclick=()=>$('#syncModal').classList.remove('open');
 $('#syncModal').addEventListener('click',e=>{ if(e.target.id==='syncModal') $('#syncModal').classList.remove('open'); else e.stopPropagation(); });
 $('#syncYes').onclick=()=>{ $('#syncModal').classList.remove('open'); syncWrite(window._syncPlan,$('#syncTer').checked).catch(e=>toast(e.message)); };
-async function syncWrite(P,withTer){
+async function syncWrite(P,withTer,opt){
   const z=await readZip(map.src.buffer.slice(map.src.byteOffset,map.src.byteOffset+map.src.byteLength)), files=[];
   for(const n of z.names) if(!n.endsWith('/')) files.push([n,await z.read(n)]);
   const W=map.W, H=map.H, isHd=n=>/-hd\//i.test(n), get=ext=>files.find(f=>f[0].toLowerCase().endsWith(ext)&&!isHd(f[0]));
@@ -4523,18 +4816,20 @@ async function syncWrite(P,withTer){
     const X=parseFloat(p[2]), Y=parseFloat(p[3]), Z=parseFloat(p[4]);
     if(nT&&/^navfloodfillpoint$/i.test(p[1])&&gz(X,Y,h1)-gz(X,Y,h0)>50){ navGone++; continue; }          // a nav point now inside a raised wall
     const m=mv.get(oi);
-    if(m){ const dz=Z-gz(X,Y,h0); p[2]=m.x.toFixed(3); p[3]=m.y.toFixed(3); p[4]=(/^createreference$/i.test(p[0])&&Math.abs(Z)<.01?0:gz(m.x,m.y,h1)+dz).toFixed(3); p[5]=m.rot.toFixed(3); out.push(p.join(' ')); continue; }
+    if(m){ const dz=m.zoff!=null?m.zoff:Z-gz(X,Y,h0); p[2]=m.x.toFixed(3); p[3]=m.y.toFixed(3); p[4]=(/^createreference$/i.test(p[0])&&Math.abs(Z)<.01&&m.zoff==null?0:gz(m.x,m.y,h1)+dz).toFixed(3); p[5]=m.rot.toFixed(3); if(m.sc!=null&&p.length>6) p[6]=(+m.sc).toFixed(3); out.push(p.join(' ')); continue; }
     if(nT&&/^createobject$/i.test(p[0])){ const d=gz(X,Y,h1)-gz(X,Y,h0); if(Math.abs(d)>.5){ p[4]=(Z+d).toFixed(3); out.push(p.join(' ')); continue; } }   // things keep sitting on ground that changed
     out.push(line); }
   while(out.length&&out[out.length-1]==='') out.pop();
   let team=map.objs.filter(o=>/^command_center$/i.test(o.n)).length;
   // new lines copy the map's own line layout (some maps carry an extra field at the end)
   const tail=kind=>{ const l=lines.find(q=>new RegExp('^'+kind+'\\s','i').test(q.trim())); const p=l?l.trim().split(/\s+/):[]; return p.length>9?' '+p.slice(9).join(' '):''; };
-  for(const a of P.added){ const ref=REF_RE.test(a.n), kind=ref?'createReference':'createObject'; out.push(`${kind} ${a.n} ${a.x.toFixed(3)} ${a.y.toFixed(3)} ${(ref?0:gz(a.x,a.y,h1)).toFixed(3)} ${(((a.rot%360)+360)%360).toFixed(3)} ${(+a.sc).toFixed(3)} 0.000 0.000${tail(kind)}`);
+  for(const a of P.added){ const ref=REF_RE.test(a.n), kind=ref?'createReference':'createObject'; out.push(`${kind} ${a.n} ${a.x.toFixed(3)} ${a.y.toFixed(3)} ${(ref?0:gz(a.x,a.y,h1)+(a.zoff||0)).toFixed(3)} ${(((a.rot%360)+360)%360).toFixed(3)} ${(+a.sc).toFixed(3)} 0.000 0.000${tail(kind)}`);
     if(a.n==='command_center') out.push(`refset team ${++team}`); }
   const objTxt=new TextEncoder().encode(out.join(nl)+nl);
   for(const f of files) if(f[0].toLowerCase().endsWith('.objpos')) f[1]=objTxt;          // the -hd copy too
-  await saveFile(map.srcName.replace(/\.zip$/i,'.s2z'),await zipStore(files));
+  for(const f of files) if(/^world\//i.test(f[0])) f[0]=f[0].toLowerCase();   // the folders and files inside the map too
+  const zipB=await zipStore(files); if(opt&&opt.bytes) return zipB;
+  await saveFile(map.srcName.replace(/\.zip$/i,'.s2z'),zipB);
   toast(`Map updated: ${P.moved.length} moved, ${P.added.length} added, ${P.removed.length} removed${nT?`, ${nT} height points changed`:''}${navGone?` (${navGone} nav points inside new walls dropped)`:''}${P.flatKept?`. ${P.flatKept} painted wall points left flat under mines, flags or bases`:''}`);
 }
 
@@ -4586,7 +4881,7 @@ function updateChecks(){
 /* ---------------- Help: an ⓘ next to every option ---------------- */
 const HELP = {
   // keyed by the option's label text, or by a data-help name
-  'upload':'Load a map: pick its <b>.s2z</b> file or drag it here. A <b>picture</b> (PNG or JPEG, e.g. an existing minimap) opens as it is, ready for icons and a title. A saved <b>.json</b> project also works.',
+  'upload':'Load a map: pick its <b>.s2z</b> file or drag it here. A <b>picture</b> (PNG or JPEG, e.g. an existing minimap) opens as it is, ready for icons and a title. Pick a <b>.s2z and its minimap together</b> (or a .zip holding both) to edit that minimap with the real map behind it. A saved <b>.json</b> project also works.',
   'tools':'<b>Move</b>: drag icons. <b>Terrain</b> / <b>Background</b>: paint walkable ground or walls. <b>Restore</b>: undo brush edits. <b>Icons</b>: add icons.<br>Right-click deletes an icon. With an icon selected: scroll (or <b>=</b> / <b>-</b>) to resize, <b>Shift</b>+scroll or <b>R</b> to rotate, <b>Page Up/Down</b> to move it in front or behind, <b>Ctrl+C</b> / <b>Ctrl+V</b> to copy and paste it.<br><b>Grid</b> shows tile lines, never saved. Change the shortcut keys in <b>Settings → Key binds</b>. <b>Mirror</b> copies one half of the map onto the other.',
   'brush':'Brush shape (round or square) and size. <b>[</b> and <b>]</b> change the size quickly.',
   'place':'Pick an icon, then click the map to place it. Under <b>Your own icons</b>, press + to upload a PNG or JPG. Right-click deletes.',
@@ -4635,7 +4930,7 @@ const HELP = {
   'Text colour':'Colour of the title and credit.',
   'Text outline':'Colour of the line around the text.',
   'File name':'Names the downloaded files. Leave empty to use the map\'s name — the overhead must be called <b>mapname_overhead.jpg</b>.',
-  'exports':'<b>Download overhead .jpg</b>: the minimap the game uses. Put it next to the .s2z. <b>.png</b>: same picture, higher quality. <b>Save project</b>: keeps your edits so you can carry on later.',
+  'exports':'<b>Download overhead .jpg</b>: the minimap the game uses. Put it next to the .s2z. <b>Save project</b>: keeps your edits so you can carry on later. <b>Both (.zip)</b>: the overhead and the project together in one zip, plus your updated .s2z map if you uploaded a map and changed it.',
 };
 const tip=$('#tip'); let tipFor=null;
 function showTip(btn){ tip.innerHTML=btn.dataset.tip; tip.classList.add('show'); tipFor=btn; $$('.info.on').forEach(b=>b.classList.remove('on')); btn.classList.add('on');
@@ -4734,13 +5029,45 @@ $('#ppName').onclick=()=>{ if($('#propPop').classList.contains('min')) setPopMin
 $('#ppX').onclick=()=>{ $('#propPop').dataset.hide='1'; updatePropPop(); toast('Prop preview hidden: it comes back when you pick another prop'); };
 $('#ppSpin').onclick=()=>{ if(!popSpin) return; popSpin.spin=!popSpin.spin; $('#ppSpin').textContent=popSpin.spin?'Pause':'Turn'; };
 $('#ppBrowse').onclick=()=>{ const ic=icons[selected]; openPropBrowser(ic&&ic.t==='prop'?ic.n:String(placeType).slice(5)); };
-$('#ppPhoto').onclick=()=>openPhoto(icons[selected]&&icons[selected].t==='prop'?icons[selected]:null);
+$('#ppPhoto').onclick=()=>photoAllowed()&&openPhoto(icons[selected]&&icons[selected].t==='prop'?icons[selected]:null);
 $('#phClose').onclick=closePhoto;
+$('#ownPicBtn').onclick=()=>{ if(!map||!map.ownPic) return; if(map.picture){ map._pic=map.picture; map.picture=null; } else { map.picture=map._pic||null; } baseKey=null; updateOwnPicBtn(); buildCatChecks(); render(); drawUI(); updateStatus(); toast(map.picture?'Showing the map\'s own minimap':'Drawing a new minimap from the map'); };
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ if(popSpin) popSpin.kick(); if(pbSpin) pbSpin.kick(); } });
 $('#phTipBtn').onclick=()=>{ closePhoto(); toast('Making the playable map… open photo mode again once it has downloaded for the detailed view'); exportEditorMap().catch(e=>toast(e.message)); };
 function phToggleFog(){ if(!PH.real||!PR.R||!PR.R.env) return; const e=PR.R.env; if(PR.fog0){ e.fogNear=PR.fog0[0]; e.fogFar=PR.fog0[1]; PR.fog0=null; } else { PR.fog0=[e.fogNear,e.fogFar]; e.fogNear=60000; e.fogFar=90000; } $('#phFog').textContent='Fog: '+(PR.fog0?'off':'on'); phRender(); }
 $('#phFog').onclick=phToggleFog;
-$('#photoBtn').onclick=()=>{ if(!map&&!finalMask) return toast('Open or make a map first'); if(!photoSource()) toast('Simple view: download the map first to see the detailed version'); const ic=icons[selected]; openPhoto(ic&&(ic.t==='prop'||objFor(ic))?ic:null); };
+// undo / redo inside 3D: only edits, never a whole map load
+function phHist(){ const u=document.getElementById('phUndo'), r=document.getElementById('phRedo'); if(!u) return;
+  const top=undoStack[undoStack.length-1], rt=redoStack[redoStack.length-1]; u.disabled=!top||top.kind==='map'; r.disabled=!rt||rt.kind==='map'; }
+function phAfterHist(){ PR.sel=null; phRebuild(true); render(); drawUI(); phSelNote(); phHist(); }
+function phUndo(){ const top=undoStack[undoStack.length-1]; if(!top||top.kind==='map') return toast('Nothing to undo'); undo(); phAfterHist(); }
+function phRedo(){ const top=redoStack[redoStack.length-1]; if(!top||top.kind==='map') return toast('Nothing to redo'); redo(); phAfterHist(); }
+// minimap in 3D: the minimap picture, where you are and which way you're looking; click it to go there
+let phMiniImg=null;
+function phMiniOpen(on){ $('#phMini').classList.toggle('on',on); $('#photoMode').classList.toggle('mini',on); $('#phMiniBtn').classList.toggle('on',on); try{ localStorage.setItem('mm_phMini',on?'1':'0'); }catch(e){}
+  if(on){ try{ const c=exportCanvas(R), s=document.createElement('canvas'); s.width=s.height=480; s.getContext('2d').drawImage(c,0,0,480,480); phMiniImg=s; }catch(e){ phMiniImg=null; } phMiniDraw(); } }
+function phMiniDraw(){ const box=document.getElementById('phMini'); if(!box||!box.classList.contains('on')||!PR||!PR.R||!PR.d) return; const cv=$('#phMiniCv'), x=cv.getContext('2d'), S=cv.width, WS=PR.d.W*100;
+  x.clearRect(0,0,S,S); if(phMiniImg) x.drawImage(phMiniImg,0,0,S,S); else { x.fillStyle='#333'; x.fillRect(0,0,S,S); }
+  const P=(wx,wy)=>[wx/WS*S, S-wy/WS*S], e=PR.R.eye, [px,py]=P(e[0],e[1]), yaw=PR.R.yaw, fov=PR.R.fov||1.2;
+  if(PR.sel){ const [sx,sy]=P(PR.sel.x,PR.sel.y); x.strokeStyle='#ffd34d'; x.lineWidth=2; x.beginPath(); x.arc(sx,sy,6,0,Math.PI*2); x.stroke(); }
+  const dir=a=>[Math.sin(a),-Math.cos(a)], L=S*.16, a1=dir(yaw-fov*.55), a2=dir(yaw+fov*.55);
+  x.fillStyle='rgba(255,230,140,.28)'; x.beginPath(); x.moveTo(px,py); x.lineTo(px+a1[0]*L,py+a1[1]*L); x.lineTo(px+a2[0]*L,py+a2[1]*L); x.closePath(); x.fill();
+  const f=dir(yaw); x.save(); x.translate(px,py); x.rotate(Math.atan2(f[1],f[0])); x.fillStyle='#ffcf3a'; x.strokeStyle='#1a1209'; x.lineWidth=1.5;
+  x.beginPath(); x.moveTo(9,0); x.lineTo(-6,-6); x.lineTo(-3,0); x.lineTo(-6,6); x.closePath(); x.fill(); x.stroke(); x.restore(); }
+$('#phMiniBtn').onclick=()=>phMiniOpen(!$('#phMini').classList.contains('on'));
+$('#phMiniX').onclick=()=>phMiniOpen(false);
+$('#phMiniCv').addEventListener('pointerdown',e=>{ e.stopPropagation(); if(!PR||!PR.R) return; const r=e.currentTarget.getBoundingClientRect(), WS=PR.d.W*100;
+  const wx=clamp((e.clientX-r.left)/r.width*WS,0,WS), wy=clamp((1-(e.clientY-r.top)/r.height)*WS,0,WS), e3=PR.R.eye, hgt=Math.max(250,e3[2]-PR.hAt(e3[0],e3[1]));
+  e3[0]=wx; e3[1]=wy; e3[2]=PR.hAt(wx,wy)+hgt; if(PR.walk) phFly(0,0,0); PR.lastGrass=null; phGrass(); phRender(); });
+$('#phUndo').onclick=phUndo; $('#phRedo').onclick=phRedo; $('#phMM').onclick=phToggleMM;
+{ let off=false; try{ off=localStorage.getItem('mm_phTipsOff')==='1'; }catch(e){} $('#phTips').classList.toggle('off',off);
+  $('#phTipsX').onclick=()=>{ $('#phTips').classList.add('off'); try{ localStorage.setItem('mm_phTipsOff','1'); }catch(e){} };
+  $('#phTipsOpen').onclick=()=>{ $('#phTips').classList.remove('off'); try{ localStorage.removeItem('mm_phTipsOff'); }catch(e){} }; }
+$('#phSaveMap').onclick=()=>{ if(!syncable()) return toast('Saving map changes needs a .s2z map you uploaded');
+  if(!S.syncOn){ const cb=document.querySelector('input[data-k="syncOn"]'); if(cb){ cb.checked=true; cb.dispatchEvent(new Event('input',{bubbles:true})); cb.dispatchEvent(new Event('change',{bubbles:true})); } S.syncOn=true; }
+  $('#syncMap').click(); };
+$('#phAdd').onclick=()=>openPropBrowser(PROPS_RECENT[0]);
+$('#photoBtn').onclick=()=>{ if(!photoAllowed()) return toast('Photo mode needs a real map: upload a .s2z or make one first'); if(!photoSource()) toast('Simple view: download the map first to see the detailed version'); const ic=icons[selected]; openPhoto(ic&&(ic.t==='prop'||objFor(ic))?ic:null); };
 $('#phShot').onclick=()=>{ if(PH.real){ PR.R.render(); } else phDraw(); (PH.real?$('#phView2'):$('#phView')).toBlob(b=>b&&saveFile(((map&&map.name)||'map')+'_photo.png',b),'image/png'); };
 window.addEventListener('resize',()=>{ if(PH.on&&PH.fit){ PH.fit(); if(PH.real) phRender(); else phDraw(); } });
 { const cv=$('#phView'); let dr=null;
@@ -4756,7 +5083,11 @@ window.addEventListener('resize',()=>{ if(PH.on&&PH.fit){ PH.fit(); if(PH.real) 
       if(f||r||u) phFly(f*sp,r*sp,u*sp*.7); kraf=requestAnimationFrame(tick); return; }
     if(f||r) phMove(r*9,f*9); if(k('KeyQ')) PH.cam.yaw+=.03; if(k('KeyE')) PH.cam.yaw-=.03; phDraw(); kraf=requestAnimationFrame(tick); };
   window.addEventListener('keydown',e=>{ if(!PH.on) return; if(e.key==='Escape'){ closePhoto(); e.stopImmediatePropagation(); e.preventDefault(); return; }
+    if(PH.real&&(e.ctrlKey||e.metaKey)&&(e.code==='KeyZ'||e.code==='KeyY')){ (e.code==='KeyY'||e.shiftKey)?phRedo():phUndo(); e.stopImmediatePropagation(); e.preventDefault(); return; }
+    if(PH.real&&(e.ctrlKey||e.metaKey)&&(e.code==='KeyC'||e.code==='KeyV')){ if(!e.repeat) (e.code==='KeyC'?phCopy:phPaste)(); e.stopImmediatePropagation(); e.preventDefault(); return; }
+    if(phEditKey(e)){ e.stopImmediatePropagation(); e.preventDefault(); return; }
     if(PH.real&&e.code==='KeyF'&&!e.repeat) phToggleFog();
+    if(PH.real&&e.code==='KeyM'&&!e.repeat) phMiniOpen(!$('#phMini').classList.contains('on'));
     if(PH.real&&e.code==='KeyG'&&!e.repeat&&PR.R){ PR.walk=!PR.walk; phFly(0,0,0); toast(PR.walk?'Standing on the ground (G to fly again)':'Flying'); }
     if(/^(Key[WASDQEC]|Arrow|Space|Shift)/.test(e.code)){ keys.add(e.code); if(!kraf) kraf=requestAnimationFrame(tick); } e.stopImmediatePropagation(); if(e.code!=='F5'&&e.code!=='F12') e.preventDefault(); },true);
   window.addEventListener('keyup',e=>{ keys.delete(e.code); },true);
@@ -4831,9 +5162,13 @@ async function resetAll(){
   applyAppTheme('dark'); applyCursorSize(22); applyCursor(false); $('#wheelMode').value='size'; loadKeys(); drawKeyRows(); keyTips(); $('#reopenChk').checked=true; savePrefs();
   PROPS_ON=true; PROPS_MIRROR=false; PROPS_CUSTOM=[]; PROPS_RECENT=[]; LSset('smm_props','1'); LSset('smm_propsMir','0'); LSset('smm_propsCustom','[]'); LSset('smm_propsRecent','[]');
   $('#propsChk').checked=true; $('#propsMirChk').checked=false; $('#propsMirChk').disabled=false; delete $('#propPop').dataset.hide; setPopMin(false); SNAP_CLIFF=SNAP_PROP=false; LSset('smm_snapCliff','0'); LSset('smm_snapProp','0'); $('#snapCliffChk').checked=false; $('#snapPropChk').checked=false;
+  // the editing tools too: brush size, grid, X-ray, zoom, the tool in use and the New map options
+  setBrush(18); if(SHOW_GRID) toggleGrid(); ZOOM=1; PANX=PANY=0; updZoomUI(); selected=-1;
+  for(const el of $$('#newModal input, #newModal select')){ if(el.type==='checkbox'||el.type==='radio') el.checked=el.defaultChecked; else if(el.tagName==='SELECT'){ const d=[...el.options].find(o=>o.defaultSelected); el.value=d?d.value:el.options[0]&&el.options[0].value; } else el.value=el.defaultValue; }
   // every style, icon and brush setting back to its default
   for(const k of Object.keys(S)) delete S[k];
   Object.assign(S,JSON.parse(JSON.stringify(S_DEFAULT))); S.cats={...CAT_DEFAULT};
+  S.xray=false; $('#xrayBtn').classList.remove('on'); if(typeof setMode==='function') setMode('select');
   for(const k of Object.keys(USER_ICONS)) delete USER_ICONS[k];
   for(const k of Object.keys(CUSTOM_TEX)) delete CUSTOM_TEX[k];
   // the map stays open, back to how it was when you opened it
@@ -5453,7 +5788,7 @@ function genCreatures(L,n,seed){
   let miss=0, k2=0; while(per<tgt&&miss<8){ const v=k2++%5;
     const ok=v===3?add('npc_monkit','zig4',(x,y)=>dBase(x,y)>cell*7,cell*6):v===4&&r()<.5?add('npc_mudent','tri',(x,y)=>dBase(x,y)>cell*6,cell*6):add('npc_chiprel','pair',(x,y)=>dBase(x,y)>cell*(T===2?8:6),cell*(T===2?7:5));
     if(!ok) miss++; } }
-async function newMap(kind){
+async function newMap(kind){ S.cats.tree=true;   // a new map always starts with its trees showing
   const n=nmSize, bm=beforeMapChange(); const m=await blankMap(n);
   if(kind==='blank'){ setMap(m,{autoTheme:false}); afterMapChange(bm); blankBorder(); S.title=''; syncInputs(); buildCatChecks(); updateStatus(); render();
     toast(`Blank ${n}×${n} map — paint walls with Background, ground with Terrain`); setMode('erase'); return; }
@@ -5479,14 +5814,13 @@ async function newMap(kind){
   m.objs=(L.bases||[L.A,L.B]).map(p=>({n:'command_center',x:p[0]*n*100,y:(1-p[1])*n*100,z:0,rot:faceMid(p),sc:.75}));
   setMap(m,{autoTheme:false}); afterMapChange(bm);
   for(let i=0;i<N;i++) paint[i]=L.G[i]?1:-1;
-  icons=L.objs.map(o=>{ const ic=o.t.startsWith('stamp:')?{t:'stamp',k:o.t.slice(6)}:{t:o.t}; return {...ic,x:o.p[0]*R,y:o.p[1]*R,rot:o.rot||0,sc:o.sc||1,src:'user',...(o.link?{link:o.link}:{})}; });
+  icons=thinWaterfalls(L.objs.map(o=>{ const ic=o.t.startsWith('stamp:')?{t:'stamp',k:o.t.slice(6)}:{t:o.t}; return {...ic,x:o.p[0]*R,y:o.p[1]*R,rot:o.rot||0,sc:o.sc||1,src:'user',...(o.link?{link:o.link}:{})}; }));
   m.objs.forEach((o,k)=>icons.push({t:'base',team:k+1,x:o.x/(n*100)*R,y:R-o.y/(n*100)*R,rot:o.rot,sc:1,src:'map',n:'command_center'}));
   genCreatures(L,n,seed);                                                    // creatures beside the paths (shown with the NPC tick box)
   S.title=''; S.name=''; for(const c of ['redstone','gold','flag','tree']) S.cats[c]=true;
   if(!keepStyle){ const ti=THEMES.findIndex(t=>t.name===look.style); if(ti>=0) applyTheme(ti,true); if(mix) remixLook(makeRng(seedNum(seed+'|remix'))); }
   baseKey=null; syncInputs(); buildCatChecks(); updateStatus(); setMode('select'); render(); drawUI();
   const LN={classic:'favourite-style map',lanes:'lanes',open:'open field',rooms:'rooms & corridors',ring:'ring',caves:'caves',blocks:'square rooms',pinwheel:'L-wall square'};
-  if(!S.xray&&!S.cats.base) toggleXray();                                 // show the bases and creatures straight away (they stay off the final minimap)
   toast(`Seed “${seed}”: ${L.teams}-team ${flavour==='xr'?'XR-style ':''}${look.style} ${LN[L.layout]}${L.layout==='lanes'?` (${L.lanes} lane${L.lanes>1?'s':''})`:''}, ${icons.filter(i=>i.t==='redstone').length} redstone, ${icons.filter(i=>i.t==='gold').length} gold${L.caves?`, ${L.caves*L.teams} tunnels`:''}${opt.caves&&L.caves<opt.caves?' (no room for more caves)':''}. Same seed + settings makes it again.`);
 }
 $('#wNew').onclick=e=>{ e.stopPropagation(); $('#newMapBtn').click(); };
@@ -5496,7 +5830,7 @@ $('#welcome').addEventListener('pointerdown',e=>e.stopPropagation());
 $('#welcome').addEventListener('wheel',e=>e.stopPropagation(),{passive:true});
 updateWelcome();
 $('#newMapBtn').onclick=e=>{ e.stopPropagation(); if(!$('#nmSeed').value) $('#nmSeed').value=randomSeed(); $('#newModal').classList.add('open'); };
-$('#quickGenBtn').onclick=e=>{ e.stopPropagation(); $('#nmSeed').value=randomSeed(); newMap('gen'); };
+$('#quickGenBtn').addEventListener('click',()=>showUploads(null)); $('#quickGenBtn').onclick=e=>{ e.stopPropagation(); $('#nmSeed').value=randomSeed(); newMap('gen'); };
 $('#newClose').onclick=()=>$('#newModal').classList.remove('open');
 $('#newModal').addEventListener('click',e=>{ if(e.target.id==='newModal') $('#newModal').classList.remove('open'); else e.stopPropagation(); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') $('#newModal').classList.remove('open'); });
