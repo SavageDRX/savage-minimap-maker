@@ -114,7 +114,7 @@ input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px}
 .btn.primary{background:var(--accent);color:var(--onacc);border-color:var(--accent);font-weight:600}
 .btn.primary:hover{background:var(--accent2)}
 .hint{color:var(--mute);font-size:12.5px;margin:4px 0 8px}
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--deep);border:1px solid var(--accent);color:var(--text);padding:10px 16px;border-radius:9px;opacity:0;transition:.25s;pointer-events:none;z-index:9;max-width:90vw}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--deep);border:1px solid var(--accent);color:var(--text);padding:10px 16px;border-radius:9px;opacity:0;transition:.25s;pointer-events:none;z-index:200;max-width:90vw}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 kbd{background:var(--field);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:11px}
 .sel-panel{display:none;flex-direction:column;gap:8px;flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
@@ -295,6 +295,8 @@ a.proj:hover{background:var(--panel2)}
 #phOpts.open{display:block}#phOpts label{display:flex;gap:8px;align-items:center;font-size:13px;margin:4px 0;color:var(--text);white-space:nowrap}
 #photoMode #phQ{padding:5px 6px;cursor:pointer;width:auto;min-width:0;flex:0 0 auto;max-width:none}
 #photoMode .ph-bar{flex-wrap:wrap;row-gap:6px}#photoMode .ph-bar .btn{white-space:nowrap;flex-shrink:0;padding:6px 10px;font-size:12.5px}
+@media (max-width:1700px){#photoMode .ph-bar{gap:5px}#photoMode .ph-bar .btn{padding:5px 8px;font-size:12px}}
+@media (max-width:1380px){#photoMode .ph-bar{gap:4px}#photoMode .ph-bar .btn{padding:4px 6px;font-size:11px}}
 #photoMode.mini #phTips{left:12px;transform:none;max-width:calc(100vw - 290px)}
 #phMiniCv{display:block;width:240px;height:240px;border-radius:6px;cursor:crosshair}
 #phMiniX{position:absolute;top:6px;right:8px;background:rgba(0,0,0,.55);border:0;border-radius:6px;color:#eee;font-size:15px;line-height:1;padding:2px 6px;cursor:pointer}
@@ -392,7 +394,7 @@ a.proj:hover{background:var(--panel2)}
     <button class="btn primary" id="pbPlace" style="margin-top:auto">Place it on the map</button></div>
 </div></div>
 <div id="photoMode" role="dialog" aria-label="Photo mode"><canvas id="phView"></canvas>
-  <div class="ph-bar"><button class="btn" id="phAdd" title="Add a prop from the map editor's list where you're looking" style="display:none">+ Add prop</button><button class="btn" id="phUndo" title="Undo (Ctrl+Z)" aria-label="Undo" style="display:none">&#8630; Undo</button><button class="btn" id="phRedo" title="Redo (Ctrl+Y or Ctrl+Shift+Z)" aria-label="Redo" style="display:none">&#8631; Redo</button><button class="btn" id="phMM" title="Off: changes you make in 3D only change the map, not the minimap picture. On: things that have a minimap icon (trees, NPCs, mines, buildings…) move, turn, appear or disappear on the minimap too. Props without an icon never go on it" style="display:none">Update minimap: off</button><span style="flex:1"></span><span id="phOptWrap" style="position:relative;display:none"><button class="btn" id="phOptBtn" title="Prop options: mirrored copy, snapping">Prop options &#9662;</button><div id="phOpts"><label><input type="checkbox" id="phOptMir"> Place a mirrored copy on the other side</label><label><input type="checkbox" id="phOptCliff"> Snap props against cliffs</label><label><input type="checkbox" id="phOptSnap"> Snap props to nearby props</label><div class="hint" style="margin:4px 0 0">Hold Alt while dragging to place freely.</div></div></span><button class="btn" id="phMiniBtn" title="Show the minimap with where you are and which way you're looking (M). Click the minimap to jump there" style="display:none">&#128506; Minimap</button><button class="btn" id="phOcc" title="Show the map's occluders: invisible panels inside the walls that stop the game drawing what's behind them (O)" style="display:none">Occluders: off</button><button class="btn" id="phFog" title="Turn the map's fog off to see further (F)" style="display:none">Fog: on</button><button class="btn" id="phSaveMap" title="Write the changes you've made (moved, added, turned, resized or removed objects) into a copy of your map" style="display:none">&#128190; Save map changes</button><button class="btn" id="phShot" title="Save this view as a picture">Save picture</button><button class="btn primary" id="phClose">Back to the map (Esc)</button></div>
+  <div class="ph-bar"><button class="btn" id="phAdd" title="Add a prop from the map editor's list where you're looking" style="display:none">+ Add prop</button><button class="btn" id="phNavAdd" title="Put a nav point down where you're looking: the game floods its walking map out from these, so AI units know where they can go" style="display:none">+ Nav point</button><button class="btn" id="phUndo" title="Undo (Ctrl+Z)" aria-label="Undo" style="display:none">&#8630; Undo</button><button class="btn" id="phRedo" title="Redo (Ctrl+Y or Ctrl+Shift+Z)" aria-label="Redo" style="display:none">&#8631; Redo</button><button class="btn" id="phMM" title="Off: changes you make in 3D only change the map, not the minimap picture. On: things that have a minimap icon (trees, NPCs, mines, buildings…) move, turn, appear or disappear on the minimap too. Props without an icon never go on it" style="display:none">Update minimap: off</button><span style="flex:1"></span><span id="phOptWrap" style="position:relative;display:none"><button class="btn" id="phOptBtn" title="Prop options: mirrored copy, snapping">Prop options &#9662;</button><div id="phOpts"><label><input type="checkbox" id="phOptMir"> Place a mirrored copy on the other side</label><label><input type="checkbox" id="phOptCliff"> Snap props against cliffs</label><label><input type="checkbox" id="phOptSnap"> Snap props to nearby props</label><div class="hint" style="margin:4px 0 0">Hold Alt while dragging to place freely.</div></div></span><button class="btn" id="phMiniBtn" title="Show the minimap with where you are and which way you're looking (M). Click the minimap to jump there" style="display:none">&#128506; Minimap</button><button class="btn" id="phNav" title="Show the map's nav points: where the game starts working out where AI units can walk (N)" style="display:none">Nav points: off</button><button class="btn" id="phOcc" title="Show the map's occluders: invisible panels inside the walls that stop the game drawing what's behind them (O)" style="display:none">Occluders: off</button><button class="btn" id="phFog" title="Turn the map's fog off to see further (F)" style="display:none">Fog: on</button><button class="btn" id="phSaveMap" title="Write the changes you've made (moved, added, turned, resized or removed objects) into a copy of your map" style="display:none">&#128190; Save map changes</button><button class="btn" id="phShot" title="Save this view as a picture">Save picture</button><button class="btn primary" id="phClose">Back to the map (Esc)</button></div>
   <div id="phMini"><canvas id="phMiniCv" width="240" height="240"></canvas><button id="phMiniX" title="Hide the minimap" aria-label="Hide the minimap">&times;</button></div>
   <div id="phTips"><span id="phNote"></span><button id="phTipsX" title="Hide the tips" aria-label="Hide the tips">&times;</button></div><button class="btn" id="phTipsOpen" title="Show the tips">? Tips</button>
   <div id="phTip"><b>This is the simple view.</b> To see the detailed version, with the game's real textures, lighting, fog, grass and buildings, download your map first. Photo mode then shows it the way it will look in the game.<button class="btn primary" id="phTipBtn">Download playable map</button></div></div>
@@ -425,6 +427,7 @@ a.proj:hover{background:var(--panel2)}
       <button class="tool" data-mode="paint" title="Paint playable terrain (B)"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="8"/></svg>Terrain</button>
       <button class="tool" data-mode="erase" title="Paint background / wall (E)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="7"/></svg>Background</button>
       <button class="tool" data-mode="restore" title="Brush edits back to automatic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/></svg>Restore</button>
+      <button class="tool" data-mode="tunnel" title="Draw a tunnel: drag its route under the walls, from walkable ground to walkable ground. Click on a wall (no drag) for a cave room, then drag a tunnel into it (T)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 19c0-5 3-6 6-8s4-5 10-6" stroke-dasharray="3 3"/><path d="M2 21a3 3 0 0 1 4 0M18 7a3 3 0 0 1 4-2" stroke-dasharray="0"/></svg>Tunnel</button>
       <button class="tool" data-mode="place" title="Place icons (I)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 7h-6zM6 11h12l-2 11H8z"/></svg>Icons</button>
       <span class="toolbreak"></span>
       <button class="tool" id="undo" title="Undo (Ctrl+Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
@@ -432,7 +435,8 @@ a.proj:hover{background:var(--panel2)}
       <span class="sep"></span>
       <button class="tool" id="xrayBtn" title="X-ray (X): show creatures, bases and anything marked X-ray only, so you can move and edit them. They never appear on the finished minimap."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3" stroke-dasharray="2 2"/></svg>X-ray</button>
       <button class="tool" id="gridBtn" title="Show a grid over the map (G)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg>Grid</button>
-      <span id="mirrorWrap"><button class="tool" id="mirrorBtn" title="Copy one half of the map onto the other"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20" stroke-dasharray="3 2"/><path d="M9 6L3 18h6zM15 6l6 12h-6z"/></svg>Mirror</button><button class="tool" id="photoBtn" title="Photo mode: walk around the map in 3D, as it looks in the game"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>3D</button><button class="tool ib" id="photoSaveBtn" title="Download your map first, then 3D shows it in full detail" aria-label="Download your map for the detailed 3D view" style="padding-left:8px;padding-right:8px;margin-left:-4px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3"/><rect x="8" y="13" width="8" height="5" rx="1"/></svg></button>
+      <span class="sep"></span>
+      <span id="mirrorWrap"><button class="tool" id="mirrorBtn" title="Copy one half of the map onto the other"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20" stroke-dasharray="3 2"/><path d="M9 6L3 18h6zM15 6l6 12h-6z"/></svg>Mirror</button>
         <div id="mirrorPop"><h3>Mirror copy</h3>
           <p class="hint" style="margin:0 0 8px">Copies the walls, ground and icons from one half onto the other, for fair two-team maps. Ctrl+Z undoes it.</p>
           <div class="mgrid">
@@ -445,6 +449,9 @@ a.proj:hover{background:var(--panel2)}
             <button class="btn" data-mirror="lr180">Left &rarr; right</button><button class="btn" data-mirror="rl180">Right &rarr; left</button>
             <button class="btn" data-mirror="tb180">Top &rarr; bottom</button><button class="btn" data-mirror="bt180">Bottom &rarr; top</button>
           </div></div></span>
+      <span class="sep"></span>
+      <button class="tool" id="photoBtn" title="Photo mode: walk around the map in 3D, as it looks in the game"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>3D</button>
+      <button class="tool ib" id="photoSaveBtn" title="Download your map first, then 3D shows it in full detail" aria-label="Download your map for the detailed 3D view" style="padding-left:8px;padding-right:8px;margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3"/><rect x="8" y="13" width="8" height="5" rx="1"/></svg></button>
     </div>
     <div class="subtools" id="sub-brush">
       <span class="shapes"><button class="tool on" data-shape="circle" title="Round brush"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="8"/></svg></button><button class="tool" data-shape="square" title="Square brush"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="4.5" y="4.5" width="15" height="15"/></svg></button></span>
@@ -766,7 +773,7 @@ void main(){ vW=aPos; vN=aNrm; vS=aShd; gl_Position=uVP*vec4(aPos,1.); }`;
 precision highp float; precision highp int; precision highp sampler2D; precision highp usampler2D; precision highp sampler2DArray;
 in vec3 vW; in vec3 vN; in float vS; out vec4 o;
 uniform usampler2D uMat; uniform usampler2D uMat2; uniform sampler2D uCol; uniform sampler2D uNoise; uniform ivec2 uSize; uniform sampler2DArray uTex; uniform int uReal;
-uniform int uNCap; uniform vec4 uCapA[8]; uniform vec4 uCapB[8];
+uniform int uNCap; uniform vec4 uCapA[24]; uniform vec4 uCapB[24];
 uniform vec3 uL0,uL1,uAmb;
 ${COMMON}
 float nz(vec2 p){ return texture(uNoise,p).r; }
@@ -806,7 +813,8 @@ vec3 corner(ivec2 c){
 float am(ivec2 c){ return float(texelFetch(uMat,clamp(c,ivec2(0),uSize-1),0).b)/255.; }
 float am2(ivec2 c){ return float(texelFetch(uMat2,clamp(c,ivec2(0),uSize-1),0).g)/255.; }
 void main(){
-  for(int k=0;k<8;k++){ if(k>=uNCap) break; vec3 ca=uCapA[k].xyz, cb=uCapB[k].xyz-ca; float ct=clamp(dot(vW-ca,cb)/max(dot(cb,cb),1.),0.,1.); if(distance(vW,ca+cb*ct)<uCapA[k].w) discard; }   // carved tunnels
+  for(int k=0;k<24;k++){ if(k>=uNCap) break; vec3 ca=uCapA[k].xyz, cb=uCapB[k].xyz-ca; float ct=clamp(dot(vW-ca,cb)/max(dot(cb,cb),1.),0.,1.); vec3 pc=ca+cb*ct; float F=uCapB[k].w;
+    if(distance(vW,pc)<uCapA[k].w&&(F<=0.||vW.z>pc.z-F+.5)) discard; }   // carved tunnels and cave rooms (above their flat floor, if they have one)
   vec3 n=normalize(vN); slope=1.-n.z;
   vec2 p=vW.xy; TW=pow(abs(n),vec3(4.)); TW/=TW.x+TW.y+TW.z;
   nA=fbm(p/2600.); nB=tz(520.,3.1)*.6+tz(260.,1.7)*.4; nC=tz(90.,0.); nD=tz(23.,.3)*.6+tz(7.,.6)*.4;
@@ -878,18 +886,23 @@ void main(){ vec4 a=uInvVP*vec4(vP,1.,1.); vec3 dir=normalize(a.xyz/a.w-uEye);
   o=vec4(tone(col),1.); }`;
 
   const TUN_VS = `#version 300 es
-in vec3 aPos; in vec3 aNrm; in vec2 aUV; uniform mat4 uVP; out vec3 vW; out vec3 vN; out vec2 vUV;
-void main(){ vW=aPos; vN=aNrm; vUV=aUV; gl_Position=uVP*vec4(aPos,1.); }`;
+in vec3 aPos; in vec3 aNrm; in vec2 aUV; in float aCap; uniform mat4 uVP; out vec3 vW; out vec3 vN; out vec2 vUV; flat out int vCap;
+void main(){ vW=aPos; vN=aNrm; vUV=aUV; vCap=int(aCap+.5); gl_Position=uVP*vec4(aPos,1.); }`;
   const TUN_FS = `#version 300 es
 precision highp float; precision highp sampler2DArray;
-in vec3 vW; in vec3 vN; in vec2 vUV; out vec4 o;
+in vec3 vW; in vec3 vN; in vec2 vUV; flat in int vCap; out vec4 o;
 uniform sampler2D uHm; uniform ivec2 uSize; uniform sampler2DArray uTex; uniform float uLayer; uniform int uReal; uniform vec3 uL1;
+uniform int uNCap; uniform vec4 uCapA[24]; uniform vec4 uCapB[24];
 ${COMMON}
 float hm(ivec2 c){ return texelFetch(uHm,clamp(c,ivec2(0),uSize-1),0).r; }
 void main(){ vec2 t=vW.xy/${TILE}.; ivec2 i=ivec2(floor(t)); vec2 f=fract(t);
   float ha=hm(i), hb=hm(i+ivec2(1,0)), hc=hm(i+ivec2(0,1)), hd=hm(i+ivec2(1,1));
   float h=f.x>f.y?ha+(hb-ha)*f.x+(hd-hb)*f.y:ha+(hc-ha)*f.y+(hd-hc)*f.x;   // the same triangles the terrain is drawn with
   if(vW.z>h+1.) discard;   // only the part of the tunnel that is inside the rock
+  // pieces of one tunnel join up: a piece's wall (or round end) that lies inside another piece isn't there
+  for(int k=0;k<24;k++){ if(k>=uNCap) break; vec3 ca=uCapA[k].xyz, cb=uCapB[k].xyz-ca; float ct=clamp(dot(vW-ca,cb)/max(dot(cb,cb),1.),0.,1.); vec3 pc=ca+cb*ct; float F=uCapB[k].w;
+    if(k==vCap){ if(F>0.&&vW.z<pc.z-F-.5) discard; continue; }   // its own wall stops at its flat floor
+    if(distance(vW,pc)<uCapA[k].w-1.&&(F<=0.||vW.z>pc.z-F+2.)) discard; }
   vec3 n=normalize(vN); vec3 w=pow(abs(n),vec3(4.)); w/=w.x+w.y+w.z;
   vec3 c=vec3(.42,.38,.33);
   if(uReal==1) c=textureGrad(uTex,vec3(fract(vUV),uLayer),dFdx(vUV),dFdy(vUV)).rgb;
@@ -1185,12 +1198,22 @@ void main(){ vec2 t=vW.xy/${TILE}.; ivec2 i=ivec2(floor(t)); vec2 f=fract(t);
     buildTunnels(d) {
       // tunnels carved by the map's .carve file: capsules cut out of the terrain, drawn from the inside
       const gl = this.gl;
-      this.caps = (d.carves || []).slice(0, 8);
+      this.caps = (d.carves || []).slice(0, 24);
       if (this.tun) { gl.deleteVertexArray(this.tun.vao); this.tun = null; }
       if (!this.caps.length) return;
-      const P = [], N = [], I = [], U = [];
-      for (const [ax, ay, az, bx, by, bz, r] of this.caps) {
-        const dx = bx - ax, dy = by - ay, dz = bz - az, L = Math.hypot(dx, dy, dz) || 1, ux = dx / L, uy = dy / L, uz = dz / L;
+      const P = [], N = [], I = [], U = [], C = [];
+      this.caps.forEach(([ax, ay, az, bx, by, bz, r, F], ci) => {
+        // a flat floor: a rounded-end strip, F below the centre line, as wide as the shape is at that depth
+        if (F > 0 && F < r) {
+          const w = Math.sqrt(r * r - F * F), hx = bx - ax, hy = by - ay, HL = Math.hypot(hx, hy), fx = HL > 1 ? hx / HL : 1, fy = HL > 1 ? hy / HL : 0, sx = -fy, sy = fx;
+          const rows = []; for (let k = 0; k <= 8; k++) rows.push(-w + (w * k) / 8); const nm = Math.max(1, Math.ceil(HL / 60)); for (let k = 1; k < nm; k++) rows.push((HL * k) / nm); for (let k = 0; k <= 8; k++) rows.push(HL + (w * k) / 8);
+          const COLS = 10, base0 = P.length / 3;
+          rows.forEach((t, j) => { const tt = Math.min(Math.max(t, 0), HL), hw = t < 0 ? Math.sqrt(Math.max(0, w * w - t * t)) : t > HL ? Math.sqrt(Math.max(0, w * w - (t - HL) * (t - HL))) : w, z = az + (bz - az) * (HL > 1 ? tt / HL : 0) - F;
+            for (let q = 0; q <= COLS; q++) { const o = -hw + (2 * hw * q) / COLS, px = ax + fx * t + sx * o, py = ay + fy * t + sy * o;
+              P.push(px, py, z); N.push(0, 0, 1); U.push(px / 220, py / 220); C.push(ci);
+              if (j > 0 && q > 0) { const a = base0 + j * (COLS + 1) + q, b = a - 1, c = a - (COLS + 1), e = c - 1; I.push(e, b, a, e, a, c); } } });
+        }
+        const dx = bx - ax, dy = by - ay, dz = bz - az, L0 = Math.hypot(dx, dy, dz), L = L0 || 1, ux = L0 > .5 ? dx / L : 1, uy = L0 > .5 ? dy / L : 0, uz = L0 > .5 ? dz / L : 0;   // a cave room (both ends the same point): any direction will do
         let e1 = Math.abs(uz) < 0.9 ? [uy, -ux, 0] : [1, 0, 0]; const l1 = Math.hypot(...e1); e1 = e1.map(v => v / l1);
         const e2 = [uy * e1[2] - uz * e1[1], uz * e1[0] - ux * e1[2], ux * e1[1] - uy * e1[0]];
         const ts = []; const nc = 10; for (let k = 0; k <= nc; k++) ts.push(-r + (r * k) / nc);
@@ -1204,12 +1227,14 @@ void main(){ vec2 t=vW.xy/${TILE}.; ivec2 i=ivec2(floor(t)); vec2 f=fract(t);
             const th = (q / NR) * Math.PI * 2, ox = Math.cos(th) * e1[0] + Math.sin(th) * e2[0], oy = Math.cos(th) * e1[1] + Math.sin(th) * e2[1], oz = Math.cos(th) * e1[2] + Math.sin(th) * e2[2];
             const px = ax + ux * t + ox * rad, py = ay + uy * t + oy * rad, pz = az + uz * t + oz * rad;
             const nx = cx - px, ny = cy - py, nz = cz - pz, nl2 = Math.hypot(nx, ny, nz) || 1;
-            P.push(px, py, pz); N.push(nx / nl2, ny / nl2, nz / nl2); U.push(t / 220, (q / NR) * Math.PI * 2 * r / 220);
+            P.push(px, py, pz); N.push(nx / nl2, ny / nl2, nz / nl2); U.push(t / 220, (q / NR) * Math.PI * 2 * r / 220); C.push(ci);
             if (j > 0 && q > 0) { const a = base + j * (NR + 1) + q, b = a - 1, c = a - (NR + 1), e = c - 1; I.push(e, b, a, e, a, c); }
           }
         });
-      }
+      });
       const vao = gl.createVertexArray(); gl.bindVertexArray(vao); const pr = this.pTun.p;
+      { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(C), gl.STATIC_DRAW);
+        const l = gl.getAttribLocation(pr, 'aCap'); if (l >= 0) { gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 1, gl.FLOAT, false, 0, 0); } }
       for (const [arr, name] of [[new Float32Array(P), 'aPos'], [new Float32Array(N), 'aNrm']]) {
         const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW);
         const l = gl.getAttribLocation(pr, name); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 3, gl.FLOAT, false, 0, 0); }
@@ -1226,9 +1251,11 @@ void main(){ vec2 t=vW.xy/${TILE}.; ivec2 i=ivec2(floor(t)); vec2 f=fract(t);
       e.n = arr.length / 10; return true;
     }
     inTunnel(x, y, z, m = 0) {
-      for (const [ax, ay, az, bx, by, bz, r] of this.caps || []) {
+      for (const [ax, ay, az, bx, by, bz, r, fl = 0] of this.caps || []) {
         const dx = bx - ax, dy = by - ay, dz = bz - az, L2 = dx * dx + dy * dy + dz * dz || 1, t = Math.min(1, Math.max(0, ((x - ax) * dx + (y - ay) * dy + (z - az) * dz) / L2));
-        if (Math.hypot(x - ax - dx * t, y - ay - dy * t, z - az - dz * t) < r - m) return [ax + dx * t, ay + dy * t, az + dz * t, r];
+        const cz = az + dz * t;
+        if (fl > 0 && z < cz - fl) continue;   // below a flat floor is rock
+        if (Math.hypot(x - ax - dx * t, y - ay - dy * t, z - az - dz * t) < r - m) return [ax + dx * t, ay + dy * t, cz, r, fl > 0 ? cz - fl : cz - r * .85];
       }
       return null;
     }
@@ -1920,8 +1947,8 @@ void main(){ vec2 t=vW.xy/${TILE}.; ivec2 i=ivec2(floor(t)); vec2 f=fract(t);
       gl.uniform1i(u.uTex, 3);
       gl.uniform1i(u.uReal, this.real ? 1 : 0);
       {
-        const caps = this.caps || [], A = new Float32Array(32), B = new Float32Array(32);
-        caps.forEach((c, k) => { A.set([c[0], c[1], c[2], c[6]], k * 4); B.set([c[3], c[4], c[5], 0], k * 4); });
+        const caps = this.caps || [], A = new Float32Array(96), B = new Float32Array(96);
+        caps.forEach((c, k) => { A.set([c[0], c[1], c[2], c[6]], k * 4); B.set([c[3], c[4], c[5], c[7] || 0], k * 4); });
         gl.uniform1i(gl.getUniformLocation(this.pTer.p, 'uNCap'), caps.length);
         gl.uniform4fv(gl.getUniformLocation(this.pTer.p, 'uCapA'), A);
         gl.uniform4fv(gl.getUniformLocation(this.pTer.p, 'uCapB'), B);
@@ -1939,6 +1966,10 @@ void main(){ vec2 t=vW.xy/${TILE}.; ivec2 i=ivec2(floor(t)); vec2 f=fract(t);
         gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.texHm); gl.uniform1i(tu.uHm, 0);
         gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D_ARRAY, this.texArr || null); gl.uniform1i(tu.uTex, 3);
         gl.uniform1f(tu.uLayer, this.tun.layer); gl.uniform1i(tu.uReal, this.real ? 1 : 0);
+        { const caps = this.caps || [], A = new Float32Array(96), B = new Float32Array(96);
+          caps.forEach((c, k) => { A.set([c[0], c[1], c[2], c[6]], k * 4); B.set([c[3], c[4], c[5], c[7] || 0], k * 4); });
+          gl.uniform1i(gl.getUniformLocation(this.pTun.p, 'uNCap'), caps.length);
+          gl.uniform4fv(gl.getUniformLocation(this.pTun.p, 'uCapA'), A); gl.uniform4fv(gl.getUniformLocation(this.pTun.p, 'uCapB'), B); }
         gl.bindVertexArray(this.tun.vao);
         gl.drawElements(gl.TRIANGLES, this.tun.count, gl.UNSIGNED_INT, 0);
         gl.enable(gl.CULL_FACE);
@@ -2042,7 +2073,7 @@ const S = {
   terStyle:'grass',terCol:'#5b6a1b',bgStyle:'rock',bgCol:'#604b2e',lineCol:'#0b0905',lw:3,edge:45,hillT:55,hillB:70,
   detail:100,vig:25,seed:7,water:false,wl:8,waterCol:'#2f5d7a',
   ledge:false,detect:'game',capHigh:true,thr:59,invert:false,grow:0,maxSlope:45,glow:7,smooth:4,rough:25,clean:400,isz:20,
-  wallH:900,wallSlope:false,caveRad:140,occl:true,scnProps:true,scnTex:true,scnNpc:true,scnDense:'1',scnLook:'auto',mdlTree:'birch_tree',mdlDark:'oak_tree',mdlPine:'pinetree',title:'',credit:'',font:'Cinzel',tpos:'tc',cpos:'br',tsz:30,tx:R/2,ty:40,cx:R-80,cy:R-20,tcol:'#f3ead2',tline:'#120d06',name:'',
+  wallH:900,wallSlope:false,caveRad:170,occl:true,scnProps:true,scnTex:true,scnNpc:true,scnDense:'1',scnLook:'auto',mdlTree:'birch_tree',mdlDark:'oak_tree',mdlPine:'pinetree',title:'',credit:'',font:'Cinzel',tpos:'tc',cpos:'br',tsz:30,tx:R/2,ty:40,cx:R-80,cy:R-20,tcol:'#f3ead2',tline:'#120d06',name:'',
   cats:{},treeStyle:'auto',treeAmt:45,hideOut:true,merge:false,syncOn:false
 };
 let themeIdx = 0;
@@ -2067,7 +2098,7 @@ const cleanName=v=>String(v==null?'':v).replace(/[\u0000-\u001f<>"'`\\]/g,'').sl
 const num=(v,lo,hi,d)=>{ v=+v; return Number.isFinite(v)?Math.min(hi,Math.max(lo,v)):d; };
 const isImgData=v=>typeof v==='string'&&/^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(v)&&v.length<24e6;
 const MAX_FILE=100*1024*1024, MAX_IMAGE=40*1024*1024, MAX_UNZIP=96*1024*1024;
-function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600);}
+function toast(msg,ms){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),ms||Math.max(2600,Math.min(9000,String(msg).length*55)));}
 function hash(x,y,s){let h=(Math.imul(x,374761393)+Math.imul(y,668265263)+Math.imul(s,1442695041))|0;h=Math.imul(h^(h>>>13),1274126177);return ((h^(h>>>16))>>>0)/4294967296;}
 function vnoise(x,y,s){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi;const u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
   const a=hash(xi,yi,s),b=hash(xi+1,yi,s),c=hash(xi,yi+1,s),d=hash(xi+1,yi+1,s);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v;}
@@ -2369,7 +2400,7 @@ function phClearView(focusIc){   // turn the camera until nothing big stands bet
 function phDraw(){ if(!PH.on||!PH.r) return; const c=PH.cam, cp=Math.cos(c.pitch), eye=[c.tx-Math.cos(c.yaw)*cp*c.dist, c.ty-Math.sin(c.yaw)*cp*c.dist, c.tz+Math.sin(c.pitch)*c.dist];
   const g=PH.hAt?PH.hAt(eye[0],eye[1])+60:0; if(eye[2]<g) eye[2]=g;
   PH.r.draw(PH.items||[],{fov:1.0,eye,at:[c.tx,c.ty,c.tz],near:Math.max(4,c.dist*.01),far:PH.ter.WS*2.5},{bg:[.74,.79,.86,1],extra:PH.ground?[PH.ground]:[]}); }
-function closePhoto(){ $('#phAdd').style.display='none'; $('#phSaveMap').style.display='none'; $('#phUndo').style.display=$('#phRedo').style.display=$('#phMM').style.display=$('#phMiniBtn').style.display='none'; $('#phOptWrap').style.display='none'; $('#phOpts').classList.remove('open'); $('#phMini').classList.remove('on'); $('#photoMode').classList.remove('mini'); if(PR){ PR.sel=null; } { const ps=document.getElementById('phSel'); if(ps) ps.getContext('2d').clearRect(0,0,ps.width,ps.height); } setTimeout(()=>{ if(popSpin) popSpin.kick(); if(pbSpin) pbSpin.kick(); },0); $('#phTip').classList.remove('on'); $('#phFog').style.display='none';$('#phOcc').style.display='none'; $('#photoMode').classList.remove('open'); PH.on=false; PH.real=false; if(PH.dirty2d){ PH.dirty2d=false; render(); } const c2=$('#phView2'); if(c2) c2.style.display='none'; $('#phView').style.display=''; }
+function closePhoto(){ $('#phAdd').style.display='none'; $('#phSaveMap').style.display='none'; $('#phUndo').style.display=$('#phRedo').style.display=$('#phMM').style.display=$('#phMiniBtn').style.display='none'; $('#phOptWrap').style.display='none'; $('#phOpts').classList.remove('open'); $('#phMini').classList.remove('on'); $('#photoMode').classList.remove('mini'); if(PR){ PR.sel=null; } { const ps=document.getElementById('phSel'); if(ps) ps.getContext('2d').clearRect(0,0,ps.width,ps.height); } setTimeout(()=>{ if(popSpin) popSpin.kick(); if(pbSpin) pbSpin.kick(); },0); $('#phTip').classList.remove('on'); $('#phFog').style.display='none';$('#phOcc').style.display='none';$('#phNav').style.display='none';$('#phNavAdd').style.display='none'; $('#photoMode').classList.remove('open'); PH.on=false; PH.real=false; if(PH.dirty2d){ PH.dirty2d=false; render(); } const c2=$('#phView2'); if(c2) c2.style.display='none'; $('#phView').style.display=''; }
 // ---- photo mode, the full version: the map rebuilt from its own .s2z with Lost in Savage's renderer
 const DRX3D='drx3d/', MODEL_SCALE=0.390625;
 const DRX_TEXIDX={"_bump_1024_grass_grassc":0,"_bump_1024_grass_grasse":1,"_bump_1024_grass_grassf":2,"_bump_1024_grass_grassg":0,"_bump_1024_grass_grassi":1,"_bump_1024_grass_grassj":2,"_bump_1024_grass_grassk":0,"_bump_1024_grass_grasswheata":1,"_bump_1024_grass_grasswheatc":2,"_bump_1024_grass_snowd":0,"_bump_1024_nograss_ng_acracked_light":1,"_bump_1024_nograss_ng_dirt2brown":2,"_bump_1024_nograss_ng_gravel":0,"_bump_1024_nograss_ng_grounda":1,"_bump_1024_nograss_ng_groundb":2,"_bump_1024_nograss_ng_groundc":0,"_bump_1024_nograss_ng_lava_dark":1,"_bump_1024_nograss_ng_lava_hot":2,"_bump_1024_nograss_ng_lpebbles":0,"_bump_1024_nograss_ng_mossy_stone":1,"_bump_1024_nograss_ng_road":2,"_bump_1024_nograss_ng_roadbrick":0,"_bump_1024_nograss_ng_rockb":1,"_bump_1024_nograss_ng_rockc":2,"_bump_1024_nograss_ng_rockd":0,"_bump_1024_nograss_ng_rocke":1,"_bump_1024_nograss_ng_rockf":2,"_bump_1024_nograss_ng_rockg":0,"_bump_1024_nograss_ng_water_bed_1_dark":1,"_bump_512_grass_deadleavesa":2,"_bump_512_grass_deadleavesb":0,"_bump_512_grass_deadleavesc":1,"_bump_512_grass_grassa":2,"_bump_512_grass_grassb":0,"_bump_512_grass_grassgreen":1,"_bump_512_grass_grasswheatb":2,"_bump_512_grass_grassydirtya":0,"_bump_512_grass_grassydirtyb":1,"_bump_512_grass_grassypaved":2,"_bump_512_grass_grassyrocky":0,"_bump_512_grass_snowa":1,"_bump_512_grass_snowb":2,"_bump_512_nograss_ng_acracked_dark":0,"_bump_512_nograss_ng_acracked_earth":1,"_bump_512_nograss_ng_dirt1red":2,"_bump_512_nograss_ng_lightdirt":0,"_bump_512_nograss_ng_lriverbed":1,"_bump_512_nograss_ng_mountainrock_gray":2,"_bump_512_nograss_ng_mountainrock_orange":0,"_bump_512_nograss_ng_mountainrock_salmon":1,"_bump_512_nograss_ng_mountainrock_ultimate":2,"_bump_512_nograss_ng_rocka":0,"_bump_512_nograss_ng_rockfacea":1,"_bump_512_nograss_ng_rockfaceb":2,"_bump_512_nograss_ng_sandb":0,"aztec_aztec_grass":1,"aztec_ng_aztec_dirt":2,"aztec_ng_mossy_cliff":0,"aztec_ng_mountain_rocks":1,"canyon_wall_ng_canyon_rocks":2,"canyon_wall_ng_sandstone_rocks":0,"canyon_wall_ng_sandstone_veins2_rocks":1,"canyon_wall_ng_sandstone_veins_rocks":2,"canyon_wall_ng_sandstone_yella":0,"grass_grass_1":1,"grass_grass_2":2,"grass_grass_3":0,"grass_grass_4":1,"grass_wheat":2,"mossgrass_mossgrass_1":0,"mossgrass_mossgrass_2":1,"mossgrass_mossgrass_3":2,"mossgrass_mossgrass_basic":0,"mossgrass_mossgrass_dirt":1,"mossgrass_mossgrass_double_bottom":2,"mossgrass_mossgrass_double_left":0,"mossgrass_mossgrass_double_right":1,"mossgrass_mossgrass_double_top":2,"pavement_ng_pavement1":0,"pavement_ng_pavement10":1,"pavement_ng_pavement11":2,"pavement_ng_pavement12":0,"pavement_ng_pavement2":1,"pavement_ng_pavement3":2,"pavement_ng_pavement4":0,"pavement_ng_pavement5":1,"pavement_ng_pavement6":2,"pavement_ng_pavement7":0,"pavement_ng_pavement8":1,"pavement_ng_pavement9":2,"samurai_grass":0,"samurai_grass2":1,"samurai_ng_dirt2":2,"snow_finesnow_test":0,"snow_nm_ng_snow_dirt":1,"snow_roughsnow1":2,"snow_snow":0,"snow_snow1_1":1,"snow_snow2_1":2,"snow_snow3_1":0,"snow_snow_cliff":1,"tiledgrassroads2_m_azg_grass":2,"tiledgrassroads2_ng_m_az_pine":0,"tiledgrassroads2_ng_m_azg_botleft":1,"tiledgrassroads2_ng_m_azg_botleft_corner":2,"tiledgrassroads2_ng_m_azg_botmid":0,"tiledgrassroads2_ng_m_azg_botright":1,"tiledgrassroads2_ng_m_azg_botright_corner":2,"tiledgrassroads2_ng_m_azg_midleft":0,"tiledgrassroads2_ng_m_azg_midright":1,"tiledgrassroads2_ng_m_azg_road_botblend":2,"tiledgrassroads2_ng_m_azg_road_botleft":0,"tiledgrassroads2_ng_m_azg_road_botright":1,"tiledgrassroads2_ng_m_azg_road_leftblend":2,"tiledgrassroads2_ng_m_azg_road_leftright":0,"tiledgrassroads2_ng_m_azg_road_leftt":1,"tiledgrassroads2_ng_m_azg_road_rightblend":2,"tiledgrassroads2_ng_m_azg_road_topblend":0,"tiledgrassroads2_ng_m_azg_road_topleft":1,"tiledgrassroads2_ng_m_azg_road_topright":2,"tiledgrassroads2_ng_m_azg_road_topt":0,"tiledgrassroads2_ng_m_azg_road_updown":1,"tiledgrassroads2_ng_m_azg_topleft":2,"tiledgrassroads2_ng_m_azg_topleft_corner":0,"tiledgrassroads2_ng_m_azg_topmid":1,"tiledgrassroads2_ng_m_azg_topright":2,"tiledgrassroads2_ng_m_azg_topright_corner":0,"tiledgrassroads2_ng_m_azg_xsection":1,"tiledgrassroads2_ng_m_gr_dirt":2,"tiledgrassroads2_ng_m_moss_stone":0,"tiledgrassroads_handgrass2":1,"tiledgrassroads_ng_dirt":2,"tiledgrassroads_nm_moss_grass":0,"tiledgrassroads_nm_ng_blcornersm":1,"tiledgrassroads_nm_ng_brcornersm":2,"tiledgrassroads_nm_ng_broadblend":0,"tiledgrassroads_nm_ng_cross":1,"tiledgrassroads_nm_ng_dirtbl":2,"tiledgrassroads_nm_ng_dirtbottom":0,"tiledgrassroads_nm_ng_dirtbr":1,"tiledgrassroads_nm_ng_dirtleftedge":2,"tiledgrassroads_nm_ng_dirtright":0,"tiledgrassroads_nm_ng_dirttlcorner":1,"tiledgrassroads_nm_ng_dirttop":2,"tiledgrassroads_nm_ng_dirttrcorner":0,"tiledgrassroads_nm_ng_handgrassroad":1,"tiledgrassroads_nm_ng_handgrassroadbrcorner":2,"tiledgrassroads_nm_ng_handgrassroadlrcorner":0,"tiledgrassroads_nm_ng_handgrassroadside":1,"tiledgrassroads_nm_ng_handgrassroadtlcorner":2,"tiledgrassroads_nm_ng_handgrassroadtrcorner":0,"tiledgrassroads_nm_ng_handgrasstshape":1,"tiledgrassroads_nm_ng_handgrasstshapeleft":2,"tiledgrassroads_nm_ng_handgrasstshaperight":0,"tiledgrassroads_nm_ng_handgrasstshapeupsidedown":1,"tiledgrassroads_nm_ng_leftroadblend":2,"tiledgrassroads_nm_ng_orientationcheck":0,"tiledgrassroads_nm_ng_rightroadblend":1,"tiledgrassroads_nm_ng_stoneroad":2,"tiledgrassroads_nm_ng_tlcornersm":0,"tiledgrassroads_nm_ng_toproadblend":1,"tiledgrassroads_nm_ng_trcornersm":2,"tiledgrassroads_nm_ng_wheat":0,"tiledgrassroads_nm_ng_wheatbright":1,"tropical_ng_tropicalsand":2,"tropical_ng_tropicalsand_512x512":0,"tropical_tropicalgrass":1,"tropical_tropicalgrass_512x512":2,"western_ng_dirt":0,"western_ng_dirt2":1,"western_ng_linedstone":2,"western_ng_riverbed":0,"western_ng_sandrockwall":1,"western_ng_scortched_earth":2,"wheat2_m_azw_pine_botleft":0,"wheat2_m_azw_pine_botleft_corner":1,"wheat2_m_azw_pine_botmid":2,"wheat2_m_azw_pine_botright":0,"wheat2_m_azw_pine_botright_corner":1,"wheat2_m_azw_pine_midleft":2,"wheat2_m_azw_pine_midright":0,"wheat2_m_azw_pine_topleft":1,"wheat2_m_azw_pine_topleft_corner":2,"wheat2_m_azw_pine_topmid":0,"wheat2_m_azw_pine_topright":1,"wheat2_m_azw_pine_topright_corner":2,"wheat2_m_azw_pine_wheat":0,"wheat2_m_azw_wheat":1,"wheat2_ng_m_azw_botleft":2,"wheat2_ng_m_azw_botleft_corner":0,"wheat2_ng_m_azw_botmid":1,"wheat2_ng_m_azw_botright":2,"wheat2_ng_m_azw_botright_corner":0,"wheat2_ng_m_azw_midleft":1,"wheat2_ng_m_azw_midright":2,"wheat2_ng_m_azw_road_botblend":0,"wheat2_ng_m_azw_road_botleft":1,"wheat2_ng_m_azw_road_botright":2,"wheat2_ng_m_azw_road_bott":0,"wheat2_ng_m_azw_road_leftblend":1,"wheat2_ng_m_azw_road_leftright":2,"wheat2_ng_m_azw_road_topleft":0,"wheat2_ng_m_azw_road_topright":1,"wheat2_ng_m_azw_road_topt":2,"wheat2_ng_m_azw_road_updown":0,"wheat2_ng_m_azw_topleft":1,"wheat2_ng_m_azw_topleft_corner":2,"wheat2_ng_m_azw_topmid":0,"wheat2_ng_m_azw_topright":1,"wheat2_ng_m_azw_topright_corner":2,"wheat_nm_ng_wheatbmiddle":0,"wheat_nm_ng_wheatdark":1,"wheat_nm_ng_wheateftroadblend":2,"wheat_nm_ng_wheatllcorner":0,"wheat_nm_ng_wheatlmiddle":1,"wheat_nm_ng_wheatlrcorner":2,"wheat_nm_ng_wheatrightroadblend":0,"wheat_nm_ng_wheatrmiddle":1,"wheat_nm_ng_wheatroad":2,"wheat_nm_ng_wheatroadblcorner":0,"wheat_nm_ng_wheatroadbrcorner":1,"wheat_nm_ng_wheatroadcross":2,"wheat_nm_ng_wheatroadside":0,"wheat_nm_ng_wheatroadtlcorner":1,"wheat_nm_ng_wheatroadtrcorner":2,"wheat_nm_ng_wheatroadtshape":0,"wheat_nm_ng_wheatroadtshapeleft":1,"wheat_nm_ng_wheatroadtshaperight":2,"wheat_nm_ng_wheatroadtshapeupsidedown":0,"wheat_nm_ng_wheatscornerbl":1,"wheat_nm_ng_wheatscornerbr":2,"wheat_nm_ng_wheatscornerul":0,"wheat_nm_ng_wheatscornerur":1,"wheat_nm_ng_wheatulcorner":2,"wheat_nm_ng_wheatumiddle":0,"wheat_nm_ng_wheaturcorner":1,"wheat_nm_wheatbright":2};
@@ -2378,6 +2409,21 @@ const DRX_FOL=['foliage_grass','foliage_greengrass','foliage_snowgrass','foliage
 const drxJson={}; const drxGet=f=>drxJson[f]||(drxJson[f]=fetch(DRX3D+f).then(r=>{ if(!r.ok) throw new Error('missing '+f); return r.json(); }).catch(e=>{ delete drxJson[f]; throw e; }));
 const hasGL2=()=>{ try{ return !!document.createElement('canvas').getContext('webgl2'); }catch(e){ return false; } };
 function photoSource(){ return map&&(map.s2zBytes||(!map.blank&&!map.sample&&map.src))||null; }
+// A .carve file: one shape per line, cut out of the terrain.
+//   carve capsule ax ay az bx by bz r [floor F] [group N]   a tube (a ball-shaped room when both ends are the same point)
+//   carve sphere x y z r [floor F] [group N]
+// floor F cuts the shape with a flat floor F units below its centre line (no floor: round, like a pipe); shapes with the
+// same group number are one cave. Each shape comes back as [ax,ay,az,bx,by,bz,r,F,N] (F 0 = round, N 0 = no group).
+function parseCarves(txt){ const out=[];
+  for(const line of String(txt).split(/\r?\n/)){ const p=line.trim().split(/\s+/); if(!/^carve$/i.test(p[0]||'')) continue; const kind=(p[1]||'').toLowerCase(); let v, i;
+    if(kind==='capsule'){ v=p.slice(2,9).map(Number); i=9; if(v.length<7||!v.every(isFinite)) continue; }
+    else if(kind==='sphere'){ const s=p.slice(2,6).map(Number); i=6; if(s.length<4||!s.every(isFinite)) continue; v=[s[0],s[1],s[2],s[0],s[1],s[2],s[3]]; }
+    else continue;
+    let F=0, N=0; for(;i<p.length-1;i++){ const k=p[i].toLowerCase(), x=+p[i+1]; if(k==='floor'&&isFinite(x)){ F=Math.max(0,x); i++; } else if(k==='group'&&isFinite(x)){ N=Math.round(x); i++; } }
+    if(!(v[6]>0)) continue; if(F>=v[6]) F=0; out.push([...v,F,N]); }
+  return out.slice(0,64); }
+// the height of a carved shape's floor at a point along it (t from 0 at the start to 1 at the end), or null if it's round
+const carveFloorZ=(c,t)=>c[7]>0?c[2]+(c[5]-c[2])*t-c[7]:null;
 async function drxMapData(bytes){
   const z=await readZip(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength));
   const pick=ext=>z.names.find(n=>n.toLowerCase().endsWith(ext)&&!/-hd\//i.test(n));
@@ -2417,16 +2463,19 @@ async function drxMapData(bytes){
   // occluders: invisible upright panels the game uses to skip drawing what's behind the walls (createOccluder n x y z …)
   const occ=[]; if(op) for(const line of new TextDecoder('latin1').decode(op).split(/\r?\n/)){ const p=line.trim().split(/\s+/); if(!/^createoccluder$/i.test(p[0]||'')) continue;
     const n=parseInt(p[1]), v=p.slice(2).map(Number); if(!(n>=3)||v.length<n*3||!v.slice(0,n*3).every(isFinite)) continue; const pts=[]; for(let k=0;k<n;k++) pts.push([v[k*3],v[k*3+1],v[k*3+2]]); occ.push(pts); }
+  // nav points (navFloodFillPoint): where the game starts flooding its walking map from, so AI units know where they can go
+  const nav=[]; if(op) for(const line of new TextDecoder('latin1').decode(op).split(/\r?\n/)){ const p=line.trim().split(/\s+/); if(!/^create(object|reference)$/i.test(p[0]||'')||!/^navfloodfillpoint$/i.test(p[1]||'')) continue;
+    const x=+p[2], y=+p[3], z=+p[4]; if(isFinite(x)&&isFinite(y)) nav.push([x,y,isFinite(z)?z:0]); }
   const carves=[]; const cv=await rd('.carve');
-  if(cv) for(const m of new TextDecoder('latin1').decode(cv).matchAll(/carve\s+capsule\s+([-\d.eE+\s]+)/gi)){ const v=m[1].trim().split(/\s+/).map(Number); if(v.length>=7&&v.slice(0,7).every(isFinite)) carves.push(v.slice(0,7)); }
+  if(cv) carves.push(...parseCarves(new TextDecoder('latin1').decode(cv)));
   const walk=new Uint8Array(Math.ceil((W-1)*(H-1)/8)).fill(255);
-  return {name:map.name,W,H,hmin,hmax,hm:new Uint8Array(q16.buffer),cm,m1:new Uint8Array(N),m2:new Uint8Array(N),am,walk,env,objs:[],s1,s2,tex,s3,am2,rn:[],ro:[],ros:8,carves,_hm:hm,_lines:lines,_occ:occ};
+  return {name:map.name,W,H,hmin,hmax,hm:new Uint8Array(q16.buffer),cm,m1:new Uint8Array(N),m2:new Uint8Array(N),am,walk,env,objs:[],s1,s2,tex,s3,am2,rn:[],ro:[],ros:8,carves,_hm:hm,_lines:lines,_occ:occ,_nav:nav};
 }
 function drxObjects(d,MI){   // the map's objects as they stand now: your moves, turns, deletions and new props included
   const W=d.W,H=d.H,hm=d._hm, hAt=(x,y)=>{ const fx=clamp(x/100,0,W-1.001), fy=clamp(y/100,0,H-1.001), i=fx|0, j=fy|0, u=fx-i, v=fy-j;
     return (hm[j*W+i]*(1-u)+hm[j*W+i+1]*u)*(1-v)+(hm[(j+1)*W+i]*(1-u)+hm[(j+1)*W+i+1]*u)*v; };
   const WS=W*100, list=[], byOi=new Map(); for(const ic of icons) if(ic.oi!=null&&ic.src==='map') byOi.set(ic.oi,ic);
-  const ok=n=>(MI[n]||PROPS[n])&&!DRX_SKIP.test(n);
+  const ok=n=>n==='navfloodfillpoint'?!!PR.navOn:SOUND_RE.test(n)?true:(MI[n]||PROPS[n])&&!DRX_SKIP.test(n);
   (map.objs||[]).forEach((o,oi)=>{ const n=o.n.toLowerCase(), tl=d._lines[oi]||{tx:0,ty:0};
     if(map.iconOi&&map.iconOi.has(oi)){ const ic=byOi.get(oi); if(!ic||ic.del3) return;   // deleted
       const E=phE(ic);
@@ -2442,6 +2491,14 @@ function drxObjects(d,MI){   // the map's objects as they stand now: your moves,
     if(!rn.includes(n)) rn.push(n); ro.push(rn.indexOf(n),Math.round(o.x),Math.round(o.y),Math.round(o.z),Math.round(o.rot||0),Math.round((o.sc||1)*1000)/1000,o.tx||0,o.ty||0); keep.push({...o,n}); }
   return {rn,ro,list:keep,hAt};
 }
+// the map editor's own marker models, converted from the game files: the nav point flag (models/waypointflag) and the
+// cone that sound objects show as (models/props/ambience/null.model). Neither is seen in the game itself.
+const EDITOR_MODELS={"navfloodfillpoint":{"bb":[-48.48,-22.1,-14.61,72.17,31.05,169.54],"g":[{"t":"smm_navflag_cloth","a":1,"d":1,"p":"uzMrwTh8CkE7lfRBpcAhQM0O/ECUXvNBDhR8Qb9mVEDzQuxB+dvnQULW4D+AG+xB9tYoQoc3ksCeV+9B779dQn1zpMCynu9BuzMrwfbLJkAUPkJCqsAhQOHkKECq9EFCDhR8Qe/dNUAVJUBC+dvnQSfNVkASZz9C9tYoQiAn1UBYLjxC779dQixk3kDP4jtCuzMrwQxV1bwRhIVCpcAhQL6SsD6ZdoVCDhR8QZNuKUDMH4VC+tvnQR2BjEBlwIRC9tYoQvjTWUFqvIJC7r9dQl/EZ0Ffj4JCuzMrwaIOTj9nJqpCoMAhQByDhj+IKKpCDhR8QXVQMECMMKpC+dvnQQvhj0DoMKpC9tYoQjMcakGbyKlC779dQm/EeUHMualCuzMrweaqGUCrIc9CqsAhQEx/HkAaJ89CDhR8QfinN0BOSc9C+dvnQcN1hkC1hM9C9tYoQhWOS0HBY9BC779dQjgFWEFue9BCuzMrwWNHQEARTPRCpcAhQBhBP0BDT/RCDhR8QVS8N0CqZfRC+dvnQUPwd0BvwPRC9tYoQufPIkGWsPZC779dQr90LEEB2PZCuzMrwVfLOkBwvQxDpcAhQCJMOkDovQxDDhR8QQ03N0DTwAxD+dvnQZ9rU0BG/AxD9tYoQmMy0kBKQg5D779dQnsk20AoYQ5DuzMrwfs/N0ADTh9DpcAhQK85N0AHTh9DDhR8QaQxN0AMTh9D+dvnQdk0PEBOhx9D9tYoQuWqWUAqziBD779dQrMwXEBu7iBD","n":"/sZx9dl49AJ++i139l5V/WFSAdl5Atp5/vZ/EBV8BEZqAFhcAvx/CPV+C/x+IQV7GR95BDR0AQ5+BQp/CwJ+Ivx6IPl7BgB/AAp/AQp/BwJ/Hfp8Hut6Beh9AAJ/AAN/AwB/FPd9F+N5BOB7AP9/AP9/Af9/Cvd+DuF6A9l5AP9/AP9/AAB/Av1/COh8Adx6","u":"AAAAAAAAgD/NzEw+AACAP83MzD4AAIA/mpkZPwAAgD/NzEw/AACAPwAAgD8AAIA/AAAAALdtWz/NzEw+t21bP83MzD63bVs/mpkZP7dtWz/NzEw/t21bPwAAgD+3bVs/AAAAAG7bNj/NzEw+bts2P83MzD5u2zY/mpkZP27bNj/NzEw/bts2PwAAgD9u2zY/AAAAACRJEj/NzEw+JEkSP83MzD4kSRI/mpkZPyRJEj/NzEw/JEkSPwAAgD8kSRI/AAAAALZt2z7NzEw+tm3bPs3MzD62bds+mpkZP7Zt2z7NzEw/tm3bPgAAgD+2bds+AAAAACRJkj7NzEw+JEmSPs3MzD4kSZI+mpkZPyRJkj7NzEw/JEmSPgAAgD8kSZI+AAAAACBJEj7NzEw+IEkSPs3MzD4gSRI+mpkZPyBJEj7NzEw/IEkSPgAAgD8gSRI+AAAAAAAAAADNzEw+AAAAAM3MzD4AAAAAmpkZPwAAAADNzEw/AAAAAAAAgD8AAAAA","i":"AAABAAcABwAGAAAAAQACAAgACAAHAAEAAgADAAkACQAIAAIAAwAEAAoACgAJAAMABAAFAAsACwAKAAQABgAHAA0ADQAMAAYABwAIAA4ADgANAAcACAAJAA8ADwAOAAgACQAKABAAEAAPAAkACgALABEAEQAQAAoADAANABMAEwASAAwADQAOABQAFAATAA0ADgAPABUAFQAUAA4ADwAQABYAFgAVAA8AEAARABcAFwAWABAAEgATABkAGQAYABIAEwAUABoAGgAZABMAFAAVABsAGwAaABQAFQAWABwAHAAbABUAFgAXAB0AHQAcABYAGAAZAB8AHwAeABgAGQAaACAAIAAfABkAGgAbACEAIQAgABoAGwAcACIAIgAhABsAHAAdACMAIwAiABwAHgAfACUAJQAkAB4AHwAgACYAJgAlAB8AIAAhACcAJwAmACAAIQAiACgAKAAnACEAIgAjACkAKQAoACIAJAAlACsAKwAqACQAJQAmACwALAArACUAJgAnAC0ALQAsACYAJwAoAC4ALgAtACcAKAApAC8ALwAuACgA","w":2},{"t":"smm_navflag_wood","a":0,"d":0,"p":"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","n":"GnoVwpIKFwGDCAB/oVMNfwD2O5ERP5L2n7UiAACBTkq9YVHxFoMAf/sKq1kiAACB33oHizAOfgDtP279yY4HZE4N7H0AidUOAACB7IMBAACB5IcbhwUlYa75wW0M73saetwGidcPsmMLoa0LP271AACBddALFoP7Fn37Fn0BggAPYa/xdtXudivu6oMFYVL5ggAQP5L8dyv3d9X2iSkPeCcKXqsNEYQWQ2sQtKAhxGwejNskjiokcDDdZrQHAACB43sLAACBAACBAACB8vx+bT7u9dSKLLJay3Ac6UplyWPH6vyDFRR8MY7kQJMONKS6wW71bT7uuWbkJgl5QZQSwF3G3j9pbT7uHbNg+QmCSKc34vKFPZELOLxb1mRCMKS2KpfHx24d7C6L905k0k2mxGoiOZ45v2keOJLhF7abOZLlFgR9B/Z+98+LOs5ltl/XJdRxu0u0v2keOI8QFuOGyx+R0D9jELCfv23zOpTfwGzybT7ubT7uRZYOxm4Z99GK3mZDQ8NYNOlxCjR0xmTLzFpKIcCYDOKFNps27h964i6NQKI41WJFJqKzxkmqKd5z2B+MOJHo/yl4AdeIF9N18ktm3/aGRac74Ygc/X3qe+kVqN6rwvBuNbmlGUKWNjibxmkpdAMzKInsIYnkI1msJL2atO5kJjeU1a1XwRVsPbqpAYIO+37wBYTk4aBN0mRABI85EHXRCXPM/XLJuERPOgqPzbtex61NLeaM02c7x9dq3HMqC4ILdAMzKOWLJF6y84wz7I40xUJbQA2TQuKYMJvFEXLLGIXpx0lXNDSYKJjDPd2WwCFpGJy1JhGIixoqSACXQVs8v6HLvU62AMRwVKIPYbQgM/mMQVs8QVs8vvxta7z0+rRlrD23QVs8k0AJ2UifBMtzoRJSXOqss+VhlUQLIyGLQVs8bNPPQVs8XMTA7iiJRq1CokzZii4DQVs8IiGKn0zgRAeVpRhVQVs8H6VTbb/3ljAzkyww/TiOSbNFKbti3+J3atDNufZp/TiOXrAd29t0JbRf2Eef1MpqPp81X6/mmQFLTd6hlTrbEhOEyzebQVs8OqNBQVs8kj8AQVs8QVs8QVs8uFC8t0+8QwaVoU/iXuutQVs8FwGDP271x48MFwGDFwGDFwGDYVHxP271YVHxdyv3YVHxx48Mdyv3fwD2YVHxFwGDx48MFwGDAACB3mZD905k905kzFpK3j9py3AczFpKCjR0wW71xGoiCQl+wW716vyDk8IS7h968vx+y3AcwGzyy3AcwF3GxmTLwGzyy3Ac3mZD905kCjR0wW71xmTLxGoizFpK7h963j9pxGoi6vyD3j9p3mZDe+kVe+kVe+kVe+kVwyxm02Q/C4ILwyxm02Q/02Q/IYnkC4ILwyxme+kVdAMzIYnkKJjDIYnk02Q/KJjDe+kVNbmlQVs8QVs8QVs8KR2LpRhVQVs8QVs8QVs88bxqKR2LvvxtpRhVQVs8vvxt29t0vvxt29t0AMRwvvxtQVs8QVs8KR2LQVs8QVs8QVs8QVs8","u":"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","i":"JAAoAAAAJwAHAAYALQAVADUAEQAqABwAHAA8ABEAFwAjAAgAAgBCAAEAAQAJAAIAPwApABMADwAdADEAFAAbADkANQAVAAMAEgAtADUAMQAdACsAPAAcAAMAOQAbAAMAIgARADwAAgBDACUAAgAeAEAAQAAYAAIAAgAKAD0APQAyAAIAEwAoACQABQAtABIAFAAZABsADAAuABoAGgBBAAwANgAmAAMAKwAmADYAOgAOAAMAEAAOADoADwA+AB0AGQFBABoAGABAABAABAARACIAIQAjABcAJQAwADQAKwAsACYAHQAsACsAMgAvAAsAPQAvADIACQABACMAOAAAAAMAGgEAADgAEwApACgAFgAQADoANAAwACoACgA/ABMAAgA/AAoADAAHACcALgAMACcAAQAbARQANwAGAAMAJwAGADcAOwAIAAMAFwAIADsAMwAFABIAIAAFADMAHgAEACIAAgAEAB4AAAAfAAMAKAAfAAAAHAEgAD4APgAPAB0BIAAeAQUAJQBDADAACQAjACEAEAAiAA4AQAAiABAAAQAUACMAIwAUADkAHwEgATgALwAkAAsABAAlADQAAgAlAAQAJgANAAMALAANACYAGQAnADcALgAnABkAKAAWAB8AKQAWACgAKQAQABYAGAAQACkAKgAXADsAMAAXACoABwArADYAMQArAAcALAASAA0AMwASACwALQAhARUAIgEjAS0AFAAuABkAJAEuABQALwATACQACgATAC8AMAAhABcAQwAhADAADAAxAAcAQQAxAAwABQAlAS0AAgAyACYBHQAzACwAPgAzAB0ANAAqABEABAA0ABEADQA1AAMAEgA1AA0ABgA2AAMABwA2AAYAGwA3AAMAGQA3ABsAFQA4AAMAJwE4ABUACAA5AAMAIwA5AAgAHwA6AAMAFgA6AB8AHAA7AAMAKgA7ABwADgA8AAMAIgA8AA4APQAKAC8APgAgADMAPwAYACkAAgAYAD8AQAAeACIAQQAPADEAKAEPAEEAKQEaAC4AKgEaACsBQwAJACEAAgAJAEMAdwBgAI0AjQBpAHcAfQBaAIsAYQB6AFAAaQCNAF8AYwCAAIwAZwBvAFIAggBrAI8AawCJAGwAeQBzAE8AVQBkAIQAcQB1AJAASAB6AGEAVwBeAJUAlQBMAFcAZgBwAG4ARQBmAE0ATQB7AEUAjQB5AF8AjwBrAGwAkwCGAIcAdABPAFgAWABiAHQAbACJAEQAhQByAHYAUQB1AHEARQBGAHwAlQAsAS0BeABSAFUAlwBuAIEATACVAC4BewBNAGAAZgBuAJcAjgCQAIoAcQCQAI4AVgCFAHYASQAvATABRQBRAG8AbwBnAEUARQBXAEwAWAB2AHIAlABEAFgAWQB0AGIAhABkAEoAgQCCAI8AbgCCAIEAfABGAJYAlgB1AHwAfwB3AGkAiABHAFgAiwBHAIgAiwBdAEcAWgBdAIsAXgB+ADEBZwB+AF4AhwCGAHQAXwB5AE8AYABqAGgATQBUAJEASQCMADIBYwCMAEkAWABKAGIAZABiAEoAUwCDAJIATAAzAVMAigBZAGIAkABZAIoAZQA0AXIAYQBQADUBTQBmAFQAVwBnAF4ARQBnAFcAaABOAFwAagBOAGgASwCTAIcAWwCTAEsAVABaAH0AkQBUAH0AawCSAIkAUwCSAGsAlABsAEQAjwBsAJQAewBgAHcAbgBMAFMAcABMAG4AbwBRAHEARQBwAGYAcAA2AUwAUgBxAI4AbwBxAFIAWAByAEoANwFKAHIAiABYAHMAWABPAHMAhgBPAHQAdQCWAFsAdQBbADgBWAA5AXYAOgF2ADsBRgB3AG0AbQB3AH8APAF4AD0BfgB4AD4BeQBcAHMAaABcAHkAegA/AUABeABVAEEBRgB7AHcARQB7AEYAUQB8AHUARQB8AFEAagB9AE4AkQB9AGoAfgBSAHgAZwBSAH4AWwB/AJMAlgB/AFsAgABIAGEAXgBCAUMBWgCBAF0AlwCBAFoAggBTAGsAbgBTAIIAgwBjAEkATABEAUUBRgGEAEoAegBHAVAAhQBlAHIAjABIAUkBhgBfAE8AaQBfAIYAWQCHAHQASwCHAFkAXACIAHMATgCIAFwASgFWAHYAkgBLAYkAZACKAGIAjgCKAGQATgCLAIgAfQCLAE4AjABhAEwBgABhAIwAjQBoAHkAYABoAI0AVQCOAGQAUgCOAFUAXQCPAJQAgQCPAF0AkABLAFkAdQBNAZAAYACRAGoATQCRAGAAkgBJAE4BgwBJAJIAkwBpAIYAfwBpAJMARwCUAFgAXQCUAEcAlQBeAE8BlgBtAH8ARgBtAJYAVACXAFoAZgCXAFQAvADAAJgAvwCfAJ4AxQCtAM0AqQDCALQAtACmAKkArwC7AKAAmgCyAJkAmgCZAKEAmgChAL0AsACoAMEAwQCrALAApwC1AMkArACzAKAAzQCtAJsAqgDFAM0AyQC1AMMApgC0AJsAoACzAJsAugCpAKYAUAGcALYAtgCwAFEBUgGwAKIAogDKAFMBqwDAALwAnQDFAKoArACxALMApADGALIAsgCnAKQAzgC+AJsAwwC+AM4AtwCmAJsAqACmALcApwC4ALUAmgCnALIAsAC2AKgAnACpALoAuQC7AK8AVAHIAMwAwwDEAL4AtQDEAMMAygDHAKMAogDHAMoAVQGZALsArQCYAJsAVgGYAK0AqwDBAMAArgCoALcAzADIAMIAogCwAKsApACfAL8AxgCkAL8AmQCyAKwAswCeAJsAvwCeALMAtACgAJsArwCgALQAywCdAKoAuACdAMsAtgCcALoAmAC3AJsAwAC3AJgAmgC4AKcAuACaAJ0AVwFYAcgAWQG7ALkAqAC6AKYAtgC6AKgAmQCsALsAuwCsAKAAWgFbAa0AxwC8AKMAnABcAcwAXQFeAZwAvgClAJsAxAClAL4AsQC/ALMAxgC/ALEAwACuALcAwQCuAMAAwQCoAK4AwgCvALQAyACvAMIAnwDDAM4AyQDDAJ8AxACqAKUAywCqAMQAxQBfAa0AYAFhAcUArADGALEAsgDGAKwAxwCrALwAogCrAMcAyAC5AK8AYgG5AMgApADJAJ8ApwDJAKQAnQBjAcUAZAHKAGUBtQDLAMQAuADLALUAzADCAKkAnADMAKkApQDNAJsAqgDNAKUAngDOAJsAnwDOAJ4A8wD3AM8A9gDWANUA/ADkAAQB4AD5AOsA6wALAeAA5gDyANcAGAERAdAA0ADYABgBDgH4AOIA3gDsAAABFwHqAAgBBAHkANIA4QD8AAQBAAHsAPoACwHrANIACAHqANIAEwHgAAsBZgESAfQAZwHtAA8BDwHnAGgB0QAMAQEB4gD3APMA1AD8AOEAFwHoAOoA2wD9AOkA6QAQAdsABQH1ANIA+gD1AAUBCQHdANIAFgHdAAkB3gANAewAGAEQAekA5wAPAd8AFAHgABMB8ADyAOYA9AD/AAMB+gD7APUA7AD7APoAAQH+ANoADAH+AAEBaQHQABUBBwHPANIAagHPAAcB4gD4APcA5QAWAQkBAwH/APkA2QAOAeIAawEOAdkA2wDWAPYA/QDbAPYA0AARAeMABgHVANIA9gDVAAYBCgHXANIA5gDXAAoBAgHUAOEA7wDUAAIB7QAUAfEAbAHTAO0AzwDuANIA9wDuAM8AGAFtAQ0BDQHeABgB7wBuAdQA9AASAf8AbwEVAfAAFgETAd0ADwHxAN8A0ADjABUB8gAXAQgBcAFxAQcB/gDzANoA0wD0AAMBcgH0ANMA9QDcANIA+wDcAPUA6AD2AAYB/QD2AOgA9wDlAO4A+ADlAPcA+ADfAOUA5wDfAPgA+QDmAAoB/wDmAPkA1gD6AAUBAAH6ANYA+wDhANwAAgHhAPsA/ABzAeQAdAF1AfwA4wD9AOgAEQH9AOMA/gDiAPMA2QDiAP4A/wDwAOYAEgHwAP8A2wAAAdYAEAEAAdsA1AB2AfwA0QABAXcB7AACAfsADQECAewAAwH5AOAAFAEDAeAA3AAEAdIA4QAEAdwA1QAFAdIA1gAFAdUA6gAGAdIA6AAGAeoA5AAHAdIAeAEHAeQA1wAIAdIA8gAIAdcA7gAJAdIA5QAJAe4A6wAKAdIA+QAKAesA3QALAdIAEwELAd0ADAHZAP4AeQHZAAwBDQHvAAIBDgHnAPgAegHnAA4BDwHtAPEAEAHeAAABGAHeABABEQHpAP0AGAHpABEBEgF7AfAAfAF9ARIB8QAUARMB8QATARYB0wADARQB7QDTABQBFQEXAfIA8AAVAfIA3wDxABYB3wAWAeUA4wDoABcBFQHjABcBGAF+Ae8AfwEMAdEA","w":2},{"t":"smm_navflag_grass","a":1,"d":1,"p":"IjoFwe7VfsEAhBvB9d+/Qe7VfsEAhBvBIjoFwe7VfsHqCvBB9d+/Qe7VfsHqCvBB/Tk2wirhlMAAhBvB6+1TwSrhlMAAhBvB/Tk2wirhlMDpCvBB6+1TwSrhlMDpCvBB16egwb9tOEEAhBvB6uhBwkEBecAAhBvB16egwb9tOEHpCvBB6uhBwkEBecDpCvBBO9yCwejGikEAhBvBl0F/QejGikEAhBvBO9yCwejGikHpCvBBl0F/QejGikHpCvBBGOSCwBy3/kDTWxbAt+xrQAng1UHTWxbAGOSCwBy3/kBkFLVBt+xrQAng1UFkFLVBFNqPQBLDsMHTWxbARFpEQYOGVMDTWxbAFNqPQBLDsMFkFLVBRFpEQYOGVMBkFLVBXpkgwhxnh8HTWxbAD34BwlGy7D/TWxbAXpkgwhxnh8FkFLVBD34BwlGy7D9kFLVBF92xP5Zt+EHTWxbANiiRwQqey0HTWxbAF92xP5Zt+EFkFLVBNiiRwQqey0FkFLVBaqB4QTkTwcDTWxbAkq5/wLgoOsHTWxbAaqB4QTkTwcBkFLVBkq5/wLgoOsFkFLVB","n":"AAB/AAB/AAB/AAB/AAB/AAB/AAB/AAB/wwCQwwCQwwCQwwCQAAB/AAB/AAB/AAB/dQAxdQAxdQAxdQAxdQAxdQAxdQAxdQAxdQAxdQAxdQAxdQAx3QCG3QCG3QCG3QCG3QCG3QCG3QCG3QCG","u":"AAAAAAAAgD8AAIA/AACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAgD8AAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AACAPwAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAIA/AACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAgD8AAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AACAPwAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAIA/AACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAgD8AAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AACAPwAAgD8AAAAAAAAAAAAAgD8AAAAA","i":"AgAAAAMAAQADAAAABgAEAAcABQAHAAQACgAIAAsACQALAAgADgAMAA8ADQAPAAwAEgAQABMAEQATABAAFgAUABcAFQAXABQAGgAYABsAGQAbABgAHgAcAB8AHQAfABwAIgAgACMAIQAjACAA","w":2},{"t":"smm_navflag_rope","a":0,"d":1,"p":"XS6swSwvwsBc1BRDdrm2wUYnu78MQg1DEh6NwZ4B9z+6txNDJzaqwSyqZr4nnhtDtszlwSRensBmChpDd4jtwV7UtsBwKhFDYkW7wYdI50DkXQ9DoYmzwcK+/0DaPRhDo1jqwWlob0A+JhxDA/oJwsSfsj6QsBVD8Nv2wXA/IEAjyg1Du+P0wciMBUHukxRDbdmXwYC4R0BjUgtCkda6wX+4R0BUFdhBC628wSfpJUF6FgFCSaa/wV8480AmJCNCSaa/wZH/rb8mJCNCC628wdEZhMB5FgFCP0P4wWE480DCDuFBfTz7wSfpJUEMlRJC9xL9wXy4R0DdoCdCfTz7wdEZhMANlRJCP0P4wXn/rb/CDuFBDQgQwn+4R0AlWQhCLUGdwdQYnD+xVwxCOh55wX3ukb/awNtB0DeAwRjQ70B9je5B8SDAwdSMDkFCfAZC+vfjwaMskz9BfAZCVDW6waj0ocB9je5B5TmLwVXtokCPYapBi/y0wZTWNEGUzMhBwqLywR407EA3mdtBEPruwVxeoL+UzMhB7BCvwUrCKsCNYapBsvDRwUuyoECvqp5B","n":"AAB/cgA5I2w5pEM5pL05I5Q5XEPH3WzHjgDH3ZTHXL3HAACBDmpEdyAfMmTDsWDlphlWIPJ6Wueq4A6GieDhzpw9T6Ab8pa8li40DDpw834AqjCwlrzu08JlakQSLT6b9MaQDYIAVtBQatLM","u":"AAAAPwAAAD9V/nw/AgAAPwmgJj+A/BE9eAbXPWQfWj5sBtc9JXhJPwagJj864HY/NB9lP3AfWj70v7I+YPwRPcBqQDz+//8+7L+yPjjgdj8zH2U/JXhJPwAAAD8AAAA/AAAAPwAAAD9V/nw/AgAAPwmgJj+A/BE9eAbXPWQfWj5sBtc9JXhJPwagJj864HY/NB9lP3AfWj70v7I+YPwRPcBqQDz+//8+7L+yPjjgdj8zH2U/JXhJPwAAAD8AAAA/AAAAPwAAAD9V/nw/AgAAPwmgJj+A/BE9eAbXPWQfWj5sBtc9JXhJPwagJj864HY/NB9lP3AfWj70v7I+YPwRPcBqQDz+//8+7L+yPjjgdj8zH2U/JXhJPwAAAD8AAAA/","i":"AAABAAIAAAACAAMAAAADAAQAAAAEAAUAAAAFAAEAAQAKAAYAAgAGAAcAAwAHAAgABAAIAAkABQAJAAoABgACAAEABwADAAIACAAEAAMACQAFAAQACgABAAUACwAHAAYACwAIAAcACwAJAAgACwAKAAkACwAGAAoADAANAA4ADAAOAA8ADAAPABAADAAQABEADAARAA0ADQAWABIADgASABMADwATABQAEAAUABUAEQAVABYAEgAOAA0AEwAPAA4AFAAQAA8AFQARABAAFgANABEAFwATABIAFwAUABMAFwAVABQAFwAWABUAFwASABYAGAAZABoAGAAaABsAGAAbABwAGAAcAB0AGAAdABkAGQAiAB4AGgAeAB8AGwAfACAAHAAgACEAHQAhACIAHgAaABkAHwAbABoAIAAcABsAIQAdABwAIgAZAB0AIwAfAB4AIwAgAB8AIwAhACAAIwAiACEAIwAeACIA","w":2}]},"soundcone":{"bb":[-27.05,-52.94,-27.17,27.06,17.26,26.94],"g":[{"t":"smm_sound_cone","a":0,"d":0,"p":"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","n":"b8MAYMM4OMNgAMNvyMNgoMM4kcMAoMPIyMOgAMOROMOgYMPIAIEAAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAoEAAoEBAYECAIEC/4EC/oEB/oEA/oH//4H+AIH+AYH+AoH/nbAAq7DPz7CrALCdMbCrVbDPY7AAVbAxMbBVALBjz7BVq7AxnbAAq7DPz7CrALCdMbCrVbDPY7AAVbAxMbBVALBjz7BVq7AxAAB/AIEAAACBAH8APwBuAIEAwQCSAH8AbgBAAIEAkgDAAH8AfwAAAIEAgQAAAH8AbgDAAIEAkgBAAH8APwCSAIEAwQBuAH8AAACBAIEAAAB/AH8AwQCSAIEAQABuAH8AkgDBAIEAbgBAAH8AgQAAAIEAfwAAAH8AkgBAAIEAbgDAAH8AwQBuAIEAPwCSAH8AAAB/AIEAAACBAH8APwBuAIEAwQCSAH8AbgBAAIEAkgDAAH8AfwAAAIEAgQAAAH8AbgDAAIEAkgBAAH8APwCSAIEAwQBuAH8AAACBAIEAAAB/AH8AwACSAIEAQABuAH8AkgDBAIEAbgA/AH8AgQAAAIEAfwAAAH8AkgBAAIEAbgDAAH8AwQBuAIEAPwCSAH8AAAB/AIEAAACBAH8APwBuAIEAwQCSAH8AbgA/AIEAkgDAAH8AfwAAAIEAgQAAAH8AbgDAAIEAkgBAAH8APwCSAIEAwQBuAH8AAACBAIEAAAB/AH8AwACSAIEAPwBuAH8AkgDBAIEAbgA/AH8AgQAAAIEAfwAAAH8AkgBAAIEAbgDAAH8AwQBuAIEAPwCSAH8AAAB/AIEAAACBAH8APwBuAIEAwQCSAH8AbgBAAIEAkgDAAH8AfwAAAIEAgQAAAH8AbgDAAIEAkgBAAH8APwCSAIEAwABuAH8AAACBAIEAAAB/AH8AwACSAIEAQABuAH8AkgDBAIEAbgA/AH8AgQAAAIEAfwAAAH8AkgBAAIEAbgDAAH8AwQBuAIEAPwCSAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAAB/AAB/AAB/AIEAAIEAAIEAAACBAACBAACBAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAAB/AAB/AAB/AIEAAIEAAIEAAACBAACBAACBAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAAB/AAB/AAB/AIEAAIEAAIEAAACBAACBAACBAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAH8AAAB/AAB/AAB/AIEAAIEAAIEAAACBAACBAACBAH8AAH8AAH8AAH8A","u":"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","i":"AAABAAwAAQACAAwAAgADAAwAAwAEAAwABAAFAAwABQAGAAwABgAHAAwABwAIAAwACAAJAAwACQAKAAwACgALAAwACwAAAAwADQAOABoAGgAZAA0ADgAPABsAGwAaAA4ADwAQABwAHAAbAA8AEAARAB0AHQAcABAAEQASAB4AHgAdABEAEgATAB8AHwAeABIAEwAUACAAIAAfABMAFAAVACEAIQAgABQAFQAWACIAIgAhABUAFgAXACMAIwAiABYAFwAYACQAJAAjABcAGAANABkAGQAkABgAFwAWABUAFQAUABMAEwASABEAFQATABEAEQAQAA8ADwAOAA0AEQAPAA0AFQARAA0AFwAVAA0AGAAXAA0AMgAzADQANAA1ADYANgA3ADgANAA2ADgAOAA5ADoAOgA7ADwAOAA6ADwANAA4ADwAMgA0ADwAMQAyADwAGQAaACYAJgAlABkAGgAbACcAJwAmABoAGwAcACgAKAAnABsAHAAdACkAKQAoABwAHQAeACoAKgApAB0AHgAfACsAKwAqAB4AHwAgACwALAArAB8AIAAhAC0ALQAsACAAIQAiAC4ALgAtACEAIgAjAC8ALwAuACIAIwAkADAAMAAvACMAJAAZACUAJQAwACQAJQAmADIAMgAxACUAJgAnADMAMwAyACYAJwAoADQANAAzACcAKAApADUANQA0ACgAKQAqADYANgA1ACkAKgArADcANwA2ACoAKwAsADgAOAA3ACsALAAtADkAOQA4ACwALQAuADoAOgA5AC0ALgAvADsAOwA6AC4ALwAwADwAPAA7AC8AMAAlADEAMQA8ADAAPQBCAEEAPQA+AEIAPgBDAEIAPgA/AEMAPwBEAEMAPwBAAEQAQAD9AEQAQAD+AP8AQQBGAEUAQQBCAEYAQgBHAEYAQgBDAEcAQwBIAEcAQwBEAEgARAAAAUgARAABAQIBRQBKAEkARQBGAEoARgBLAEoARgBHAEsARwBMAEsARwBIAEwASAADAUwASAAEAQUBSQBOAE0ASQBKAE4ASgBPAE4ASgBLAE8ASwBQAE8ASwBMAFAATAAGAVAATAAHAQgBTQBSAFEATQBOAFIATgBTAFIATgBPAFMATwBUAFMATwBQAFQAUAAJAVQAUAAKAQsBUQBWAFUAUQBSAFYAUgBXAFYAUgBTAFcAUwBYAFcAUwBUAFgAVAAMAVgAVAANAQ4BVQBaAFkAVQBWAFoAVgBbAFoAVgBXAFsAVwBcAFsAVwBYAFwAWAAPAVwAWAAQAREBWQBeAF0AWQBaAF4AWgBfAF4AWgBbAF8AWwBgAF8AWwBcAGAAXAASAWAAXAATARQBXQBiAGEAXQBeAGIAXgBjAGIAXgBfAGMAXwBkAGMAXwBgAGQAYAAVAWQAYAAWARcBYQBmAGUAYQBiAGYAYgBnAGYAYgBjAGcAYwBoAGcAYwBkAGgAZAAYAWgAZAAZARoBZQBqAGkAZQBmAGoAZgBrAGoAZgBnAGsAZwBsAGsAZwBoAGwAaAAbAWwAaAAcAR0BaQAeAR8BaQBqACABagAhASIBagBrACMBawAkASUBawBsACYBbAAnASgBbAApASoBbQByAHEAbQBuAHIAbgBzAHIAbgBvAHMAbwB0AHMAbwBwAHQAcAArAXQAcAAsAS0BcQB2AHUAcQByAHYAcgB3AHYAcgBzAHcAcwB4AHcAcwB0AHgAdAAuAXgAdAAvATABdQB6AHkAdQB2AHoAdgB7AHoAdgB3AHsAdwB8AHsAdwB4AHwAeAAxAXwAeAAyATMBeQB+AH0AeQB6AH4AegB/AH4AegB7AH8AewCAAH8AewB8AIAAfAA0AYAAfAA1ATYBfQCCAIEAfQB+AIIAfgCDAIIAfgB/AIMAfwCEAIMAfwCAAIQAgAA3AYQAgAA4ATkBgQCGAIUAgQCCAIYAggCHAIYAggCDAIcAgwCIAIcAgwCEAIgAhAA6AYgAhAA7ATwBhQCKAIkAhQCGAIoAhgCLAIoAhgCHAIsAhwCMAIsAhwCIAIwAiAA9AYwAiAA+AT8BiQCOAI0AiQCKAI4AigCPAI4AigCLAI8AiwCQAI8AiwCMAJAAjABAAZAAjABBAUIBjQCSAJEAjQCOAJIAjgCTAJIAjgCPAJMAjwCUAJMAjwCQAJQAkABDAZQAkABEAUUBkQCWAJUAkQCSAJYAkgCXAJYAkgCTAJcAkwCYAJcAkwCUAJgAlABGAZgAlABHAUgBlQCaAJkAlQCWAJoAlgCbAJoAlgCXAJsAlwCcAJsAlwCYAJwAmABJAZwAmABKAUsBmQBMAU0BmQCaAE4BmgBPAVABmgCbAFEBmwBSAVMBmwCcAFQBnABVAVYBnABXAVgBnQCiAKEAnQCeAKIAngCjAKIAngCfAKMAnwCkAKMAnwCgAKQAoABZAaQAoABaAVsBoQCmAKUAoQCiAKYAogCnAKYAogCjAKcAowCoAKcAowCkAKgApABcAagApABdAV4BpQCqAKkApQCmAKoApgCrAKoApgCnAKsApwCsAKsApwCoAKwAqABfAawAqABgAWEBqQCuAK0AqQCqAK4AqgCvAK4AqgCrAK8AqwCwAK8AqwCsALAArABiAbAArABjAWQBrQCyALEArQCuALIArgCzALIArgCvALMArwC0ALMArwCwALQAsABlAbQAsABmAWcBsQC2ALUAsQCyALYAsgC3ALYAsgCzALcAswC4ALcAswC0ALgAtABoAbgAtABpAWoBtQC6ALkAtQC2ALoAtgC7ALoAtgC3ALsAtwC8ALsAtwC4ALwAuABrAbwAuABsAW0BuQC+AL0AuQC6AL4AugC/AL4AugC7AL8AuwDAAL8AuwC8AMAAvABuAcAAvABvAXABvQDCAMEAvQC+AMIAvgDDAMIAvgC/AMMAvwDEAMMAvwDAAMQAwABxAcQAwAByAXMBwQDGAMUAwQDCAMYAwgDHAMYAwgDDAMcAwwDIAMcAwwDEAMgAxAB0AcgAxAB1AXYBxQDKAMkAxQDGAMoAxgDLAMoAxgDHAMsAxwDMAMsAxwDIAMwAyAB3AcwAyAB4AXkByQB6AXsByQDKAHwBygB9AX4BygDLAH8BywCAAYEBywDMAIIBzACDAYQBzACFAYYBzQDSANEAzQDOANIAzgDTANIAzgDPANMAzwDUANMAzwDQANQA0ACHAdQA0ACIAYkB0QDWANUA0QDSANYA0gDXANYA0gDTANcA0wDYANcA0wDUANgA1ACKAdgA1ACLAYwB1QDaANkA1QDWANoA1gDbANoA1gDXANsA1wDcANsA1wDYANwA2ACNAdwA2ACOAY8B2QDeAN0A2QDaAN4A2gDfAN4A2gDbAN8A2wDgAN8A2wDcAOAA3ACQAeAA3ACRAZIB3QDiAOEA3QDeAOIA3gDjAOIA3gDfAOMA3wDkAOMA3wDgAOQA4ACTAeQA4ACUAZUB4QDmAOUA4QDiAOYA4gDnAOYA4gDjAOcA4wDoAOcA4wDkAOgA5ACWAegA5ACXAZgB5QDqAOkA5QDmAOoA5gDrAOoA5gDnAOsA5wDsAOsA5wDoAOwA6ACZAewA6ACaAZsB6QDuAO0A6QDqAO4A6gDvAO4A6gDrAO8A6wDwAO8A6wDsAPAA7ACcAfAA7ACdAZ4B7QDyAPEA7QDuAPIA7gDzAPIA7gDvAPMA7wD0APMA7wDwAPQA8ACfAfQA8ACgAaEB8QD2APUA8QDyAPYA8gD3APYA8gDzAPcA8wD4APcA8wD0APgA9ACiAfgA9ACjAaQB9QD6APkA9QD2APoA9gD7APoA9gD3APsA9wD8APsA9wD4APwA+AClAfwA+ACmAacB+QCoAakB+QD6AKoB+gCrAawB+gD7AK0B+wCuAa8B+wD8ALAB/ACxAbIB/ACzAbQB","w":2}]},"tex":{"smm_navflag_cloth":"data:image/webp;base64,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","smm_navflag_wood":"data:image/webp;base64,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","smm_navflag_grass":"data:image/webp;base64,UklGRvAEAABXRUJQVlA4WAoAAAAQAAAAPwAAPwAAQUxQSE4DAAABoIX9/2G5+e5JJkmNSb0+/61tG7N1e2UbU9vXcW3bntp2G+df21gFR9+L/++vE1xHxARgUXb0CvPZ6HE3rTN/dbwy87T57Ovas6qJSqW1Si0e2zfb/u9dsMp8hRP7+8eV3Xp+akxuqu4x/UPjyh5sLnSPmTz55PkK3eOGhnYf7tZosmGZpl69xaY0Kxs2F9RVmi+7kDyoyZAV5HVuVwZbLRRykmdaMpIPBTrgtXBtn5I8XDqI5B9B1v+MhyP81SRrmwuXkmSP3/r3ky8iYluNpF7auMs4x6f1dpKzO2PgFZJ8ynjWuNnjnNkkeTmiHmUwB/CkMc1tywpJasQt/WNQAeMNdjlNoZnFmijoxHKgy6k0C/imY49tdcJGAk+1nOtQrgjKC63TqHPlAC0UyL0+o3ktArZqkreltqsEKq/LafalIaA0ycptqaSkq3zWny3cgrBKk+THqYBCoEfyGcXWQGjVJPlBj3CW9KjbeIoFgrdqkuzbx2j9Xehz2oZyFg5K07wDAO4TZCH9TtKIqbTB91uBY53OM8ZTzqOgPNsge1v2droQQCvlSjkOdpfYu8EPLtcDuMzyNDzVppsmbrhG4in3uTzbDtC6h8Oa51+lyb5jfZKvJL7tMmVbXGipwLr0JJpXJfBee7bEeQ5frTPqK0thyX4nyS/XQ8hLLA2nfWnNBFXQvCJB2E8l1xfW+coGU2mS/H1HWNdPPA4MsC+thbGtJsnXVoK98++3z3Jaus+nMeE1Ww7g8ApJvr8YXDv/Jq/KbDjJj3YFXErzxcXg3vk3yaLbsnSfR/U1mwZepvlTCt9OTbLvRAknecyh/SpV0PwphX86jSTf2URI+twqDgd9TnEXhEyn0bzKwNVuDYffKF6LsOk0g1oB2NTN/7ulAyH9wSCvSnBsnJ0QXEl8ZaVbohSImEt85ZUoKga0FDdH1KwZEPmBeDcJKsvzvGdUiNZ4m5ZKm2Z5wVqtNnPNELgu1pelTU/4mCRrMyf1jgqye6yLT/i40TAm9ZZKCKsjPVgn2Wg0Zu2eIHQep14n6/VZp2UqQXAVh6zX6/9kiFvEqdf/4ZMq0pFxOHv2E+VhkZLf40w+uYzo4yP8zx9OLiP+xi/9y1qoyTeWERJWUDggfAEAABALAJ0BKkAAQAA+PRyKRCIhoRQKBlQgA8SxgF96CcWkeYVSAaNdf55HRdRMM7Ne44Q2frI1+q3KLtyy998GVbV9jPiz4dVCPmzPibKXLIqwjZ+iWUT9bvhfYqsBkL1M2AAA/vi/P4nzE/orjOhdYotjf5Kv/ylf7DG92XoXfrvxvG7E3mtLcZscQv1RLpjsTfG5DBKYn/tfZ/UZEBFhcIm2mHMUPufv98XspltKQ+/uJ02JGS22bQSyiHJSQktrvGkTWAK+GZQxZFEej+d/Kwt6WXMe47O5oP/98MfHRnBoOkeQPl27ccdN3d/aiG3tjATHlNVnkXLAVXLjd1G+q+wZMCvKQDUB39wDeOJZ6U6xXQs3b4NdSclYIRVVf8RIqAICxqDcOjLvlLeNX0IGzCd1NYew5Zy44/Ilcw/zjI7iwqGbxBETVQxOl8gWnoxvyHH3aPBsCJV38iRxEEzGiqbk5rG4c4oLK78wAA+znhbsEiAA5Q6zBklWwAAA","smm_navflag_rope":"data:image/webp;base64,UklGRmACAABXRUJQVlA4IFQCAACwDACdASogACAAPj0WiEMiISEYBgAgA8SgCdMoMssYEhH9AH/bxHrdFP9V7Ku87T4LiP8UHxP3mMk+YH079AH7HefPeDdzeof/UP8B9mfxp5w3c73Cv1ZPsMgArOGx4dVoplujkaX6VvB+6oZ6AAD+8lnu5fU0145/9Hr0HeYxf+xXWam1p/mvDBgHe6U2bGWfLIOW8fnf1xH9L20t+aqTh1MUqzX8KfhYJl9yW/gGR+2SQP1PhtH4PZkpfLWIg2AnxFwsJQQhHnzweaMRT/19z6/VH/8pErkv//59z6/fyb/sFozc/8U193qneLPtsNysdhsKG75V7BY9rbduE7EDMmfOr0a9cr6LvyCalXHVIwyrLqb55NaMh0vH6BnIeahO4rRDtt5YbHi1Ui/nMMjf7X8n2dCuKf7rXdOeY5f6ueJe+G+J5vr8wNjx/24cA9NMbupzfk9rAeCXf7E8aWvJJWE5tkh+UXzA+FZJNkyuNHqSqbbD7yHsErmFYRvcrvdP2Ty6TQ+YMe9593rvCg1gFTn9uGumcFdW21aA4x0hid0U1XXz2hnoHmDCARjwELEnNoySL0hT/b/uCP21i3OGl1oM6EUftUK296/t/LcDwl4Jjj8VuV7Bb/eWWgHYo7Cd/7hemVmtTkwzO1CfGrhN/UyD7y2mg+7SbjzqVtZrYXH7GV/45rOnDPA3bf+e6Tnn5fvYMB6mE19S7/6SZc/fDQY1EoRPi6KKZAtbAFHKbsBg8TKAkOROGR06fScjET6gMqce5cscjGRGGm/k72yC28gAAA==","smm_sound_cone":"data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADwAQCdASoQABAAAMAWJaACdLoB+AAETAAA/t9V//xG///3cT9kA+7if8Bv/27JQ/XZ8AwA"}};
+const SOUND_RE=/sound$|^(birds_\d+|monkit|oschore)$|_ambience/i;
+function addNavModel(extra){ if(!extra) return; const E=EDITOR_MODELS, put=(n,m)=>{ extra.models[n]=m.bb.slice(); extra.g[n]=m.g; };
+  put('navfloodfillpoint',E.navfloodfillpoint);
+  for(const n of new Set(((typeof map!=='undefined'&&map&&map.objs)||[]).map(o=>String(o.n).toLowerCase()).filter(n=>SOUND_RE.test(n)))) put(n,E.soundcone);
+  for(const [k,u] of Object.entries(E.tex)){ const a=/cloth|grass/.test(k)?1:0; extra.tex[k]=['webp',a,a]; extra.texData[k]=u; } }
 async function drxExtraModels(names,MI){   // editor props the Lost in Savage packs don't have: use the prop browser's own models
   const extra={models:{},g:{},tex:{},texData:{}};
   await Promise.all(names.filter(n=>!MI[n]&&PROPS[n]).map(async n=>{ const d=PROPS[n]; let p; try{ p=await P3D.load(d.f,n); }catch(e){ return; }
@@ -2465,7 +2522,7 @@ async function openPhotoReal(focusIc,bytes){
     if(!R3.mIndex){ const mi=await drxGet('mpack/models.json'); R3.mIndex={...mi,g:{}}; R3.gChunks={}; R3.tChunks={}; }
     const d=await drxMapData(bytes); const o=drxObjects(d,R3.mIndex.models); d.rn=o.rn; d.ro=o.ro; PR.d=d; PR.hAt=o.hAt; PR.list=o.list; PR.sel=null;
     $('#phNote').textContent=`Loading ${o.rn.length} kinds of props and objects…`;
-    R3.extra=await drxExtraModels(o.rn,R3.mIndex.models);
+    R3.extra=await drxExtraModels(o.rn,R3.mIndex.models); addNavModel(R3.extra);
     await R3.loadMap(d,DRX3D+'tex/');
     // the camera: a little way off the chosen prop, turned so nothing big stands in the way, or high over the middle of the map
     const WS=d.W*100;
@@ -2491,7 +2548,7 @@ async function openPhotoReal(focusIc,bytes){
         if(!best||hit<best.hit-1e-6) best={hit,e,vx,vy}; if(hit===0) break; }
       if(!best) best={e:[bx+ux*450,by+uy*450,gb+280],vx:ux,vy:uy};
       R3.eye=best.e; R3.yaw=Math.atan2(-best.vx,-best.vy); R3.pitch=-.2; }
-    PR.fog0=null; $('#phFog').textContent='Fog: on'; $('#phFog').style.display=''; PR.occOn=false; $('#phOcc').textContent='Occluders: off'; $('#phOcc').classList.remove('hl'); $('#phOcc').style.display=''; $('#phAdd').style.display=PROPS_ON?'':'none'; $('#phSaveMap').style.display=syncable()?'':'none'; $('#phUndo').style.display=$('#phRedo').style.display=''; $('#phMM').style.display=syncable()||map?'':'none'; phMMButton(); phHist(); $('#phMiniBtn').style.display=''; $('#phOptWrap').style.display=''; phOptSync(); phMiniOpen(true);   /* the minimap always starts open in 3D (M or × hides it) */ PR.walk=false;
+    PR.fog0=null; $('#phFog').textContent='Fog: on'; $('#phFog').style.display=''; PR.occOn=false; $('#phOcc').textContent='Occluders: off'; $('#phOcc').classList.remove('hl'); $('#phOcc').style.display=''; PR.navOn=false; $('#phNav').textContent='Nav points: off'; $('#phNav').classList.remove('hl'); $('#phNav').style.display=''; $('#phNavAdd').style.display='none'; $('#phAdd').style.display=PROPS_ON?'':'none'; $('#phSaveMap').style.display=syncable()?'':'none'; $('#phUndo').style.display=$('#phRedo').style.display=''; $('#phMM').style.display=syncable()||map?'':'none'; phMMButton(); phHist(); $('#phMiniBtn').style.display=''; $('#phOptWrap').style.display=''; phOptSync(); phMiniOpen(true);   /* the minimap always starts open in 3D (M or × hides it) */ PR.walk=false;
     PR.lastGrass=null; phGrass(); phRender();
     phSelNote();
   }catch(e){ console.warn(e); $('#phNote').textContent='Couldn’t build the full 3D view ('+e.message+'). Showing the simple one.'; PH.real=false; cv.style.display='none'; $('#phView').style.display=''; return openPhotoSimple(focusIc); } }
@@ -2502,8 +2559,14 @@ function phRender(){ if(!PH.on||!PH.real||!PR.R||!PR.R.ter) return; if(PR.raf||P
 function phGrass(){ const R3=PR.R, e=R3.eye, g=PR.hAt(e[0],e[1]); if(!PHQ().grass||e[2]-g>700){ R3.showGrass=false; return; } R3.showGrass=true;
   if(!PR.lastGrass||Math.hypot(e[0]-PR.lastGrass[0],e[1]-PR.lastGrass[1])>350){ PR.lastGrass=[e[0],e[1]]; try{ R3.grass(e[0],e[1]); }catch(err){} } }
 function phFly(f,r,u){ const R3=PR.R, cy=Math.cos(R3.yaw), sy=Math.sin(R3.yaw), cp=Math.cos(R3.pitch), sp=Math.sin(R3.pitch), e=R3.eye, WS=PR.d.W*100;
-  e[0]=clamp(e[0]+sy*cp*f+cy*r,-WS*.3,WS*1.3); e[1]=clamp(e[1]+cy*cp*f-sy*r,-WS*.3,WS*1.3); e[2]+=sp*f+u; let gnd=PR.hAt(e[0],e[1]); const tn=R3.inTunnel(e[0],e[1],Math.min(e[2],gnd-1),20);
-  if(tn&&(e[2]<gnd-20||PR.walk&&tn)) gnd=tn[2]-tn[3]*.85;   // inside a carved tunnel: its floor is the ground
+  const p0=e.slice(), inT=(x,y,z)=>{ const g=PR.hAt(x,y); return z<g-20&&R3.inTunnel(x,y,Math.min(z,g-1),20); }, rock=(x,y,z)=>{ const g=PR.hAt(x,y); return z<g-20&&!R3.inTunnel(x,y,Math.min(z,g-1),20); }, was=inT(p0[0],p0[1],p0[2]);
+  e[0]=clamp(e[0]+sy*cp*f+cy*r,-WS*.3,WS*1.3); e[1]=clamp(e[1]+cy*cp*f-sy*r,-WS*.3,WS*1.3); e[2]+=sp*f+u;
+  if(was&&rock(e[0],e[1],e[2])){   // inside a tunnel the walls stop you, instead of popping you up onto the ground above (out through the mouth is fine)
+    if(!rock(e[0],p0[1],e[2])) e[1]=p0[1]; else if(!rock(p0[0],e[1],e[2])) e[0]=p0[0];   // slide along the wall
+    else if(!rock(e[0],e[1],p0[2])) e[2]=p0[2];                                          // or along the floor or roof
+    else { e[0]=p0[0]; e[1]=p0[1]; e[2]=p0[2]; } }
+  let gnd=PR.hAt(e[0],e[1]); const tn=R3.inTunnel(e[0],e[1],Math.min(e[2],gnd-1),20);
+  if(tn&&(e[2]<gnd-20||PR.walk&&tn)) gnd=tn[4];   // inside a carved tunnel or cave room: its floor is the ground
   const g=gnd+(PR.walk?52:24); if(e[2]<g||PR.walk) e[2]=PR.walk?g:Math.max(e[2],g); if(tn&&!PR.walk) e[2]=Math.min(e[2],Math.max(g,tn[2]+tn[3]*.8)); e[2]=Math.min(e[2],g+WS*1.2); phGrass(); phRender(); }
 // ---- editing in photo mode: click a prop or object to pick it, drag it to move it, R to turn it, Delete to remove it
 function phRay(cx,cy){ const R3=PR.R, cv=$('#phView2'), r=cv.getBoundingClientRect(), nx=((cx-r.left)/r.width)*2-1, ny=1-((cy-r.top)/r.height)*2, t=Math.tan(R3.fov/2), asp=r.width/r.height;
@@ -2535,20 +2598,33 @@ function phPick(cx,cy,only){ const {o,d}=phRay(cx,cy); const hits=[];
   // the ground in front of it hides it
   if(best){ for(let t=20;t<best.t;t+=25){ const p=[o[0]+d[0]*t,o[1]+d[1]*t,o[2]+d[2]*t]; if(PR.hAt(p[0],p[1])>p[2]+5&&!PR.R.inTunnel(p[0],p[1],p[2])) return null; } }
   return best&&best.it; }
-function phGroundAt(cx,cy){ const {o,d}=phRay(cx,cy); for(let t=10;t<20000;t+=t<600?8:25){ const p=[o[0]+d[0]*t,o[1]+d[1]*t,o[2]+d[2]*t]; if(p[2]<=PR.hAt(p[0],p[1])) return p; } return null; }
+// tunnels: the space inside a carved capsule is open, so the mouse can reach (and props can stand on) a tunnel's floor
+function phInCap(p){ for(const c of (PR.d&&PR.d.carves)||[]){ const ax=c[0],ay=c[1],az=c[2],bx=c[3]-ax,by=c[4]-ay,bz=c[5]-az, L2=bx*bx+by*by+bz*bz||1, t=clamp(((p[0]-ax)*bx+(p[1]-ay)*by+(p[2]-az)*bz)/L2,0,1);
+    if(c[7]>0&&p[2]<az+bz*t-c[7]) continue;   // under a flat floor: rock
+    if(Math.hypot(p[0]-ax-bx*t,p[1]-ay-by*t,p[2]-az-bz*t)<c[6]) return true; } return false; }
+function phTunFloor(x,y){ let f=null; for(const c of (PR.d&&PR.d.carves)||[]){ const ax=c[0],ay=c[1],bx=c[3]-ax,by=c[4]-ay, L2=bx*bx+by*by||1, t=clamp(((x-ax)*bx+(y-ay)*by)/L2,0,1), dh=Math.hypot(x-ax-bx*t,y-ay-by*t);
+    if(c[7]>0){ if(dh<Math.sqrt(c[6]*c[6]-c[7]*c[7])){ const z=c[2]+(c[5]-c[2])*t-c[7]; f=f==null?z:Math.min(f,z); } continue; }   // flat floor
+    if(dh<c[6]){ const z=c[2]+(c[5]-c[2])*t-Math.sqrt(c[6]*c[6]-dh*dh); f=f==null?z:Math.min(f,z); } } return f; }
+// the surface a point found by phGroundAt stands on: a tunnel's floor when it's under the terrain, otherwise the terrain
+function phSurfZ(x,y,hitZ){ const h=PR.hAt(x,y); if(hitZ!=null&&hitZ<h-20){ const f=phTunFloor(x,y); if(f!=null) return f; } return h; }
+function phGroundAt(cx,cy){ const {o,d}=phRay(cx,cy); for(let t=10;t<20000;t+=t<600?8:25){ const p=[o[0]+d[0]*t,o[1]+d[1]*t,o[2]+d[2]*t]; if(p[2]<=PR.hAt(p[0],p[1])&&!phInCap(p)) return p; } return null; }
 function phDrawSel(){ const c=$('#phSel'); if(!c) return; const r=c.getBoundingClientRect(); if(c.width!==Math.round(r.width)){ c.width=Math.round(r.width); c.height=Math.round(r.height); } const x=c.getContext('2d'); x.clearRect(0,0,c.width,c.height);
   // sound objects can't be seen in the game, so 3D marks them: a little speaker where each ambient sound plays
-  if(PR.soundsFor!==map){ PR.soundsFor=map; PR.sounds=((map&&map.objs)||[]).filter(o=>/sound$/i.test(o.n)||/^(monkit|oschore)$/i.test(o.n)).map(o=>({x:o.x,y:o.y,z:o.z||0,n:o.n})); }
+  if(PR.soundsFor!==map){ PR.soundsFor=map; PR.sounds=((map&&map.objs)||[]).filter(o=>SOUND_RE.test(o.n)).map(o=>({x:o.x,y:o.y,z:o.z||0,n:o.n})); }
   const seen=(p)=>{ const e=PR.R.eye, d=Math.hypot(p[0]-e[0],p[1]-e[1],p[2]-e[2]), n=Math.max(2,Math.ceil(d/50)); for(let k=1;k<n;k++){ const t=k/n, x0=e[0]+(p[0]-e[0])*t, y0=e[1]+(p[1]-e[1])*t, z0=e[2]+(p[2]-e[2])*t; if(PR.hAt(x0,y0)>z0+8) return false; } return true; };   // hidden behind walls and hills
   // occluders (O): shown through the walls they sit inside, as see-through pink panels
   if(PR.occOn&&PR.d&&PR.d._occ){ x.lineWidth=1.5; for(const pts of PR.d._occ){ const qs=pts.map(phProject); if(qs.some(q=>!q)) continue; if(Math.min(...qs.map(q=>q[2]))>9000) continue;
       if(qs.every(q=>q[0]<0)||qs.every(q=>q[1]<0)||qs.every(q=>q[0]>c.width)||qs.every(q=>q[1]>c.height)) continue;
       x.beginPath(); qs.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])); x.closePath(); x.fillStyle='rgba(255,70,200,.18)'; x.fill(); x.strokeStyle='rgba(255,120,220,.95)'; x.stroke(); } x.lineWidth=1; }
+  // nav points (N) are drawn as the editor's little flags; the near ones get a label
+  if(PR.navOn){ x.save(); x.font='600 11px system-ui,sans-serif'; x.textAlign='center';
+    for(const it of PR.list){ if(it.n!=='navfloodfillpoint') continue; const top=[it.x,it.y,it.z+125*(it.sc||1)], q=phProject(top); if(!q||q[2]>1400||!seen(top)) continue;
+      x.fillStyle='rgba(0,0,0,.55)'; x.fillText('nav point',q[0]+1,q[1]-5); x.fillStyle='rgba(200,245,255,.95)'; x.fillText('nav point',q[0],q[1]-6); }
+    x.restore(); }
   for(const sd of PR.sounds||[]){ const sp=[sd.x,sd.y,Math.max(sd.z,PR.hAt(sd.x,sd.y)+40)], q=phProject(sp); if(!q||q[2]>3000||q[0]<-20||q[1]<-20||q[0]>c.width+20||q[1]>c.height+20||!seen(sp)) continue;
     const k=clamp(1-q[2]/3000,.35,1), lab=sd.n.replace(/^rockambient/i,'').replace(/sound$/i,'')||'sound';
-    x.globalAlpha=.55+.45*k; x.fillStyle='rgba(20,16,12,.75)'; x.beginPath(); x.arc(q[0],q[1],11,0,Math.PI*2); x.fill(); x.strokeStyle='#7fd3ff'; x.lineWidth=1.5; x.stroke();
-    x.fillStyle='#7fd3ff'; x.font='bold 13px sans-serif'; x.textAlign='center'; x.textBaseline='middle'; x.fillText('\u266A',q[0],q[1]+1);
-    if(q[2]<1600){ x.font='11px sans-serif'; x.fillStyle='#d8f1ff'; x.fillText(lab.toLowerCase()+' sound',q[0],q[1]+20); } x.globalAlpha=1; }
+    x.globalAlpha=.55+.45*k; x.textAlign='center'; x.textBaseline='middle';
+    if(q[2]<1600){ x.font='600 11px sans-serif'; x.fillStyle='rgba(0,0,0,.6)'; x.fillText(lab.toLowerCase()+' sound',q[0]+1,q[1]-27); x.fillStyle='#d8f1ff'; x.fillText(lab.toLowerCase()+' sound',q[0],q[1]-28); } x.globalAlpha=1; }   // the green cone is the marker
   const it=PR.sel; if(!it) return; const B=phBox(it); if(!B) return; const {b,s,w}=B, cw=Math.cos(w), sw=Math.sin(w), pts=[];
   for(const [i,j] of [[0,1],[3,1],[3,4],[0,4]]) for(const k of [2,5]){ const lx=b[i]*s, ly=b[j]*s; pts.push([it.x+cw*lx-sw*ly, it.y+sw*lx+cw*ly, it.z+b[k]*s]); }
   const P=pts.map(phProject); if(P.some(q=>!q)) return; x.strokeStyle='#ffd34d'; x.lineWidth=2; x.setLineDash([6,4]); x.beginPath();
@@ -2569,7 +2645,7 @@ function phHandleAt(mx,my){ const H=PR.sel&&phHandles(PR.sel); return H?['rotate
 function phFree(c){ return !Object.values(KEYS3).includes(c); }
 function phMoveKey(c){ const K=KEYS3; return [K.fwd,K.back,K.left,K.right,K.up,K.down,'ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(c)||(c==='Space'||c==='KeyC')&&phFree(c); }
 function phSelNote(){ const it=PR.sel; const L=a=>codeLabel(KEYS3[a]);
-  $('#phNote').textContent=it?`${it.n} selected · drag it to move · ↻ handle (or ${L('rot')}) turns it · square handle (or ${L('smaller')} ${L('bigger')}) resizes · arrow handle (or ${L('raise')}/${L('lower')}) raises or sinks it · Ctrl+C / Ctrl+V copies it · ${L('del')} removes it`:`${PR.list.length} props and objects · click one to move, turn or delete it · drag to look · ${L('fwd')}${L('left')}${L('back')}${L('right')} to fly, ${L('down')}/${L('up')} down/up · ${L('walk')} to stand on the ground · ${L('fog')} for fog · ${L('mini')} for the minimap · ${L('occ')} for occluders · keys can be changed in Settings → Key binds`; }
+  $('#phNote').textContent=it?`${it.n} selected · drag it to move · ↻ handle (or ${L('rot')}) turns it · square handle (or ${L('smaller')} ${L('bigger')}) resizes · arrow handle (or ${L('raise')}/${L('lower')}) raises or sinks it · Ctrl+C / Ctrl+V copies it · ${L('del')} removes it`:`${PR.list.length} props and objects · click one to move, turn or delete it · drag to look · ${L('fwd')}${L('left')}${L('back')}${L('right')} to fly, ${L('down')}/${L('up')} down/up · ${L('walk')} to stand on the ground · ${L('fog')} for fog · ${L('mini')} for the minimap · ${L('occ')} for occluders · ${L('nav')} for nav points · keys can be changed in Settings → Key binds`; }
 // make sure an object has an icon (so Update my map can move or remove it); returns the icon
 function phIconFor(it){ if(it.ic&&icons.includes(it.ic)) return it.ic; if(it.oi==null) return null; const WS=PR.d.W*100; if(!map.iconOi) map.iconOi=new Set();
   const t=classify(it.n)||'prop', ic={t,x:it.x/WS*R,y:R-it.y/WS*R,rot:it.rot||0,sc:clamp(it.sc||1,.05,60),src:'map',oi:it.oi,n:map.objs[it.oi].n,osc:it.sc||1}; if(t==='prop') ic.xr=true; if(!phIsProp(ic)&&!(PH_MM&&phHasMM(ic))) ic.h3=true;   // it had no minimap icon: it only gets one when Update minimap is on
@@ -2578,12 +2654,13 @@ function phInstancesFor(nm){ const out=[]; for(const it of PR.list){ if(it.n!==n
     out.push(it.x,it.y,it.z,((it.rot||0)+180)*Math.PI/180,j,j,j,s,-(it.tx||0)*Math.PI/180,-(it.ty||0)*Math.PI/180); } return new Float32Array(out); }
 function phQuickUpdate(it){ if(!PR.R.setInstances(it.n,phInstancesFor(it.n))) return phRebuild(); phRender(); }
 async function phAddProp(n){ const cv=$('#phView2').getBoundingClientRect(); let g=phGroundAt(cv.left+cv.width/2,cv.top+cv.height*.62)||[PR.R.eye[0],PR.R.eye[1],0], WS=PR.d.W*100;
-  { const d=PROPS[n], me=d?Math.hypot(d.bb[3]-d.bb[0],d.bb[4]-d.bb[1])/2*MODEL_SCALE*propInfo(n)[3]:60, g0=PR.hAt(g[0],g[1]);
+  const tz=phSurfZ(g[0],g[1],g[2]), inTun=tz<PR.hAt(g[0],g[1])-20;   // looking into a tunnel: it goes on the tunnel's floor
+  if(!inTun){ const d=PROPS[n], me=d?Math.hypot(d.bb[3]-d.bb[0],d.bb[4]-d.bb[1])/2*MODEL_SCALE*propInfo(n)[3]:60, g0=PR.hAt(g[0],g[1]);
     const foot=PR.list.map(it=>{ const B=phBox(it); return B?[it.x,it.y,Math.hypot(B.b[3]-B.b[0],B.b[4]-B.b[1])/2*B.s*.8]:null; }).filter(Boolean);
     const clear=(x,y)=>foot.every(([fx,fy,fr])=>Math.hypot(x-fx,y-fy)>fr+me)&&Math.abs(PR.hAt(x,y)-g0)<60;   // off other things, on the same level
     if(!clear(g[0],g[1])) for(let r=60;r<1500;r+=60){ let hit=null; for(let k=0;k<16;k++){ const a=k/16*Math.PI*2, x=g[0]+Math.cos(a)*r, y=g[1]+Math.sin(a)*r; if(x>0&&y>0&&x<WS&&y<WS&&clear(x,y)){ hit=[x,y]; break; } } if(hit){ g=[hit[0],hit[1],0]; break; } } }
-  pushUndo(); const ic={t:'prop',n,x:clamp(g[0],0,WS)/WS*R,y:R-clamp(g[1],0,WS)/WS*R,rot:nearRot(((-PR.R.yaw*180/Math.PI)+360)%360,0),sc:propInfo(n)[3],xr:true,src:'user'}; icons.push(ic);
-  if((SNAP_CLIFF||SNAP_PROP)&&PROPS[n]){ const sn=snapProp(ic,ic.x,ic.y,ic.rot||0); if(sn){ ic.x=sn.x; ic.y=sn.y; ic.rot=sn.rot; } }
+  pushUndo(); const ic={t:'prop',n,x:clamp(g[0],0,WS)/WS*R,y:R-clamp(g[1],0,WS)/WS*R,rot:nearRot(((-PR.R.yaw*180/Math.PI)+360)%360,0),sc:propInfo(n)[3],xr:true,src:'user'}; if(inTun) ic.zoff=Math.round(tz-PR.hAt(g[0],g[1])); icons.push(ic);
+  if((SNAP_CLIFF||SNAP_PROP)&&PROPS[n]&&!inTun){ const sn=snapProp(ic,ic.x,ic.y,ic.rot||0); if(sn){ ic.x=sn.x; ic.y=sn.y; ic.rot=sn.rot; } }
   if(PROPS_MIRROR) icons.push({...ic,x:R-ic.x,y:R-ic.y,rot:((ic.rot||0)+180)%360});
   await phRebuild(true); PR.sel=PR.list.find(it=>it.ic===ic)||null; phSelNote(); phRender(); render(); drawUI(); toast(`${n} added: drag it into place`); }
 // 3D edits don't touch the minimap unless "Update minimap" is on (and only for things that have a minimap icon).
@@ -2623,7 +2700,7 @@ async function phPaste(){ if(!iconClip) return toast('Nothing copied yet: select
 let phRebuildT=0;
 async function phRebuild(now){ if(!now){ if(phRebuildT) return; phRebuildT=setTimeout(()=>{ phRebuildT=0; phRebuild(true); },70); return; }
   const R3=PR.R, d=PR.d, o=drxObjects(d,R3.mIndex.models); d.rn=o.rn; d.ro=o.ro; PR.list=o.list;
-  const missing=o.rn.filter(n=>!R3.mIndex.models[n]&&!(R3.extra&&R3.extra.models[n])); if(missing.length){ const ex=await drxExtraModels(missing,R3.mIndex.models); for(const k of ['models','g','tex','texData']) Object.assign(R3.extra[k],ex[k]); }
+  const missing=o.rn.filter(n=>!R3.mIndex.models[n]&&!(R3.extra&&R3.extra.models[n])); if(missing.length){ const ex=await drxExtraModels(missing,R3.mIndex.models); for(const k of ['models','g','tex','texData']) Object.assign(R3.extra[k],ex[k]); } addNavModel(R3.extra);
   await R3.loadReal(d,DRX3D); if(PR.sel){ const s=PR.sel; PR.sel=o.list.find(it=>(s.ic&&it.ic===s.ic)||(s.oi!=null&&it.oi===s.oi))||null; } phRender(); phSelNote(); }
 function phEditKey(e){ if(!PH.real||!PR.sel) return false; const it=PR.sel, K=KEYS3;
   if(e.code===K.del||e.code==='Backspace'&&K.del==='Delete'){ pushUndo(); const ic=phIconFor(it); if(ic){ if(ic.h3||phLive(ic)){ const i=icons.indexOf(ic); if(i>=0) icons.splice(i,1); } else ic.del3=true; } PR.sel=null; phRebuild(true); render(); drawUI(); toast(`${it.n} removed (Ctrl+Z to bring it back)`); return true; }
@@ -2641,7 +2718,7 @@ function phWire2(cv){ let dr=null;
       if(near){ pushUndo(); const it=PR.sel, H=phHandles(it); dr.handle=near; dr.moved=true; dr.c=H.center; dr.rot0=it.rot||0; dr.sc0=it.sc||1; dr.z0=it.z-PR.hAt(it.x,it.y);
         dr.a0=Math.atan2(my-H.center[1],mx-H.center[0]); dr.d0=Math.max(8,Math.hypot(mx-H.center[0],my-H.center[1])); dr.my0=my; dr.wpp=H.center[2]*2*Math.tan(PR.R.fov/2)/r.height;
         cv.style.cursor=near==='height'?'ns-resize':near==='scale'?'nwse-resize':'alias'; return; } }
-    if(e.button===0&&PR.sel&&phPick(e.clientX,e.clientY,PR.sel)===PR.sel){ dr.drag=true; const g=phGroundAt(e.clientX,e.clientY); dr.off=g?[PR.sel.x-g[0],PR.sel.y-g[1]]:[0,0]; pushUndo(); }
+    if(e.button===0&&PR.sel&&phPick(e.clientX,e.clientY,PR.sel)===PR.sel){ dr.drag=true; const g=phGroundAt(e.clientX,e.clientY); dr.off=g?[PR.sel.x-g[0],PR.sel.y-g[1]]:[0,0]; dr.base=PR.sel.z-phSurfZ(PR.sel.x,PR.sel.y,PR.sel.z+5); pushUndo(); }
     cv.style.cursor=dr.drag?'move':'grabbing'; });
   cv.addEventListener('pointermove',e=>{ PR.mouse=[e.clientX,e.clientY]; if(!dr||!PR.R){ if(PR.R&&PR.sel&&!dr){ const r=cv.getBoundingClientRect(), hn=phHandleAt(e.clientX-r.left,e.clientY-r.top); cv.style.cursor=hn?(hn==='height'?'ns-resize':hn==='scale'?'nwse-resize':'alias'):phPick(e.clientX,e.clientY,PR.sel)===PR.sel?'move':'grab'; } return; }
     if(dr.handle){ const r=cv.getBoundingClientRect(), mx=e.clientX-r.left, my=e.clientY-r.top, it=PR.sel; if(!it) return;
@@ -2652,10 +2729,11 @@ function phWire2(cv){ let dr=null;
     const dx=e.clientX-dr.x, dy=e.clientY-dr.y; dr.x=e.clientX; dr.y=e.clientY; if(Math.hypot(e.clientX-dr.x0,e.clientY-dr.y0)>4) dr.moved=true;
     if(dr.drag&&(e.buttons&4)){ PR.R.yaw+=dx*.005; PR.R.pitch=clamp(PR.R.pitch-dy*.005,-1.5,1.2); phRender(); return; }   // middle button while holding a prop: look around, the prop stays put
     if(dr.drag){ const g=phGroundAt(e.clientX,e.clientY); if(!g) return; const ic=phIconFor(PR.sel); if(!ic) return; const WS=PR.d.W*100;
-      let nx=clamp(g[0]+dr.off[0],0,WS), ny=clamp(g[1]+dr.off[1],0,WS); const dz=PR.sel.z-PR.hAt(PR.sel.x,PR.sel.y); phSetPos(ic,nx/WS*R,R-ny/WS*R);
+      let nx=clamp(g[0]+dr.off[0],0,WS), ny=clamp(g[1]+dr.off[1],0,WS); phSetPos(ic,nx/WS*R,R-ny/WS*R);
       if(phIsProp(ic)&&PROPS[ic.n]&&(SNAP_CLIFF||SNAP_PROP)&&!e.altKey){ if(dr.rot0s==null) dr.rot0s=phE(ic).rot; const sn=snapProp(ic,ic.x,ic.y,dr.rot0s);   // snap against a cliff or the next prop, as on the minimap
         if(sn){ ic.x=sn.x; ic.y=sn.y; ic.rot=sn.rot; nx=sn.x/R*WS; ny=(R-sn.y)/R*WS; PR.sel.rot=sn.rot; } else { ic.rot=dr.rot0s; PR.sel.rot=dr.rot0s; } }
-      PR.sel.x=nx; PR.sel.y=ny; PR.sel.z=PR.hAt(nx,ny)+dz; phQuickUpdate(PR.sel); return; }
+      // on the terrain or down on a tunnel's floor, whichever the mouse is over; the height is kept as an offset from the terrain top, so it saves
+      PR.sel.x=nx; PR.sel.y=ny; PR.sel.z=phSurfZ(nx,ny,g[2])+(dr.base||0); ic.zoff=Math.round(PR.sel.z-PR.hAt(nx,ny)); phQuickUpdate(PR.sel); return; }
     if(dr.pan){ const k=Math.max(1,(PR.R.eye[2]-PR.hAt(PR.R.eye[0],PR.R.eye[1]))*.004); phFly(0,-dx*k,dy*k); }
     else { PR.R.yaw+=dx*.005; PR.R.pitch=clamp(PR.R.pitch-dy*.005,-1.5,1.2); phRender(); } });
   cv.addEventListener('pointerup',e=>{ if(dr&&dr.drag&&e.button===1){ const g=phGroundAt(e.clientX,e.clientY); if(g){ dr.off=[PR.sel.x-g[0],PR.sel.y-g[1]]; } dr.x=e.clientX; dr.y=e.clientY; return; }   // let go of the middle button: carry on holding the prop
@@ -2736,7 +2814,7 @@ async function loadS2Z(file){
       if(Wt>sm.length*.2) groundCol=[R/Wt,G/Wt,B/Wt]; }
     else for(const m of txt.matchAll(/(?:^|\/|=\s*)textures\/terrain\/([^\/]+)\//gim)){const k=m[1].toLowerCase();folders[k]=(folders[k]||0)+1;} }
   const name=file.name.replace(/\.(s2z|zip)$/i,'');
-  const carves=[]; { const cn=pickF('.carve'); if(cn) for(const m of new TextDecoder('latin1').decode(await z.read(cn)).matchAll(/carve\s+capsule\s+([-\d.eE+\s]+)/gi)){ const v=m[1].trim().split(/\s+/).map(Number); if(v.length>=6&&v.slice(0,6).every(isFinite)) carves.push(v.slice(0,7)); } }
+  const carves=[]; { const cn=pickF('.carve'); if(cn) carves.push(...parseCarves(new TextDecoder('latin1').decode(await z.read(cn)))); }
   return {name,W,H,raw,objs,folders,groundCol,carves,src:new Uint8Array(fileBuf),srcName:file.name};   // the original file, kept for the Update-my-map button
 }
 
@@ -2840,7 +2918,19 @@ function resetIcons(){
   { const main=icons.filter(ic=>ic.t==='waterfall'&&/^waterfall$/i.test(ic.n)), keep=new Set(thinWaterfalls([...main,...icons.filter(ic=>!main.includes(ic))]));   // the main falls win over split streams and rapids
     icons=icons.filter(ic=>keep.has(ic)); }
   // the map's own tunnels (its .carve file): a cave at each end, joined by the dotted tunnel line
-  (map.carves||[]).slice(0,32).forEach((v,k)=>{ const id=900001+k; for(const [X,Y] of [[v[0],v[1]],[v[3],v[4]]]) icons.push({t:'cave',x:clamp(X/ww*R,0,R),y:clamp(R-Y/hh*R,0,R),rot:0,sc:.65,moved:true,link:id,src:'map'}); });
+  // capsules that meet end to end are one bendy tunnel (as the tunnel brush makes them): joined back into one
+  // a carve whose two ends are the same point is a cave room (a ball cut with a flat floor), not a tunnel
+  { const all=(map.carves||[]).slice(0,64).map(v=>({a:[v[0],v[1]],b:[v[3],v[4]],r:v[6],f:v[7]||0,room:Math.hypot(v[3]-v[0],v[4]-v[1],v[5]-v[2])<1}));
+    const toPx=([X,Y])=>[clamp(X/ww*R,0,R),clamp(R-Y/hh*R,0,R)]; let id=900001;
+    for(const c of all.filter(c=>c.room)){ const P=toPx(c.a); icons.push({t:'cave',room:true,x:P[0],y:P[1],rot:0,sc:.65,moved:true,src:'map',tr:clamp(Math.round(c.r),100,600),tf:Math.round(c.f)}); }
+    const cv=all.filter(c=>!c.room), used=new Uint8Array(cv.length), near=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1])<6;
+    for(let i=0;i<cv.length;i++){ if(used[i]) continue; used[i]=1; const ch=[cv[i].a,cv[i].b]; let rMin=cv[i].r||140;
+      for(let grow=true;grow;){ grow=false; for(let j=0;j<cv.length;j++){ if(used[j]) continue; const c=cv[j], e=ch[ch.length-1], f=ch[0];
+          if(near(c.a,e)){ ch.push(c.b); } else if(near(c.b,e)){ ch.push(c.a); } else if(near(c.b,f)){ ch.unshift(c.a); } else if(near(c.a,f)){ ch.unshift(c.b); } else continue;
+          used[j]=1; grow=true; rMin=Math.min(rMin,c.r||rMin); } }
+      const P=ch.map(toPx), tr=clamp(Math.round(rMin),40,450), tf=Math.round(cv[i].f||0), link=id++;
+      icons.push({t:'cave',x:P[0][0],y:P[0][1],rot:0,sc:.65,moved:true,link,src:'map',tr,tf,te:0,...(P.length>2?{tp:P.slice(1,-1)}:{})});
+      icons.push({t:'cave',x:P[P.length-1][0],y:P[P.length-1][1],rot:0,sc:.65,moved:true,link,src:'map',tr,tf,te:1}); } }
   map.iconOi=new Set(icons.map(ic=>ic.oi));
 }
 
@@ -3308,6 +3398,9 @@ function drawBase(ctx,ic,size){
   ctx.restore(); }
 function drawIcon0(ctx,ic){
   if(ic.t==='base'){ drawBase(ctx,ic); return; }
+  if(ic.t==='prop'&&/^navfloodfillpoint$/i.test(ic.n||'')){ const k=S.isz/20; ctx.save(); ctx.translate(ic.x,ic.y); ctx.lineCap='round';
+    ctx.strokeStyle='rgba(0,0,0,.6)'; ctx.lineWidth=3.5*k; ctx.beginPath(); ctx.moveTo(0,4*k); ctx.lineTo(0,-9*k); ctx.stroke(); ctx.strokeStyle='#e8eef2'; ctx.lineWidth=1.6*k; ctx.stroke();
+    ctx.fillStyle='#3cc8ff'; ctx.strokeStyle='rgba(0,0,0,.6)'; ctx.lineWidth=1*k; ctx.beginPath(); ctx.moveTo(0,-9*k); ctx.lineTo(8*k,-6*k); ctx.lineTo(0,-3*k); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); return; }
   if(ic.t==='prop'){ drawProp(ctx,ic); return; }
   const t=shownType(ic), key=ic.t==='stamp'?ic.k:SPRITE[t], d=ICON_DATA[key], k=iconScale(ic);
   let im=IMG[key];
@@ -3363,12 +3456,17 @@ function iconVisible(ic){
   return finalMask[i]===1 || lastDOut[i]<=(ON_WALLS(ic.t)?14*S.isz/20:3);
 }
 function drawTunnels(ctx){
+  // cave rooms: their floor outline, dashed like the tunnels
+  if(map&&map.W) for(const ic of icons){ if(!(ic.t==='cave'&&ic.room&&iconVisible(ic))) continue; const r=+ic.tr||300, f=Math.min(+ic.tf||0,r-1), w=Math.sqrt(r*r-f*f)/100*R/map.W, k=S.isz/20;
+    ctx.save(); ctx.fillStyle='rgba(20,14,8,.22)'; ctx.beginPath(); ctx.arc(ic.x,ic.y,w,0,7); ctx.fill();
+    ctx.setLineDash([9*k,7*k]); ctx.strokeStyle='rgba(235,214,170,.9)'; ctx.lineWidth=3.2*k; ctx.stroke(); ctx.restore(); }
   const ends={}; for(const ic of icons) if(ic.link&&iconVisible(ic)) (ends[ic.link]=ends[ic.link]||[]).push(ic);
   const k=S.isz/20; ctx.save(); ctx.lineCap='round';
-  for(const pr of Object.values(ends)){ if(pr.length!==2) continue; const [a,b]=pr;
-    if(map&&map.W){ ctx.setLineDash([]); ctx.strokeStyle='rgba(20,14,8,.22)'; ctx.lineWidth=tunRad(a)*2/100*R/map.W; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); }   // the tunnel's width
-    ctx.setLineDash([]); ctx.strokeStyle='rgba(0,0,0,.35)'; ctx.lineWidth=9*k; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
-    ctx.setLineDash([9*k,7*k]); ctx.strokeStyle='rgba(235,214,170,.9)'; ctx.lineWidth=3.2*k; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); }
+  for(const pr of Object.values(ends)){ if(pr.length!==2) continue; const a=pr[0], P=tunPath(pr), line=()=>{ ctx.beginPath(); P.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])); };
+    ctx.lineJoin='round';
+    if(map&&map.W){ ctx.setLineDash([]); ctx.strokeStyle='rgba(20,14,8,.22)'; ctx.lineWidth=tunRad(a)*2/100*R/map.W; line(); ctx.stroke(); }   // the tunnel's width
+    ctx.setLineDash([]); ctx.strokeStyle='rgba(0,0,0,.35)'; ctx.lineWidth=9*k; line(); ctx.stroke();
+    ctx.setLineDash([9*k,7*k]); ctx.strokeStyle='rgba(235,214,170,.9)'; ctx.lineWidth=3.2*k; line(); ctx.stroke(); }
   ctx.restore(); }
 function drawIcons(ctx,forScreen){
   computeMerge(); drawTunnels(ctx);
@@ -3471,6 +3569,10 @@ function drawUI(){
   if(['paint','erase','restore'].includes(mode)){ uctx.beginPath(); if(BRUSH_SQUARE) uctx.rect(hover.x-brush,hover.y-brush,brush*2,brush*2); else uctx.arc(hover.x,hover.y,brush,0,7);
     uctx.lineWidth=2.5/ZOOM; uctx.strokeStyle='rgba(0,0,0,.7)'; uctx.stroke(); uctx.lineWidth=1.2/ZOOM;
     uctx.strokeStyle=mode==='paint'?'#9cff7a':mode==='erase'?'#ff8a6a':'#ffffff'; uctx.stroke(); }
+  if(mode==='tunnel'&&map&&map.W){ const rp=clamp(+S.caveRad||170,85,170)*R/(map.W*100); uctx.save();
+    if(drag&&drag.kind==='tunnel'&&drag.pts.length>1){ uctx.lineCap='round'; uctx.lineJoin='round'; uctx.strokeStyle='rgba(20,14,8,.35)'; uctx.lineWidth=rp*2; uctx.beginPath(); drag.pts.forEach((q,k)=>k?uctx.lineTo(q[0],q[1]):uctx.moveTo(q[0],q[1])); uctx.stroke();
+      uctx.setLineDash([8/ZOOM,6/ZOOM]); uctx.strokeStyle='rgba(235,214,170,.95)'; uctx.lineWidth=3/ZOOM; uctx.stroke(); uctx.setLineDash([]); }
+    uctx.beginPath(); uctx.arc(hover.x,hover.y,rp,0,7); uctx.lineWidth=2.5/ZOOM; uctx.strokeStyle='rgba(0,0,0,.7)'; uctx.stroke(); uctx.lineWidth=1.2/ZOOM; uctx.strokeStyle='#ebd6aa'; uctx.stroke(); uctx.restore(); }
   if(mode==='place'&&placeType==='tunnel'&&tunnelPending){ const a=icons.find(ic=>ic.link===tunnelPending);
     if(a){ uctx.save(); uctx.setLineDash([8/ZOOM,6/ZOOM]); uctx.lineWidth=3/ZOOM; uctx.strokeStyle='rgba(235,214,170,.9)'; uctx.beginPath(); uctx.moveTo(a.x,a.y); uctx.lineTo(hover.x,hover.y); uctx.stroke(); uctx.restore(); } }
   if(mode==='place'){ uctx.globalAlpha=.7; drawIcon(uctx,{...newIcon(hover),src:'user'}); uctx.globalAlpha=1; }
@@ -3564,7 +3666,37 @@ function deleteAt(p){ const i=hitIcon(p); if(i<0) return false;
 // Tunnel tool: the first click puts down the entrance, the second the exit; the two caves are linked, drawn joined
 // by a dashed line, and exported as a carved tunnel between them
 var tunnelPending=null;
-function tunRad(ic){ return clamp(Math.round(+(ic&&ic.tr)||+S.caveRad||140),80,175); }
+// A drawn tunnel is still two linked caves (its entrance and exit); the bends in between are kept on the entrance (tp,
+// with te:0) and the exit has te:1. tunPath gives the whole route, ends included, in map pixels.
+function tunPath(pr){ const [a,b]=pr.slice().sort((p,q)=>(p.te||0)-(q.te||0)); const tp=Array.isArray(a.tp)?a.tp:[]; return [[a.x,a.y],...tp.map(q=>[q[0],q[1]]),[b.x,b.y]]; }
+// the tunnel brush: the route you drag is smoothed into a few straight pieces (each saved as one carved capsule)
+const TUN_MAX_PIECES=12;
+function tunSimplify(pts,tol){ if(pts.length<3) return pts.slice(); const keep=new Uint8Array(pts.length); keep[0]=keep[pts.length-1]=1;
+  const st=[[0,pts.length-1]]; while(st.length){ const [i,j]=st.pop(); const [ax,ay]=pts[i], [bx,by]=pts[j], dx=bx-ax, dy=by-ay, L=Math.hypot(dx,dy)||1e-9; let bi=-1, bd=tol;
+    for(let k=i+1;k<j;k++){ const d=Math.abs((pts[k][0]-ax)*dy-(pts[k][1]-ay)*dx)/L; if(d>bd){ bd=d; bi=k; } } if(bi>0){ keep[bi]=1; st.push([i,bi],[bi,j]); } }
+  return pts.filter((_,k)=>keep[k]); }
+function roomAtPx(x,y){ return icons.find(ic=>ic.t==='cave'&&ic.room&&iconVisible(ic)&&map&&map.W&&Math.hypot(ic.x-x,ic.y-y)<Math.sqrt((+ic.tr||300)**2-(+ic.tf||30)**2)/100*R/map.W); }
+function tunRoom(x,y){ if(!map||!map.W) return; const m=finalMask, i=Math.round(clamp(y,0,R-1))*R+Math.round(clamp(x,0,R-1));
+  if(m&&m[i]===1){ toast('A cave room goes inside a wall: click on the wall (background), then drag a tunnel from open ground into it'); return; }
+  pushUndo(); icons.push({t:'cave',room:true,x,y,rot:0,sc:.6,tr:300,tf:30,src:'user'}); render(); drawUI();
+  toast('Cave room added: drag a tunnel from open ground into it with the Tunnel brush. Select it to change its size; Ctrl+Z undoes it'); }
+function tunFinish(raw){
+  if(!map||!map.W) return; const upx=R/(map.W*100), r=clamp(Math.round(+S.caveRad||170),85,170), rp=r*upx;
+  { let len=0; for(let k=1;k<raw.length;k++) len+=Math.hypot(raw[k][0]-raw[k-1][0],raw[k][1]-raw[k-1][1]); if(len<3){ tunRoom(raw[0][0],raw[0][1]); return; } }   // a click: a cave room
+  const ea=raw[0], eb=raw[raw.length-1], inA=roomAtPx(ea[0],ea[1]), inB=roomAtPx(eb[0],eb[1]);
+  const a=inA?[ea[0],ea[1]]:snapWalk(ea[0],ea[1]), b=inB?[eb[0],eb[1]]:snapWalk(eb[0],eb[1]);   // an end inside a cave room opens into it
+  if(!a||!b){ toast('A tunnel has to start and finish on walkable ground or in a cave room: drag from ground, under the wall, to ground (or into a room)'); return; }
+  let pts=[a,...raw.slice(1,-1),b], tol=Math.max(1.5,rp*.5), sp=tunSimplify(pts,tol);
+  while(sp.length-1>TUN_MAX_PIECES){ tol*=1.4; sp=tunSimplify(pts,tol); }
+  // pieces shorter than the tunnel is wide are merged into their neighbours
+  for(let k=1;k<sp.length-1;){ if(Math.hypot(sp[k][0]-sp[k-1][0],sp[k][1]-sp[k-1][1])<rp*1.5) sp.splice(k,1); else k++; }
+  let len=0; for(let k=1;k<sp.length;k++) len+=Math.hypot(sp[k][0]-sp[k-1][0],sp[k][1]-sp[k-1][1]);
+  if(len<rp*(inA||inB?2:4)){ toast('That tunnel is too short: drag it further, from one bit of ground under a wall to another'); return; }
+  pushUndo(); const link=1+Math.floor(Math.random()*9e5), round=v=>Math.round(v*10)/10;
+  icons.push({t:'cave',x:sp[0][0],y:sp[0][1],rot:0,sc:.6,link,tr:r,te:0,tp:sp.slice(1,-1).map(q=>[round(q[0]),round(q[1])]),src:'user'});
+  icons.push({t:'cave',x:sp[sp.length-1][0],y:sp[sp.length-1][1],rot:0,sc:.6,link,tr:r,te:1,src:'user'});
+  render(); drawUI(); toast(`Tunnel drawn: ${sp.length-1} straight piece${sp.length>2?'s':''}, size ${r}. Ctrl+Z undoes it; drag a cave to move an end`); }
+function tunRad(ic){ return clamp(Math.round(+(ic&&ic.tr)||+S.caveRad||170),80,175); }
 // tunnel ends have to be on walkable ground: move to the nearest walkable spot close by, or null if there is none
 function snapWalk(x,y){ if(!finalMask) return [x,y]; const ok=(px,py)=>{ const qx=Math.round(px), qy=Math.round(py); return qx>=0&&qy>=0&&qx<R&&qy<R&&finalMask[qy*R+qx]===1; };
   if(ok(x,y)) return [x,y]; for(let r=1;r<=40;r++) for(let a=0;a<6.283;a+=1/r){ const px=x+Math.cos(a)*r, py=y+Math.sin(a)*r; if(ok(px,py)) return [px,py]; } return null; }
@@ -3601,6 +3733,7 @@ ui.addEventListener('pointerdown',e=>{
     deleteAt(pt(e)); return; }
   if(e.button!==0) return; ui.setPointerCapture(e.pointerId); const p=pt(e);
   if(['paint','erase','restore'].includes(mode)){ pushUndo(); stamp(p.x,p.y); last=p; drag={kind:'paint'}; render(); }
+  else if(mode==='tunnel'){ if(!map){ toast('Load or make a map first'); return; } drag={kind:'tunnel',pts:[[p.x,p.y]]}; drawUI(); }
   else if(mode==='place'){ let pp=p;
     if(placeType==='tunnel'){ const q=snapWalk(p.x,p.y); if(!q){ toast('Tunnel ends have to be on walkable ground'); return; } pp={x:q[0],y:q[1]}; }
     pushUndo(); const ic={...newIcon(pp),src:'user'}; icons.push(ic);
@@ -3624,6 +3757,7 @@ ui.addEventListener('pointermove',e=>{
   const p=pt(e); hover=p;
   if(drag&&drag.kind==='paint'){ const d=Math.hypot(p.x-last.x,p.y-last.y), steps=Math.max(1,Math.ceil(d/(brush*.35)));
     for(let k=1;k<=steps;k++) stamp(last.x+(p.x-last.x)*k/steps,last.y+(p.y-last.y)*k/steps,drag.val); last=p; render(); }
+  else if(drag&&drag.kind==='tunnel'){ const l=drag.pts[drag.pts.length-1]; if(Math.hypot(p.x-l[0],p.y-l[1])>=1.5/ZOOM+.5) drag.pts.push([clamp(p.x,0,R),clamp(p.y,0,R)]); drawUI(); }
   else if(drag&&drag.kind==='icon'){ const x=clamp(p.x+drag.dx,0,R), y=clamp(p.y+drag.dy,0,R);
     for(const g of drag.group){ g.ic.x=clamp(x+g.ox,0,R); g.ic.y=clamp(y+g.oy,0,R); }
     if(drag.group.length===1&&(SNAP_CLIFF||SNAP_PROP)&&!e.altKey){ const ic=drag.group[0].ic; if(ic.t==='prop'){ const sn=snapProp(ic,ic.x,ic.y,drag.rot0); if(sn){ ic.x=sn.x; ic.y=sn.y; ic.rot=sn.rot; } else ic.rot=drag.rot0; } }
@@ -3637,7 +3771,7 @@ ui.addEventListener('pointermove',e=>{
     syncInputs(); setViewT(vctx); compose(vctx,true); drawUI(); }
   else { if(mode==='select'){ const hh=hitHandle(p); ui.style.cursor=hh?(hh.kind==='rotate'?'alias':(hh.k%2?'nesw-resize':'nwse-resize')):hitText(p)?'move':(hitIcon(p)>=0?'grab':(SAVCUR?'':'default')); } drawUI(); }
 });
-ui.addEventListener('pointerup',()=>{ if(drag&&drag.kind==='text'&&undoStack.length){ const top=undoStack[undoStack.length-1]; if(top.text===snap().text) undoStack.pop(); }
+ui.addEventListener('pointerup',()=>{ if(drag&&drag.kind==='tunnel'){ const pts=drag.pts; drag=null; tunFinish(pts); return; } if(drag&&drag.kind==='text'&&undoStack.length){ const top=undoStack[undoStack.length-1]; if(top.text===snap().text) undoStack.pop(); }
   if(drag&&drag.kind==='icon'){ const ic=icons[drag.i]; if(ic&&ic.link&&ic.t==='cave'){ const q=snapWalk(ic.x,ic.y);   // a dragged tunnel end lands on walkable ground
       if(q){ if(q[0]!==ic.x||q[1]!==ic.y){ ic.x=q[0]; ic.y=q[1]; toast('Tunnel end moved onto walkable ground'); } } else if(drag.ox!=null){ ic.x=drag.ox; ic.y=drag.oy; toast('Tunnel ends have to be on walkable ground'); } render(); drawUI(); } }
   if(drag&&(drag.kind==='resize'||drag.kind==='rotate')){ updateSel(); if(undoStack.length){ const top=undoStack[undoStack.length-1]; if(top.icons===JSON.stringify(icons)) undoStack.pop(); } }
@@ -3759,14 +3893,15 @@ try{ document.fonts.ready.then(()=>render()); document.fonts.addEventListener('l
 function npcLabel(n){ const k=String(n).replace(/^npc_/,'').replace(/_/g,' '); return 'Creature: '+k.charAt(0).toUpperCase()+k.slice(1); }
 function updateSel(){ setTimeout(updatePropPop,0); const on=selected>=0&&icons[selected]; $('#selPanel').classList.toggle('on',!!on); $('#selNone').style.display=on?'none':'';
   if(on){ const ic=icons[selected]; $('#selName').textContent=ic.t==='stamp'?(ICON_DATA[ic.k]||{}).label:ic.t==='npc'&&ic.n?npcLabel(ic.n):ic.t==='base'?`Base (team ${ic.team||'?'})`:ic.t==='prop'&&ic.n?ic.n:TYPE_NAME[ic.t];
-    { const tw=$('#selTunWrap'), on=!!(ic.link&&ic.t==='cave'); tw.style.display=on?'flex':'none'; if(on){ const r=tunRad(ic); $('#selTun').value=r; $('#selTunOut').textContent=r; } }
+    { const tw=$('#selTunWrap'), on=!!(ic.t==='cave'&&(ic.link||ic.room)); tw.style.display=on?'flex':'none';
+      if(on){ const el=$('#selTun'); el.min=ic.room?150:80; el.max=ic.room?450:175; const r=ic.room?(+ic.tr||300):tunRad(ic); el.value=r; $('#selTunOut').textContent=r; tw.querySelector('label').textContent=ic.room?'Room size':'Tunnel size'; } }
     $('#selRot').value=((((LONG(ic.t)||TURNS(ic.t))?ic.rot:ic.urot||0)%360)+360)%360; $('#selSize').min=scRange(ic)[0]; $('#selSize').max=scRange(ic)[1]; $('#selSize').value=ic.sc||1; $('#selOp').value=ic.op??1;
     $('#selXray').classList.toggle('on',!!ic.xr); $('#selName').textContent+=xrayIcon(ic)?' (X-ray)':'';
     const cw=$('#selColWrap'); cw.style.display=COLOURABLE(ic)?'inline-flex':'none'; $('#selCol').value=ic.col||((tintBand(ic)||[])[2]||'#5e9a2e'); } }
 $('#selSize').addEventListener('pointerdown',()=>pushUndo());
 $('#selOp').addEventListener('pointerdown',()=>pushUndo());
 $('#selTun').addEventListener('pointerdown',()=>pushUndo());
-$('#selTun').oninput=e=>{ const ic=icons[selected]; if(!ic||!ic.link) return; const r=+e.target.value; for(const o of icons) if(o.link===ic.link) o.tr=r; $('#selTunOut').textContent=r; render(); drawUI(); };
+$('#selTun').oninput=e=>{ const ic=icons[selected]; if(!ic||!(ic.link||ic.room)) return; const r=+e.target.value; if(ic.room) ic.tr=r; else for(const o of icons) if(o.link===ic.link) o.tr=r; $('#selTunOut').textContent=r; render(); drawUI(); };
 const COLOURABLE=ic=>!!tintBand(ic);
 $('#selCol').addEventListener('pointerdown',()=>pushUndo());
 $('#selCol').oninput=e=>{ const ic=icons[selected]; if(ic){ ic.col=e.target.value; render(); drawUI(); } };
@@ -3800,7 +3935,7 @@ $('#selFront').onclick=()=>restack(true); $('#selBack').onclick=()=>restack(fals
 $('#selDel').onclick=()=>{ if(selected<0) return; pushUndo(); const st=icons[selected].src==='user'?[selected]:stackOf(selected); icons=icons.filter((_,j)=>!st.includes(j)); selected=-1; updateSel(); render(); };
 
 // ---- Key binds (Settings): single-key shortcuts can be changed, and are remembered
-const KEY_ACTIONS=[['select','Move tool','v'],['paint','Terrain brush','b'],['erase','Background brush','e'],['place','Icons tool','i'],
+const KEY_ACTIONS=[['select','Move tool','v'],['paint','Terrain brush','b'],['erase','Background brush','e'],['place','Icons tool','i'],['tunnel','Tunnel brush','t'],
   ['grid','Show / hide grid','g'],['xray','X-ray on / off','x'],['rotate','Rotate icon','r'],['front','Bring icon to front','pageup'],['back','Send icon to back','pagedown'],
   ['iconUp','Bigger icon','='],['iconDown','Smaller icon','-'],['brushDown','Smaller brush','['],['brushUp','Bigger brush',']'],['del','Delete icon','delete']];
 const KEY_FIXED=[['Undo / redo','Ctrl+Z / Ctrl+Y'],['Copy / paste icon','Ctrl+C / Ctrl+V'],['Rotate the other way','Shift + rotate'],['Paint the opposite','Right-drag'],['Stop placing icons / close menus','Esc']];
@@ -3814,7 +3949,7 @@ function mouseRows(){ const wm=(typeof PREFS!=='undefined'&&PREFS.wheel)||'size'
 var KEYS={};
 // 3D mode keys (kept by physical key, so they work on any keyboard layout)
 const KEY3_ACTIONS=[['fwd','Move forward','KeyW'],['back','Move back','KeyS'],['left','Move left','KeyA'],['right','Move right','KeyD'],['up','Fly up','KeyE'],['down','Fly down','KeyQ'],
-  ['walk','Stand on the ground / fly','KeyG'],['fog','Fog on / off','KeyF'],['mini','Minimap on / off','KeyM'],['occ','Occluders on / off','KeyO'],
+  ['walk','Stand on the ground / fly','KeyG'],['fog','Fog on / off','KeyF'],['mini','Minimap on / off','KeyM'],['occ','Occluders on / off','KeyO'],['nav','Nav points on / off','KeyN'],
   ['rot','Turn the selected object','KeyR'],['smaller','Make it smaller','BracketLeft'],['bigger','Make it bigger','BracketRight'],['raise','Raise it','PageUp'],['lower','Sink it','PageDown'],['del','Delete it','Delete']];
 const KEY3_FIXED=[['Faster','Hold Shift'],['Also move','Arrow keys'],['Undo / redo','Ctrl+Z / Ctrl+Y'],['Copy / paste','Ctrl+C / Ctrl+V'],['Turn the other way','Shift + turn key'],['Look around','Drag (middle-drag while holding something)'],['Leave 3D','Esc']];
 var KEYS3={};
@@ -3837,7 +3972,7 @@ function keyTips(){ const k=a=>keyLabel(KEYS[a]||''), wm=(typeof PREFS!=='undefi
   set('#selFront',`Bring to front (${k('front')})`); set('#selBack',`Send to back (${k('back')})`); set('#selDel',`Delete (${k('del')}, or right-click the icon)`);
   set('#xrayBtn',`X-ray (${k('xray')}): show creatures, bases and anything marked X-ray only, so you can move and edit them. They never appear on the finished minimap.`);
   set('#gridBtn',`Show a grid over the map (${k('grid')})`);
-  const tool={select:['Move / select icons','select'],paint:['Paint playable terrain','paint'],erase:['Paint background / wall','erase'],place:['Place icons','place']};
+  const tool={select:['Move / select icons','select'],paint:['Paint playable terrain','paint'],erase:['Paint background / wall','erase'],place:['Place icons','place'],tunnel:['Draw a tunnel: drag its route under the walls','tunnel']};
   for(const [m,[t,a]] of Object.entries(tool)) set(`#tools [data-mode=${m}]`,`${t} (${k(a)})`); }
 let keyWait=null;
 function drawKeyRows(){ keyTips(); drawKeyRows3(); if(typeof PH!=='undefined'&&PH.on&&PH.real&&typeof phSelNote==='function'&&PR&&PR.list) phSelNote(); const box=document.getElementById('keyRows'); if(!box) return; box.innerHTML='';
@@ -3886,13 +4021,14 @@ document.addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&k==='y'){e.preventDefault(); redo(); return;}
   if(e.ctrlKey||e.metaKey||e.altKey) return;
   const K=KEYS;
-  if(k===K.brushDown){setBrush(brush-3);} else if(k===K.brushUp){setBrush(brush+3);}
+  if(mode==='tunnel'&&(k===K.brushDown||k===K.brushUp)){ S.caveRad=clamp((+S.caveRad||170)+(k===K.brushUp?5:-5),85,170); syncInputs(); toast(`Tunnel size ${S.caveRad}`); drawUI(); }
+  else if(k===K.brushDown){setBrush(brush-3);} else if(k===K.brushUp){setBrush(brush+3);}
   else if(k===K.rotate){ if(selected>=0&&icons[selected]) rotateSelected(e.shiftKey?-45:45); }
   else if((k===K.iconUp||k===K.iconDown)&&selected>=0&&icons[selected]){ e.preventDefault(); resizeSelected(k===K.iconUp?1:-1); }
   else if((k===K.front||k===K.back)&&selected>=0&&icons[selected]){ e.preventDefault(); restack(k===K.front); }
   else if(k===K.grid){ toggleGrid(); }
   else if(k===K.xray){ toggleXray(); }
-  else if(k===K.select)setMode('select'); else if(k===K.paint)setMode('paint'); else if(k===K.erase)setMode('erase'); else if(k===K.place)setMode('place');
+  else if(k===K.select)setMode('select'); else if(k===K.paint)setMode('paint'); else if(k===K.erase)setMode('erase'); else if(k===K.place)setMode('place'); else if(k===K.tunnel)setMode('tunnel');
   else if((k===K.del||(k==='backspace'&&K.del==='delete'))&&mode==='select'&&selected>=0){ $('#selDel').click(); }
 });
 
@@ -3969,10 +4105,21 @@ $('#prevTheme').onclick=()=>applyTheme(themeIdx-1); $('#nextTheme').onclick=()=>
 /* ---------------- File loading ---------------- */
 const box=$('#box'), dropZone=$('#drop');
 $('#file').onchange=e=>handleFiles([...e.target.files]).finally(()=>{e.target.value='';});
+// Where the browser allows it, remember the file each upload came from, so saving a map's changes can write straight back into that .s2z
+const FILE_HANDLES=new Map();
+function canPickFiles(){ if(!('showOpenFilePicker' in window)) return false; try{ return window.top===window||!!window.top.location.href; }catch(e){ return false; } }   // not inside another site's frame
+let pickFallback=false;
+dropZone.addEventListener('click',async e=>{ if(pickFallback){ pickFallback=false; return; } if(!canPickFiles()) return; e.preventDefault();
+  let hs; try{ hs=await window.showOpenFilePicker({multiple:true}); }catch(err){ if(err&&err.name==='AbortError') return; pickFallback=true; $('#file').click(); return; }
+  const files=[]; for(const h of hs){ try{ const f=await h.getFile(); FILE_HANDLES.set(f.name,h); files.push(f); }catch(err){} }
+  if(files.length) handleFiles(files); });
 for(const el of [box,dropZone,document.body]){
   el.addEventListener('dragover',e=>{e.preventDefault();box.classList.add('dragging');});
   el.addEventListener('dragleave',e=>{ if(e.target===el) box.classList.remove('dragging');});
-  el.addEventListener('drop',e=>{e.preventDefault();box.classList.remove('dragging');handleFiles([...e.dataTransfer.files]);});
+  el.addEventListener('drop',async e=>{e.preventDefault();box.classList.remove('dragging'); const files=[...e.dataTransfer.files];
+    const hp=[...(e.dataTransfer.items||[])].filter(i=>i.kind==='file'&&i.getAsFileSystemHandle).map(i=>i.getAsFileSystemHandle().catch(()=>null));   // must be asked for before the drop event ends
+    for(const h of await Promise.all(hp)) if(h&&h.kind==='file') FILE_HANDLES.set(h.name,h);
+    handleFiles(files);});
 }
 function showUploads(list){ const el=$('#upList'); if(!el) return; if(!list||!list.length){ el.hidden=true; el.innerHTML=''; return; }
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -3999,7 +4146,7 @@ async function handleFiles0(files,upl){
         S.cats.tree=true;   // trees always show on a newly loaded map, whatever an old project or autosave remembered
         S.cats.wall=false;   // the map's own walls stay off the minimap (tick Walls under Icons to show them)
         if(typeof edenDefaults!=='undefined'&&edenDefaults){ edenDefaults=false; S.cats.tree=CAT_DEFAULT.tree; S.capHigh=true; S.title=''; }
-        S.treeAmt=45; S.merge=false; setMap(m);   // trees drawn the same way as on a made map
+        const prev=carryFrom(f.name); S.treeAmt=45; S.merge=false; m.fileHandle=/\.s2z$/i.test(f.name)&&FILE_HANDLES.get(f.name)||null; FILE_HANDLES.delete(f.name); setMap(m);   // trees drawn the same way as on a made map
         buildCatChecks();
         let proj=null; try{ if(projFile) proj=JSON.parse(await projFile.text()); else if(inner.proj) proj=JSON.parse(inner.proj); }catch(e){ toast('Couldn\u2019t read the project: '+e.message); }
         upl.push([f.name,/\.zip$/i.test(f.name)?'map zip':'map']);
@@ -4009,7 +4156,8 @@ async function handleFiles0(files,upl){
         const pic=proj?null:(withPic||inner.pic);
         if(proj){}
         else if(pic){ await useOwnPicture(pic); toast(`Loaded ${m.name} with its minimap: add or move icons on top, or switch to drawing a new one under the map`); }
-        else toast(`Loaded ${m.name} — style auto-picked: ${THEMES[themeIdx].name}`); }
+        else toast(`Loaded ${m.name} — style auto-picked: ${THEMES[themeIdx].name}`);
+        if(prev) carryOnto(prev); }
       else if(/\.json$/i.test(f.name)){ await loadProject(JSON.parse(await f.text())); upl.push([f.name,'project']); toast('Project loaded'); }
       else if(/\.(jpe?g|png|bmp)$/i.test(f.name)){ const m=await loadPictureMap(f); setMap(m,{autoTheme:false}); buildCatChecks(); upl.push([f.name,'picture']); toast(`Picture loaded: add icons, a title and a credit on top, then save it`); }
       else toast('Not sure what to do with '+f.name);
@@ -4017,6 +4165,26 @@ async function handleFiles0(files,upl){
     }catch(err){ console.error(err); toast(err.message||String(err)); updateStatus(); upl.push([f.name,'couldn\u2019t load',true]); }
   }
 }
+// Your autosave (or project) of a map keeps every change you made to its objects, in 2D and 3D, but not the .s2z itself.
+// Upload that .s2z again and those changes are put back onto it, so Save map changes can write them in.
+function carryFrom(fname){ if(!map||map.src||map.blank||map.sample||!Array.isArray(map.objs)||!map.objs.length) return null;
+  if(!icons.some(ic=>ic.src==='map'&&ic.oi!=null&&(ic.wx!=null||ic.wy!=null||ic.wrot!=null||ic.del3||ic.wsc!=null||ic.zoff!=null||ic.moved))&&!icons.some(ic=>ic.src!=='map'&&ic.t==='prop')) return null;
+  return {objs:map.objs, icons:icons.map(ic=>({...ic})), ww:map.W*100}; }
+function carryOnto(prev){
+  const a=prev.objs, b=map.objs; if(!b||a.length!==b.length||map.W*100!==prev.ww) return;
+  for(let i=0;i<a.length;i++) if(String(a[i].n).toLowerCase()!==String(b[i].n).toLowerCase()||Math.hypot(a[i].x-b[i].x,a[i].y-b[i].y)>1) return;   // not the same map any more
+  if(!map.iconOi) map.iconOi=new Set();
+  const byOi=new Map(); for(const ic of icons) if(ic.src==='map'&&ic.oi!=null) byOi.set(ic.oi,ic);
+  const KEEP=['x','y','rot','wx','wy','wrot','wsc','zoff','del3','h3','moved','sc','urot','op','zo','col','xr','mmOnly'];
+  let n=0, added=0;
+  for(const p of prev.icons){
+    if(p.src==='map'){ if(p.oi==null) continue;   // tunnels and the like come from the map itself
+      const f=byOi.get(p.oi); if(f){ for(const k of KEEP){ if(p[k]!=null) f[k]=p[k]; else if(k==='wx'||k==='wy'||k==='wrot'||k==='wsc'||k==='zoff'||k==='del3') delete f[k]; } n++; }
+      else { icons.push(p); map.iconOi.add(p.oi); byOi.set(p.oi,p); n++; } continue; }
+    if(p.t==='cave'&&p.link) continue;
+    icons.push(p); added++; }
+  baseKey=null; buildCatChecks(); updateStatus(); render(); drawUI();
+  const P=syncPlan(); toast(`Your earlier changes are back on ${map.name}: ${P.moved.length} moved, ${P.added.length} added, ${P.removed.length} removed. Save map changes writes them into the map.`,9000); }
 function syncable(){ return !!(map&&map.src&&!map.blank&&!map.sample&&map.iconOi); }
 function updateWelcome(){ const sw=$('#syncWrap'); if(sw) sw.hidden=!syncable(); const sb=$('#syncBody'); if(sb) sb.hidden=!S.syncOn; const w=$('#welcome'); if(w) w.hidden=!(map&&map.sample)||welcomeOff; }
 let welcomeOff=false;
@@ -4041,7 +4209,7 @@ function unb64(s){const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.len
 function rle(a){const out=[];let v=a[0],n=0;for(let i=0;i<a.length;i++){if(a[i]===v)n++;else{out.push(v,n);v=a[i];n=1;}}out.push(v,n);return out;}
 function unrle(r){const a=new Int8Array(N);let p=0;for(let i=0;i+1<r.length&&p<N;i+=2){const v=r[i]>0?1:r[i]<0?-1:0, n=Math.max(0,Math.min(N-p,r[i+1]|0));a.fill(v,p,p+n);p+=n;}return a;}
 function projectJSON(){
-  return JSON.stringify({app:'savage-minimap-maker',v:1,map:{name:map.name,W:map.W,H:map.H,raw:b64(new Uint8Array(map.raw.buffer.slice(0))),objs:map.objs,folders:map.folders,sample:!!map.sample,picture:map.pictureURL||undefined},
+  return JSON.stringify({app:'savage-minimap-maker',v:1,map:{name:map.name,W:map.W,H:map.H,raw:b64(new Uint8Array(map.raw.buffer.slice(0))),objs:map.objs,folders:map.folders,sample:!!map.sample,fromFile:(!map.blank&&map.srcName)||map.fromFile||undefined,picture:map.pictureURL||undefined},
     settings:S,theme:themeIdx,paint:rle(paint),icons,userIcons:{...Object.fromEntries(icons.filter(ic=>ic.t==='stamp'&&String(ic.k).startsWith('u_')&&ICON_DATA[ic.k]).map(ic=>{ const {src,w,h,label}=ICON_DATA[ic.k]; return [ic.k,{src,w,h,label}]; })),...USER_ICONS}});
 }
 function projUserIcons(p){
@@ -4060,16 +4228,19 @@ function projSettings(p){
   S.cats={...CAT_DEFAULT}; if(st.cats&&typeof st.cats==='object') for(const k of Object.keys(CAT_LABEL)) if(k in st.cats) S.cats[k]=!!st.cats[k];
   themeIdx=Math.round(num(p.theme,0,THEMES.length-1,0)); $('#themeName').textContent=THEMES[themeIdx].name; $('#themeCount').textContent=`${themeIdx+1} / ${THEMES.length}`;
   paint=Array.isArray(p.paint)?unrle(p.paint):new Int8Array(N);
+  if(S.caveRad===140) S.caveRad=170;   // the old default tunnel size: tunnels are now 170 wide, as tuned on aislop
 }
 function projIcons(p){
   // icons: only known kinds and fields
-  const ICON_KEYS={wx:[0,R],wy:[0,R],wrot:[-1e4,1e4],oi:[0,1e7],wsc:[.01,100],zoff:[-5000,5000],link:[1,1e6],tr:[80,175],x:[0,R],y:[0,R],rot:[-1e4,1e4],sc:[.1,10],urot:[-1e4,1e4],op:[0,1],zo:[-1e6,1e6],osc:[0,100]};
+  const ICON_KEYS={wx:[0,R],wy:[0,R],wrot:[-1e4,1e4],oi:[0,1e7],wsc:[.01,100],zoff:[-5000,5000],link:[1,1e6],tr:[40,600],x:[0,R],y:[0,R],rot:[-1e4,1e4],sc:[.1,10],urot:[-1e4,1e4],op:[0,1],zo:[-1e6,1e6],osc:[0,100]};
   return (Array.isArray(p.icons)?p.icons:[]).slice(0,60000).filter(ic=>ic&&Object.prototype.hasOwnProperty.call(CAT_OF,ic.t)).map(ic=>{
     const o={t:ic.t}; for(const [k,[lo,hi]] of Object.entries(ICON_KEYS)) if(ic[k]!=null) o[k]=num(ic[k],lo,hi,0);
     if(ic.t==='stamp'){ if(typeof ic.k!=='string'||!Object.prototype.hasOwnProperty.call(ICON_DATA,ic.k)) return null; o.k=ic.k; }
     if(typeof ic.n==='string') o.n=cleanName(ic.n);
     if(typeof ic.col==='string'&&/^#[0-9a-f]{6}$/i.test(ic.col)) o.col=ic.col;
-    o.src=ic.src==='map'?'map':'user'; if(ic.moved) o.moved=true; if(ic.xr) o.xr=true; if(ic.mmOnly) o.mmOnly=true; if(ic.h3) o.h3=true; if(ic.del3) o.del3=true; return o; }).filter(Boolean);
+    o.src=ic.src==='map'?'map':'user'; if(ic.moved) o.moved=true; if(ic.xr) o.xr=true; if(ic.mmOnly) o.mmOnly=true; if(ic.h3) o.h3=true; if(ic.del3) o.del3=true;
+    if(ic.t==='cave'&&(ic.te===0||ic.te===1)) o.te=ic.te; if(ic.t==='cave'&&ic.room) o.room=true; if(ic.t==='cave'&&typeof ic.tf==='number'&&isFinite(ic.tf)) o.tf=clamp(Math.round(ic.tf),0,400); if(ic.t==='cave'&&Array.isArray(ic.tp)) o.tp=ic.tp.slice(0,64).filter(q=>Array.isArray(q)&&q.length===2&&q.every(v=>typeof v==='number'&&isFinite(v))).map(q=>[clamp(q[0],0,R),clamp(q[1],0,R)]);
+    return o; }).filter(Boolean);
 }
 // A map (.s2z) and its project (.json) uploaded together: the map's own objects, with the project's look and your own icons on top
 function projOntoMap(p){ if(!p||p.app!=='savage-minimap-maker') throw new Error('That JSON is not a minimap project.');
@@ -4094,7 +4265,7 @@ async function loadProject(p){
     .map(o=>({n:cleanName(o.n),x:num(o.x,-1e6,1e6,0),y:num(o.y,-1e6,1e6,0),z:num(o.z,-1e6,1e6,0),rot:num(o.rot,-1e4,1e4,0),sc:num(o.sc,0,100,1)}));
   const folders={}; if(p.map.folders&&typeof p.map.folders==='object') for(const [k,v] of Object.entries(p.map.folders).slice(0,200)) if(/^[\w\-]{1,64}$/.test(k)) folders[k]=num(v,0,1e6,0);
   let pic=null, picURL=null; if(typeof p.map.picture==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(p.map.picture)){ try{ const im=new Image(); im.src=p.map.picture; await im.decode(); pic=pictureCanvas(im); picURL=p.map.picture; }catch(e){} }
-  setMap({name:cleanName(p.map.name)||'map',W,H,raw,objs,folders,sample:!!p.map.sample,...(pic?{fromImage:true,picture:pic,pictureURL:picURL}:{})},{autoTheme:false});
+  setMap({name:cleanName(p.map.name)||'map',W,H,raw,objs,folders,sample:!!p.map.sample,fromFile:typeof p.map.fromFile==='string'?cleanName(p.map.fromFile):undefined,...(pic?{fromImage:true,picture:pic,pictureURL:picURL}:{})},{autoTheme:false});
   projUserIcons(p);
   projSettings(p);
   icons=projIcons(p);
@@ -4432,6 +4603,7 @@ const WF_SET={"mossy":[["waterfall","face",-70,0,-110,0,1.3,0,0],["waterfall","f
 // its front rapids) and every object round it (dx, dy from the front rapids, dz above the ground under it).
 // up = the direction into its bay. fallSet turns it to face out of our cliff and shapes our cliff to match.
 const WF_FEGRO={"o":[-1246.8000000000002,-1188.4],"w":27,"h":[[398,277,130,-4,0,0,0,0,3,62,145,225,445,565,615,362,223,151,98,59,23,2,0,0,44,319,498],[297,107,-4,4,0,0,0,0,3,34,76,145,158,174,204,204,142,119,93,59,26,6,3,11,47,283,510],[134,-12,0,0,0,0,0,0,0,5,40,74,98,114,106,115,116,112,93,67,35,14,17,35,77,374,492],[35,-3,0,0,0,0,0,0,0,9,30,41,66,86,94,122,138,136,113,96,79,54,54,96,225,377,464],[31,2,0,-1,0,0,4,13,14,16,28,46,72,93,104,138,159,180,215,195,213,207,178,238,384,457,459],[17,0,0,0,2,20,32,46,46,52,52,68,81,102,156,307,497,564,512,456,485,457,510,524,498,472,481],[9,0,0,7,18,34,36,42,48,47,50,59,76,131,225,631,792,779,672,608,533,526,552,585,537,472,416],[4,2,5,21,44,49,40,21,0,2,9,12,49,62,111,704,810,799,740,653,581,536,454,393,352,333,431],[3,5,20,26,48,48,15,0,0,0,0,0,0,0,7,574,763,788,781,694,631,571,486,433,362,357,489],[3,4,24,53,75,23,0,0,0,0,0,0,0,4,-13,500,725,826,869,809,716,597,478,509,525,516,642],[3,4,25,57,63,15,0,0,0,0,0,0,0,0,0,245,708,802,847,796,707,564,569,646,674,572,674],[12,6,48,103,70,3,0,0,0,0,0,0,0,0,-34,105,542,631,657,624,615,687,738,764,686,638,660],[59,92,151,166,121,58,7,-4,0,0,0,0,0,0,0,0,340,494,537,537,610,716,695,732,656,632,658],[112,163,213,255,276,362,199,120,44,11,0,0,0,0,0,0,113,427,600,664,739,757,666,680,743,751,816],[167,263,521,654,673,714,554,599,602,444,222,138,0,0,0,0,0,352,655,799,931,859,734,797,882,910,906],[208,327,741,825,824,803,681,687,674,633,557,420,177,0,0,0,0,333,670,857,990,892,779,778,813,837,826],[225,351,749,799,815,791,723,773,794,765,701,618,340,123,0,0,118,421,703,947,996,888,799,761,784,764,741],[226,318,546,656,638,657,679,754,827,829,814,716,561,334,247,263,393,590,806,997,1007,868,777,734,788,803,774],[226,261,295,311,322,323,418,700,813,853,828,736,664,590,526,553,640,731,918,939,909,799,764,779,854,852,810],[210,206,209,213,229,229,264,367,682,826,826,753,700,610,644,697,755,868,1034,974,845,745,737,803,829,819,769],[184,171,157,170,190,193,208,250,383,791,806,759,727,738,922,928,962,1104,1218,1014,867,757,739,770,773,745,761],[172,169,167,168,160,160,160,243,322,721,786,780,947,1009,951,1048,1172,1272,1193,1021,888,808,758,780,735,737,834],[168,163,160,165,163,160,160,289,420,769,802,852,949,971,1135,1218,1264,1251,1040,953,877,822,828,829,760,778,938],[164,160,160,164,167,160,160,231,559,795,839,849,889,931,1035,1119,1158,1156,1002,953,900,909,926,892,824,842,946],[163,160,160,160,160,160,203,320,680,858,858,796,830,857,925,1031,1092,1096,1040,986,965,967,990,1026,961,902,958]],"up":62,"objs":[["waterfallsound",179.8,364.6,-38.0,164.0,1.27,10.0,0.0],["monolith_rock1",376.1,450.0,-172.8,143.0,4.89,0.0,0.0],["monolith_rock1",-52.0,423.4,-245.6,284.0,5.3,349.0,359.0],["monolith_rock1",354.1,717.0,-62.0,74.0,6.78,9.0,322.0],["pillar_rock1",433.9,139.4,-396.3,88.0,3.23,12.0,0.0],["pillar_rock1",-148.2,328.1,-470.7,266.0,3.47,19.0,0.0],["pillar_rock1",-94.0,344.1,-356.0,355.0,3.03,0.0,85.0],["monolith_rock1",446.3,578.1,-109.5,153.0,3.76,325.0,15.0],["monolith_rock1",147.5,258.9,0.0,164.0,4.51,0.0,0.0],["waterfallsplitstream",34.1,213.8,-104.8,162.0,1.65,0.0,0.0],["monolith_rock1",368.8,203.2,-62.7,29.0,6.71,0.0,0.0],["pillar_rock1",-9.4,552.0,-341.0,57.0,3.26,9.0,26.0],["waterfallsplitstream",271.7,289.8,73.0,88.0,1.21,0.0,0.0],["monolith_rock1",288.9,124.2,-97.9,347.0,6.71,0.0,0.0],["monolith_rock1",581.8,134.7,-85.3,343.0,6.78,9.0,322.0],["monolith_rock1",-124.0,347.2,-257.2,328.0,4.44,25.0,36.0],["monolith_rock1",525.1,340.2,-295.1,210.0,4.8,25.0,36.0],["waterfallrapids",-0.0,0.0,12.0,152.0,2.26,0.0,0.0],["waterfallrapids",-365.7,-108.8,12.0,152.0,2.26,0.0,0.0],["pillar_rock1",-339.8,197.8,-396.3,293.0,2.42,79.0,1.0],["monolith_rock1",-215.5,220.3,-270.6,18.0,6.18,0.0,0.0],["pinetree_old",401.0,377.2,51.5,92.0,0.832,0.0,0.0],["pinetree_old",-425.9,110.4,23.3,265.0,0.9,0.0,0.0],["pinetree_old",122.9,-386.2,-32.6,117.0,1.238,0.0,0.0],["pillar_rock1",292.8,49.8,-138.8,338.0,2.42,79.0,1.0],["pinetree_old",-848.8,-21.9,-43.9,117.0,1.248,0.0,0.0],["pinetree_brown_xr",-107.3,266.9,53.9,356.0,0.54,0.0,0.0],["monolith_rock1",237.6,761.8,-10.4,37.0,6.62,9.0,322.0],["waterfall",385.8,204.1,92.1,72.0,0.65,4.0,0.0],["cattails",-865.6,-91.3,0.2,163.0,3.398,0.0,0.0],["cattails",-816.0,-99.8,1.5,224.0,3.278,0.0,0.0],["cattails",-83.5,-484.6,0.9,224.0,3.398,0.0,0.0],["cattails",-131.0,-466.2,1.3,224.0,3.178,0.0,0.0],["cattails",-17.4,-611.6,-11.7,224.0,3.398,0.0,0.0],["cattail_reeds",-863.0,-167.9,-15.9,58.0,4.139,0.0,0.0],["cattail_reeds",-768.4,-148.2,-18.6,61.0,4.239,0.0,0.0],["cattail_reeds",-144.5,-508.5,-23.4,37.0,4.049,0.0,0.0],["cattail_reeds",-133.7,-428.1,-20.1,37.0,4.049,0.0,0.0],["cattail_reeds",-218.7,-474.8,-22.9,0.0,3.139,0.0,0.0],["cattail_reeds",14.8,-620.9,-24.4,0.0,3.139,0.0,0.0],["cattail_reeds",-27.3,-579.4,-21.3,48.0,3.599,0.0,0.0],["cattail_reeds",-922.4,-56.5,-31.1,37.0,4.049,0.0,0.0],["cattail_reeds",-132.4,-614.8,-22.3,48.0,3.599,0.0,0.0],["cattail_reeds",-128.3,-638.5,-7.3,55.0,2.159,0.0,0.0],["monolith_rock1",-371.7,327.1,-77.4,127.0,6.51,344.0,343.0],["monolith_rock1",-715.8,18.3,-23.7,182.0,4.16,332.0,2.0],["pinetree_brown_xr",307.1,-808.3,-0.5,143.0,0.887,0.0,0.0],["pinetree_old",586.3,-490.5,-22.7,57.0,0.308,359.0,354.0],["pinetree_old",-78.8,722.3,-24.5,84.0,0.338,359.0,354.0],["Rockambientwaterfallsound",-693.0,-2.5,3.1,106.0,1.339,0.0,0.0]]};
+const FLOOR_LIFT=2;   // world units the flat tunnel floor sits above the ground. Level with it z-fights with the grass; under it the game shows a see-through gap at the rim
 async function exportEditorMap(){
   if(!map||!finalMask) throw new Error('Load a map or start a blank layout first');
   const W=editorSize();
@@ -4527,51 +4699,41 @@ async function exportEditorMap(){
   // Caves use the editor's carve system: each tunnel is a capsule (two end points and a radius) cut through the
   // terrain. Its ends reach past the wall into open ground, so every tunnel has an entrance and an exit.
   const carves=[], ends={}; for(const ic of icons) if(ic.link&&ic.t==='cave'&&iconVisible(ic)) (ends[ic.link]=ends[ic.link]||[]).push(ic);
-  const cr=clamp(Math.round(+S.caveRad||140),85,170);                             // kept between 80 and 175
+  const cr=clamp(Math.round(+S.caveRad||170),85,170);                             // kept between 80 and 175
   const wx=x=>x/R*W*100, wy=y=>(R-y)/R*W*100;
   const gz=p=>{ const gx=clamp(p[0]/100,0,W-1), gy=clamp(W-1-p[1]/100,0,W-1), x0=Math.floor(gx), y0=Math.floor(gy), x1=Math.min(W-1,x0+1), y1=Math.min(W-1,y0+1), fx=gx-x0, fy=gy-y0;
     return (TH[y0*W+x0]*(1-fx)+TH[y0*W+x1]*fx)*(1-fy)+(TH[y1*W+x0]*(1-fx)+TH[y1*W+x1]*fx)*fy; };
   const tunnels=[];
+  // cave rooms: a ball cut out under the wall with a flat floor at ground level (like the caves in eden2_caves); a
+  // tunnel that ends inside one opens into it, and they share a group number so the game treats them as one cave
+  const rooms=icons.filter(ic=>ic.t==='cave'&&ic.room&&iconVisible(ic)).map((ic,k)=>{ const r=clamp(Math.round(+ic.tr||300),100,600), f=clamp(Math.round(ic.tf!=null?+ic.tf:30),0,r-20);
+    return {x:wx(ic.x),y:wy(ic.y),r,f,g:k+1,w:Math.sqrt(r*r-f*f)}; });
+  const roomAt=q=>rooms.find(m=>Math.hypot(q[0]-m.x,q[1]-m.y)<m.w-20);
+  let nextGroup=rooms.length+1;
   for(const pr of Object.values(ends)){ if(pr.length!==2) continue;
-    const r=clamp(Math.round(+pr[0].tr||+pr[1].tr||cr),80,175);                     // this tunnel's own size, if you set one
-    let [a,b]=pr.map(ic=>[wx(ic.x),wy(ic.y)]); const L=Math.hypot(b[0]-a[0],b[1]-a[1]); if(L<r*2) continue;
-    const ux=(b[0]-a[0])/L, uy=(b[1]-a[1])/L, ext=r*.6;                              // poke each end a little further out into the open
+    const r=clamp(Math.round(+pr[0].tr||+pr[1].tr||cr),40,450);                     // this tunnel's own size, if you set one
+    // a flat floor (the game's floor option) unless it was loaded round: the floor sits at ground level, so the
+    // tunnel's centre line is that far up. It's wide and level, so siege weapons get through.
+    const tfv=pr[0].tf!=null?+pr[0].tf:pr[1].tf!=null?+pr[1].tf:Math.round(r*8/17), F=clamp(Math.round(tfv),0,r-20);   // 80 under the centre line for the standard 170 radius (as tuned on aislop)
+    // the route: straight from cave to cave, or along the bends of a drawn tunnel
+    const P=tunPath(pr).map(q=>[wx(q[0]),wy(q[1])]); let a=P[0], b=P[P.length-1];
+    { let tot=0; for(let k=1;k<P.length;k++) tot+=Math.hypot(P[k][0]-P[k-1][0],P[k][1]-P[k-1][1]); if(tot<r*2) continue; }
+    const dir=(p,q)=>{ const l=Math.hypot(q[0]-p[0],q[1]-p[1])||1; return [(q[0]-p[0])/l,(q[1]-p[1])/l]; };
+    const [ux,uy]=dir(P[0],P[1]), [vx2,vy2]=dir(P[P.length-2],P[P.length-1]), ext=r*.6;                              // poke each end a little further out into the open
     // each end must come out on open ground: poke it a little further out if that is open, otherwise keep it
     // where the cave icon is, or slide it along the tunnel until it is
     const clear=(q,sx,sy)=>{ if(gz(q)>1) return false; const th=Math.atan2(sy,sx);                 // the round end of the carve, and its sides, must be in open ground
       for(let a2=-1.75;a2<=1.75;a2+=.35){ const dx=Math.cos(th+a2), dy=Math.sin(th+a2); if(gz([q[0]+dx*(r+60),q[1]+dy*(r+60)])>1||gz([q[0]+dx*r*.55,q[1]+dy*r*.55])>1) return false; } return true; };
     const endOn=(p,sx,sy)=>{ for(let d=0;d<=500;d+=20){ const q=[p[0]+sx*(ext+d),p[1]+sy*(ext+d)]; if(clear(q,sx,sy)) return q; }
       for(let d=20;d<=200;d+=20){ const q=[p[0]-sx*d,p[1]-sy*d]; if(clear(q,sx,sy)) return q; } return null; };
-    a=endOn(a,-ux,-uy); b=endOn(b,ux,uy); if(!a||!b) continue;
-    tunnels.push({a,b,ux,uy,zc:r,r}); }                                                // tunnel floor exactly at ground level: no dip at the mouth                                               // ground level: tunnel floor just below the ground
-  if(false){   // (underground tunnels with dug-in pits: switched off, entrances stay level with the ground)
-    // underground: tunnels run below the terrain (under walls and paths alike) and each end gets a ramp dug down
-    // into the ground, so you walk down into a pit and the tunnel mouth opens in its side. A ramp never digs
-    // over another tunnel, so tunnels can pass under paths and pits without breaking through.
-    const segD=(X,Y,t)=>{ const dx=t.b[0]-t.a[0], dy=t.b[1]-t.a[1], L2=dx*dx+dy*dy||1, u=clamp(((X-t.a[0])*dx+(Y-t.a[1])*dy)/L2,0,1); return Math.hypot(X-t.a[0]-dx*u,Y-t.a[1]-dy*u); };
-    const bottom=-(2*cr+120), pit=bottom-30, flat=cr*.9, Lr=flat+Math.abs(pit)/.6, half=cr+70;
-    const tileOK=(tx,ty)=>{ const X=(tx+.5)*100, Y=(W-ty-.5)*100; return TH[ty*W+tx]<=1; };
-    for(const T of tunnels){ const dig=new Map(); let ok=true;
-      for(const [E,ox,oy] of [[T.a,-T.ux,-T.uy],[T.b,T.ux,T.uy]]){
-        // pick a ramp direction that climbs out onto open ground: straight out if possible, else turned up to 90°
-        let best=null;
-        for(const turn of [0,25,-25,50,-50,75,-75,100,-100]){ const c=Math.cos(turn*Math.PI/180), s0=Math.sin(turn*Math.PI/180), dx=ox*c-oy*s0, dy=ox*s0+oy*c;
-          let good=0,n=0; for(let d=flat;d<=Lr+100;d+=50){ n++; const X=E[0]+dx*d, Y=E[1]+dy*d, tx=Math.floor(X/100), ty=Math.floor(W-Y/100);
-            if(tx<1||ty<1||tx>=W-1||ty>=W-1) continue; if(tileOK(tx,ty)&&!tunnels.some(o=>o!==T&&segD(X,Y,o)<cr+120)) good++; }
-          if(good/n>.85){ best=[dx,dy]; break; } }
-        if(!best){ ok=false; break; }
-        const [dx,dy]=best, rPit=cr+90;
-        for(let ty=0;ty<W;ty++) for(let tx=0;tx<W;tx++){ const X=(tx+.5)*100, Y=(W-ty-.5)*100, vx=X-E[0], vy=Y-E[1];
-          if(!tileOK(tx,ty)||tunnels.some(o=>o!==T&&segD(X,Y,o)<cr+120)) continue;
-          const dd=Math.hypot(vx,vy), sOut=vx*dx+vy*dy, w=Math.abs(vx*dy-vy*dx);
-          let h=0; if(dd<=rPit) h=pit;                                                          // the pit the tunnel mouth opens into
-          else if(dd<=rPit+80) h=pit*(1-(dd-rPit)/80);
-          if(sOut>0&&sOut<=Lr&&w<=half){ const e=w>half-60?(half-w)/60:1, r=sOut<=flat?pit:pit*(1-(sOut-flat)/(Lr-flat)); h=Math.min(h,r*Math.max(0,e)); }   // the ramp up
-          if(h<0){ const i=ty*W+tx; dig.set(i,Math.min(dig.get(i)??0,h)); } } }
-      const pitAt=E=>{ const tx=clamp(Math.floor(E[0]/100),0,W-1), ty=clamp(Math.floor(W-E[1]/100),0,W-1); return (dig.get(ty*W+tx)??0)<=pit*.9; };
-      if(ok&&!(pitAt(T.a)&&pitAt(T.b))) ok=false;                                                  // both ends must open into a pit
-      if(ok){ for(const [i,h] of dig) TH[i]=Math.min(TH[i],h); T.zc=-(cr+120); } } }              // else it stays a ground-level tunnel
-  for(const T of tunnels) carves.push(`carve capsule ${T.a[0].toFixed(3)} ${T.a[1].toFixed(3)} ${T.zc.toFixed(3)} ${T.b[0].toFixed(3)} ${T.b[1].toFixed(3)} ${T.zc.toFixed(3)} ${T.r.toFixed(3)}`);
+    const ra=roomAt(a), rb=roomAt(b);                                                 // an end inside a cave room stays there
+    a=ra?a:endOn(a,-ux,-uy); b=rb?b:endOn(b,vx2,vy2); if(!a||!b) continue;
+    P[0]=a; P[P.length-1]=b; const g=(ra||rb||{}).g||nextGroup++;
+    // a bent tunnel is a chain of pieces; where two pieces of exactly the same size meet, their walls lie on top of each other
+    // round the joint and the game draws them full of holes. So every other piece is 3 wider (same floor), which can't be seen.
+    for(let k=1;k<P.length;k++){ const [sx,sy]=dir(P[k-1],P[k]), rk=r+(k%2?0:3); tunnels.push({a:P[k-1],b:P[k],ux:sx,uy:sy,zc:F>0?F+FLOOR_LIFT:rk,r:rk,f:F,g}); } }   // floor a hair above the ground (see FLOOR_LIFT)
+  for(const m of rooms) tunnels.push({a:[m.x,m.y],b:[m.x,m.y],ux:1,uy:0,zc:m.f>0?m.f+FLOOR_LIFT:m.r,r:m.r,f:m.f,g:m.g,room:true});               // ground level: tunnel floor just below the ground
+  for(const T of tunnels) carves.push(`carve capsule ${T.a[0].toFixed(3)} ${T.a[1].toFixed(3)} ${T.zc.toFixed(3)} ${T.b[0].toFixed(3)} ${T.b[1].toFixed(3)} ${T.zc.toFixed(3)} ${T.r.toFixed(3)}${T.f>0?` floor ${T.f.toFixed(3)}`:''}${T.g?` group ${T.g}`:''}`);
   for(let y=0;y<W;y++) for(let x=0;x<W;x++) dv.setFloat32(8+(y*W+x)*4,TH[(W-1-y)*W+x]/1000,true);   // file rows run south→north
   const groundZ=(x,y)=>{ const gx=clamp(x/cellPx,0,W-1), gy=clamp(y/cellPx-1,0,W-1), x0=Math.floor(gx), y0=Math.floor(gy), x1=Math.min(W-1,x0+1), y1=Math.min(W-1,y0+1), fx=gx-x0, fy=gy-y0;
     return (TH[y0*W+x0]*(1-fx)+TH[y0*W+x1]*fx)*(1-fy)+(TH[y1*W+x0]*(1-fx)+TH[y1*W+x1]*fx)*fy; };
@@ -4602,7 +4764,7 @@ async function exportEditorMap(){
   // A waterfall set-piece (one style per map, mossy or pink, from WF_SET): the rapids pool at the foot
   // of the cliff, rocks framing the fall, reeds and trees round the water. Rocks never go out into the playable
   // ground, and nothing lands on a base, a mine or a tunnel.
-  const wfSet=WF_SET[seedNum(name+'|falls')%3===0?'pink':'mossy'], wfPts=[];
+  const wfPts=[];
   const keepW=[...BASES.map(b=>[wx(b.x),wy(b.y)]),...icons.filter(ic=>iconVisible(ic)&&(o=>o&&needsGround(o[0]))(objFor(ic))).map(ic=>[wx(ic.x),wy(ic.y)])];
   const tunD=(X,Y)=>Math.min(1e9,...tunnels.map(t=>{ const dx=t.b[0]-t.a[0], dy=t.b[1]-t.a[1], L2=dx*dx+dy*dy||1, u=clamp(((X-t.a[0])*dx+(Y-t.a[1])*dy)/L2,0,1); return Math.hypot(X-t.a[0]-dx*u,Y-t.a[1]-dy*u)-t.r; }));
   // room for a waterfall set-piece (see fallSet); every fall on a map uses the smallest size any of them needs
@@ -4666,7 +4828,8 @@ async function exportEditorMap(){
       // the falling water sits a little higher so it pours out from between the rocks, and the rocks are a touch
       // bigger so they overlap and their outlines merge instead of showing seams
       const lift=/^(waterfall|waterfallsplitstream)$/.test(nm)?58*K:nm==='pillar_rock1'&&+t1===19?-54*K:0, grow=/rock|monolith|pillar/i.test(nm)?1.12:1;
-      let zz=gz([PX,PY])+dz*(nm==='waterfallrapids'?1:hk*K)+lift;
+      // the pool is a flat sheet of water: it lies just a hair above the ground so it can't be seen to stand up off it
+      let zz=nm==='waterfallrapids'?gz([PX,PY])+.5:gz([PX,PY])+dz*hk*K+lift;
       if(/rock|monolith|pillar/i.test(nm)){ const rr=Math.max(30,sc*K*grow*22); let mn=1e9; for(let a=0;a<6.283;a+=.524) mn=Math.min(mn,gz([PX+Math.cos(a)*rr,PY+Math.sin(a)*rr]));
         zz=Math.min(zz,mn-6*K); rockZ[dx+','+dy]=zz; }                                             // its foot is under the ground all round, so nobody can see under it
       // the water pours from the top of the rock it belongs to, at the height hand-tuned on XR_AISLOP
@@ -4731,9 +4894,10 @@ async function exportEditorMap(){
   if(S.navPts!==false){ const rngN=makeRng(seedNum(name+'|nav')), cand=[], got=[];
     const objW=lines.filter(l=>/^create(Object|Reference) /.test(l)).map(l=>{ const p=l.split(' '); return [+p[2],+p[3]]; });
     const poolW=lines.filter(l=>/^createObject waterfallrapids /.test(l)).map(l=>{ const p=l.split(' '); return [+p[2],+p[3]]; });
-    for(const T of tunnels){ const Lt=Math.hypot(T.b[0]-T.a[0],T.b[1]-T.a[1]), m=Math.max(1,Math.floor(Lt/250));   // a line of points along each tunnel floor
+    for(const T of tunnels){ if(T.room){ got.push([T.a[0],T.a[1]]); lines.push(`createReference navFloodFillPoint ${T.a[0].toFixed(1)} ${T.a[1].toFixed(1)} ${(T.f>0?T.zc-T.f:T.zc-T.r).toFixed(1)} 158.0 1.000 0.0 0.0`); continue; }   // one in the middle of each cave room
+      const Lt=Math.hypot(T.b[0]-T.a[0],T.b[1]-T.a[1]), m=Math.max(1,Math.floor(Lt/250));   // a line of points along each tunnel floor
       for(let q=1;q<m;q++){ const X=T.a[0]+(T.b[0]-T.a[0])*q/m, Y=T.a[1]+(T.b[1]-T.a[1])*q/m; if(gz([X,Y])<=1) continue;
-        got.push([X,Y]); lines.push(`createReference navFloodFillPoint ${X.toFixed(1)} ${Y.toFixed(1)} ${(T.zc-T.r).toFixed(1)} 158.0 1.000 0.0 0.0`); } }
+        got.push([X,Y]); lines.push(`createReference navFloodFillPoint ${X.toFixed(1)} ${Y.toFixed(1)} ${(T.f>0?T.zc-T.f:T.zc-T.r).toFixed(1)} 158.0 1.000 0.0 0.0`); } }
     for(let X=100;X<W*100-100;X+=50) for(let Y=100;Y<W*100-100;Y+=50) cand.push([X,Y]);
     for(let i=cand.length-1;i>0;i--){ const j=Math.floor(rngN()*(i+1)); [cand[i],cand[j]]=[cand[j],cand[i]]; }
     const open=(X,Y)=>{ const g=gz([X,Y]); return g<=1&&g>=-1; };
@@ -4815,9 +4979,11 @@ async function exportEditorMap(){
       lines.splice(i,1); i--; out++; } }
   // no tree or bush ever stands part-way up a wall: one on a slope moves to the nearest flat spot (floor or wall top), or is left out
   // the waterfall set-piece keeps its own space: other trees, bushes and loose rocks are taken out from among its rocks and pool
-  if(WF_SETS.length){ const VG=/tree|pine|palm|bush|birch|oak|redwood|cedar|fir_|spruce|willow|fern|shrub|sapling|rock|boulder|stone|monolith|pillar|log|stump/i; let k=0;
+  // and nothing stands in a tunnel or its mouth
+  const inTun=(X,Y)=>tunnels.some(t=>{ const dx=t.b[0]-t.a[0], dy=t.b[1]-t.a[1], L2=dx*dx+dy*dy||1, u=clamp(((X-t.a[0])*dx+(Y-t.a[1])*dy)/L2,0,1); return Math.hypot(X-t.a[0]-dx*u,Y-t.a[1]-dy*u)<t.r+90; });
+  if(WF_SETS.length||tunnels.length){ const VG=/tree|pine|palm|bush|birch|oak|redwood|cedar|fir_|spruce|willow|fern|shrub|sapling|rock|boulder|stone|monolith|pillar|log|stump/i; let k=0;
     for(let i=0;i<lines.length;i++){ const l=lines[i]; if(!WF_LINES.has(i)&&/^create(Object|Reference) /.test(l)){ const p=l.split(' ');
-        if(VG.test(p[1])&&!/mine|sound/i.test(p[1])&&WF_SETS.some(([a,b,r])=>Math.hypot(+p[2]-a,+p[3]-b)<r)) continue; }
+        if(VG.test(p[1])&&!/mine|sound/i.test(p[1])&&(WF_SETS.some(([a,b,r])=>Math.hypot(+p[2]-a,+p[3]-b)<r)||inTun(+p[2],+p[3]))) continue; }
       lines[k++]=l; }
     lines.length=k; WF_LINES.clear(); }
   { const VEG=/tree|pine|palm|bush|birch|oak|redwood|cedar|fir_|spruce|willow|fern|shrub|sapling/i, WS=W*100, toPx=(X,Y)=>[X/WS*R,R-Y/WS*R];
@@ -4898,7 +5064,7 @@ function syncPlan(){
     if(Math.hypot(x-o.x,y-o.y)>2||(Math.abs(rot-r0)>.5&&Math.abs(Math.abs(rot-r0)-360)>.5)||sc!=null&&Math.abs(sc-(o.sc||1))>.005||zoff!=null) moved.push({oi,x,y,rot,sc,zoff}); });
   for(const ic of icons){ if(ic.oi!=null&&ic.src==='map') continue; if(ic.del3||ic.mmOnly||SYNC_SKIP.test(ic.t)||ic.link) continue;
     const o=ic.t==='base'?['command_center',.75]:objFor(ic); if(!o||!o[0]||/^(cave|waterfall)$/.test(o[0])) continue;
-    const E=phE(ic); added.push({n:String(o[0]).toLowerCase().replace(/[^a-z0-9_]/g,''),x:E.x/R*ww,y:(R-E.y)/R*hh,rot:E.rot||0,sc:ic.wsc!=null?ic.wsc:o[1]||1,zoff:ic.zoff||0}); }
+    const E=phE(ic); added.push({n:(n=>n==='navfloodfillpoint'?'navFloodFillPoint':n)(String(o[0]).toLowerCase().replace(/[^a-z0-9_]/g,'')),x:E.x/R*ww,y:(R-E.y)/R*hh,rot:E.rot||0,sc:ic.wsc!=null?ic.wsc:o[1]||1,zoff:ic.zoff||0}); }
   // terrain: height points whose cell you painted to the opposite of what the map has
   const W=map.W, H=map.H, cell=R/W, base=getBaseMask(), ter=[];
   for(let j=0;j<H;j++) for(let i=0;i<W;i++){ const cx=i*cell, cy=R-j*cell; let up=0,dn=0,n=0;
@@ -4918,6 +5084,26 @@ $('#syncMap').onclick=()=>{ if(!syncable()) return toast('Upload a .s2z map firs
 $('#syncNo').onclick=()=>$('#syncModal').classList.remove('open');
 $('#syncModal').addEventListener('click',e=>{ if(e.target.id==='syncModal') $('#syncModal').classList.remove('open'); else e.stopPropagation(); });
 $('#syncYes').onclick=()=>{ $('#syncModal').classList.remove('open'); syncWrite(window._syncPlan,$('#syncTer').checked).catch(e=>toast(e.message)); };
+// Write a changed map back over the .s2z it was opened from when the browser lets us (Chrome and Edge, opened from your own
+// computer or the website, not inside another page). Otherwise ask where to save it once, then keep writing there; failing all that, download it.
+async function saveToAccount(name,bytes){ try{ if(!window.claude||typeof window.claude.use!=='function') return false;
+    if(bytes instanceof Blob) bytes=new Uint8Array(await bytes.arrayBuffer()); else if(!(bytes instanceof Uint8Array)) bytes=new Uint8Array(bytes); if(!bytes.length) return false;
+    const db=await Promise.race([window.claude.use('db'),new Promise(r=>setTimeout(()=>r(null),6000))]); if(!db) return false;
+    const id=String(name).toLowerCase().replace(/[^a-z0-9_]+/g,'_'), s64=b64(bytes), CH=150000, n=Math.ceil(s64.length/CH), col=db.collection('mapsaves');
+    for(let i=0;i<n;i++) await col.doc(id+'_'+i).set({part:i,parts:n,data:s64.slice(i*CH,(i+1)*CH)});
+    await col.doc(id).set({name:String(name).toLowerCase(),parts:n,bytes:bytes.length,t:Date.now()}); return true; }catch(e){ console.warn('account save',e); return false; } }
+async function saveMapBack(name,bytes){
+  name=String(name).toLowerCase(); const blob=new Blob([bytes]);
+  if(!canPickFiles()&&window.claude){ toast('Saving '+name+'\u2026'); const ok=await saveToAccount(name,bytes);
+    try{ const z=await zipStore([[name,new Uint8Array(await blob.arrayBuffer())]]); await Promise.race([saveFile(name.replace(/\.s2z$/,'.zip'),z),new Promise(r=>setTimeout(r,15000))]); }catch(e){}   // a download too where the window allows one: Claude only lets a page download a .zip, so the map goes inside one
+    return ok?`Saved ${name} with your account (ask Claude to install it)`:`Couldn't keep ${name} with your account: use the .zip download (the map is inside it)`; }
+  const put=async h=>{ if(h.queryPermission&&await h.queryPermission({mode:'readwrite'})!=='granted'&&await h.requestPermission({mode:'readwrite'})!=='granted') throw new Error('no permission');
+    const w=await h.createWritable(); await w.write(blob); await w.close(); };
+  if(map.fileHandle&&map.fileHandle.createWritable){ try{ await put(map.fileHandle); return 'Saved over '+map.fileHandle.name; }catch(e){ if(e&&e.name==='AbortError') return null; } }
+  if(canPickFiles()&&window.showSaveFilePicker){ try{ const h=await window.showSaveFilePicker({suggestedName:name,types:[{description:'Savage map',accept:{'application/zip':['.s2z']}}]});
+      await put(h); map.fileHandle=h; return 'Saved '+h.name+' (later saves go straight into it)'; }catch(e){ if(e&&e.name==='AbortError') return null; } }
+  await saveFile(name,blob); return 'Downloaded '+name;
+}
 async function syncWrite(P,withTer,opt){
   const z=await readZip(map.src.buffer.slice(map.src.byteOffset,map.src.byteOffset+map.src.byteLength)), files=[];
   for(const n of z.names) if(!n.endsWith('/')) files.push([n,await z.read(n)]);
@@ -4966,8 +5152,8 @@ async function syncWrite(P,withTer,opt){
   for(const f of files) if(f[0].toLowerCase().endsWith('.objpos')) f[1]=objTxt;          // the -hd copy too
   for(const f of files) if(/^world\//i.test(f[0])) f[0]=f[0].toLowerCase();   // the folders and files inside the map too
   const zipB=await zipStore(files); if(opt&&opt.bytes) return zipB;
-  await saveFile(map.srcName.replace(/\.zip$/i,'.s2z'),zipB);
-  toast(`Map updated: ${P.moved.length} moved, ${P.added.length} added, ${P.removed.length} removed${nT?`, ${nT} height points changed`:''}${navGone?` (${navGone} nav points inside new walls dropped)`:''}${P.flatKept?`. ${P.flatKept} painted wall points left flat under mines, flags or bases`:''}`);
+  const where=await saveMapBack(map.srcName.replace(/\.zip$/i,'.s2z'),zipB); if(!where) return;
+  toast(`${where}. Map updated: ${P.moved.length} moved, ${P.added.length} added, ${P.removed.length} removed${nT?`, ${nT} height points changed`:''}${navGone?` (${navGone} nav points inside new walls dropped)`:''}${P.flatKept?`. ${P.flatKept} painted wall points left flat under mines, flags or bases`:''}`);
 }
 
 
@@ -5196,15 +5382,25 @@ $('#phClose').onclick=closePhoto;
 $('#ownPicBtn').onclick=()=>{ if(!map||!map.ownPic) return; if(map.picture){ map._pic=map.picture; map.picture=null; } else { map.picture=map._pic||null; } baseKey=null; updateOwnPicBtn(); buildCatChecks(); render(); drawUI(); updateStatus(); toast(map.picture?'Showing the map\'s own minimap':'Drawing a new minimap from the map'); };
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ if(popSpin) popSpin.kick(); if(pbSpin) pbSpin.kick(); } });
 $('#photoSaveBtn').onclick=async()=>{ if(!photoAllowed()) return;
-  if(!photoSource()){ toast('Making your map\u2026 once it has downloaded, 3D shows it in full detail'); try{ await exportEditorMap(); updatePhotoBtn(); }catch(e){ toast(e.message); } return; }
+  if(!photoSource()){ if(noMapFile()) return;
+    toast('Making your map\u2026 once it has downloaded, 3D shows it in full detail'); try{ await exportEditorMap(); updatePhotoBtn(); }catch(e){ toast(e.message); } return; }
   if(syncable()){ const P=syncPlan(); if(P.moved.length||P.removed.length||P.added.length){ if(!S.syncOn){ const cb=document.querySelector('input[data-k="syncOn"]'); if(cb){ cb.checked=true; cb.dispatchEvent(new Event('input',{bubbles:true})); cb.dispatchEvent(new Event('change',{bubbles:true})); } S.syncOn=true; } $('#syncMap').click(); return; } }
   const bytes=photoSource(); await saveFile(String((map.srcName||map.name||'map')).replace(/\.zip$/i,'.s2z').replace(/(\.s2z)?$/i,'.s2z').toLowerCase(),new Blob([bytes])); };
-$('#phTipBtn').onclick=()=>{ closePhoto(); toast('Making the playable map… open photo mode again once it has downloaded for the detailed view'); exportEditorMap().catch(e=>toast(e.message)); };
+// a map opened from a project (or the minimap of an uploaded map) has no .s2z to write into: say so, rather than quietly building a new map_remade from the minimap
+function noMapFile(){ if(photoSource()||!(map&&!map.blank&&!map.sample&&!map.fromImage&&(map.fromFile||map.objs&&map.objs.length))) return false;
+  toast(`${map.name} was opened without its .s2z, so there's no map file to save into. Upload ${String(map.fromFile||map.name+'.s2z').toLowerCase()} (with your project, if you have one) and save again. Download playable map under Export builds a new map from the minimap instead.`); return true; }
+$('#phTipBtn').onclick=()=>{ if(noMapFile()) return; closePhoto(); toast('Making the playable map… open photo mode again once it has downloaded for the detailed view'); exportEditorMap().catch(e=>toast(e.message)); };
 function phToggleFog(){ if(!PH.real||!PR.R||!PR.R.env) return; const e=PR.R.env; if(PR.fog0){ e.fogNear=PR.fog0[0]; e.fogFar=PR.fog0[1]; PR.fog0=null; } else { PR.fog0=[e.fogNear,e.fogFar]; e.fogNear=60000; e.fogFar=90000; } $('#phFog').textContent='Fog: '+(PR.fog0?'off':'on'); phRender(); }
 $('#phFog').onclick=phToggleFog;
 function phToggleOcc(){ if(!PH.real||!PR.d) return; PR.occOn=!PR.occOn; $('#phOcc').textContent='Occluders: '+(PR.occOn?'on':'off'); $('#phOcc').classList.toggle('hl',!!PR.occOn);
   const n=(PR.d._occ||[]).length; if(PR.occOn) toast(n?`${n} occluder${n===1?'':'s'} shown in pink (they're invisible in the game)`:'This map has no occluders'); phDrawSel(); }
 $('#phOcc').onclick=phToggleOcc;
+async function phToggleNav(){ if(!PH.real||!PR.d) return; PR.navOn=!PR.navOn; $('#phNav').textContent='Nav points: '+(PR.navOn?'on':'off'); $('#phNav').classList.toggle('hl',!!PR.navOn);
+  $('#phNavAdd').style.display=PR.navOn?'':'none'; if(!PR.navOn&&PR.sel&&PR.sel.n==='navfloodfillpoint'){ PR.sel=null; phSelNote(); }
+  await phRebuild(true); const n=PR.list.filter(it=>it.n==='navfloodfillpoint').length;
+  if(PR.navOn) toast(n?`${n} nav point${n===1?'':'s'} shown as flags (invisible in the game): click one to move or delete it, or + Nav point to add one`:'This map has no nav points yet: + Nav point adds one'); phRender(); }
+$('#phNavAdd').onclick=()=>phAddProp('navFloodFillPoint');
+$('#phNav').onclick=phToggleNav;
 // undo / redo inside 3D: only edits, never a whole map load
 function phHist(){ const u=document.getElementById('phUndo'), r=document.getElementById('phRedo'); if(!u) return;
   const top=undoStack[undoStack.length-1], rt=redoStack[redoStack.length-1]; u.disabled=!top||top.kind==='map'; r.disabled=!rt||rt.kind==='map'; }
@@ -5268,6 +5464,7 @@ window.addEventListener('resize',()=>{ if(PH.on&&PH.fit){ PH.fit(); if(PH.real) 
     if(phEditKey(e)){ e.stopImmediatePropagation(); e.preventDefault(); return; }
     if(PH.real&&e.code===KEYS3.fog&&!e.repeat) phToggleFog();
     if(PH.real&&e.code===KEYS3.occ&&!e.repeat) phToggleOcc();
+    if(PH.real&&e.code===KEYS3.nav&&!e.repeat) phToggleNav();
     if(PH.real&&e.code===KEYS3.mini&&!e.repeat) phMiniOpen(!$('#phMini').classList.contains('on'));
     if(PH.real&&e.code===KEYS3.walk&&!e.repeat&&PR.R){ PR.walk=!PR.walk; phFly(0,0,0); toast(PR.walk?'Standing on the ground (G to fly again)':'Flying'); }
     if(phMoveKey(e.code)||/^Shift/.test(e.code)){ keys.add(e.code); if(!kraf) kraf=requestAnimationFrame(tick); } e.stopImmediatePropagation(); if(e.code!=='F5'&&e.code!=='F12') e.preventDefault(); },true);
@@ -5332,7 +5529,27 @@ $('#autoClear').onclick=async()=>{ try{ await idbDo('readwrite',st=>st.clear());
 $('#reopenChk').checked=PREFS.reopen!==false;
 $('#reopenChk').onchange=e=>{ PREFS.reopen=e.target.checked; savePrefs(); };
 // On launch: reopen the last project unless turned off
-(async()=>{ if(PREFS.reopen===false) return; const all=await autoGetAll(); if(all[0]) openAutosave(all[0],true); })();
+(async()=>{ const all=await autoGetAll(); if(all[0]) pushEditsToAccount(all[0]); if(PREFS.reopen===false) return; if(all[0]) openAutosave(all[0],true); })();
+// Inside Claude, keep the object changes of your latest autosave with your account too, so Claude can read them and finish a map for you
+async function pushEditsToAccount(rec){ try{ if(!window.claude||typeof window.claude.use!=='function') return;
+    const db=await Promise.race([window.claude.use('db'),new Promise(r=>setTimeout(()=>r(null),6000))]); if(!db) return;
+    const p=JSON.parse(rec.json); if(!p||!p.map||!Array.isArray(p.map.objs)||!p.map.objs.length) return;
+    const ww=p.map.W*100, hh=p.map.H*100, objs=p.map.objs, f=v=>(+v).toFixed(3), lines=[];
+    const nrm=a=>((a||0)%360+360)%360;
+    for(const ic of (p.icons||[])){ if(!ic) continue;
+      const E={x:ic.wx!=null?ic.wx:ic.x, y:ic.wy!=null?ic.wy:ic.y, rot:ic.wrot!=null?ic.wrot:(ic.rot||0)}, x=E.x/R*ww, y=(R-E.y)/R*hh;
+      if(ic.src==='map'){ if(ic.oi==null||!objs[ic.oi]) continue; const o=objs[ic.oi];
+        if(ic.del3){ lines.push(['del',ic.oi,o.n,f(o.x),f(o.y)].join(' ')); continue; }
+        const dr=Math.abs(nrm(E.rot)-nrm(o.rot)), sc=ic.wsc!=null?ic.wsc:null;
+        if(Math.hypot(x-o.x,y-o.y)>2||(dr>.5&&Math.abs(dr-360)>.5)||sc!=null&&Math.abs(sc-(o.sc||1))>.005||ic.zoff!=null)
+          lines.push(['move',ic.oi,o.n,f(o.x),f(o.y),f(o.z||0),f(o.rot||0),f(o.sc||1),'->',f(x),f(y),f(nrm(E.rot)),f(sc!=null?sc:(o.sc||1)),f(ic.zoff||0)].join(' '));
+        continue; }
+      if(ic.del3||ic.mmOnly||ic.link||(typeof SYNC_SKIP!=='undefined'&&SYNC_SKIP.test(ic.t))) continue;
+      let n=ic.t==='base'?'command_center':ic.t==='prop'?ic.n:null; if(!n&&typeof objFor==='function'){ const ob=objFor(ic); n=ob&&ob[0]; }
+      if(!n||/^(cave|waterfall)$/.test(n)) continue;
+      lines.push(['add',String(n).replace(/\s+/g,''),f(x),f(y),f(nrm(E.rot)),f(ic.wsc!=null?ic.wsc:(ic.sc||1)),f(ic.zoff||0)].join(' ')); }
+    await db.collection('mapsaves').doc('edits').set({name:p.map.name,fromFile:p.map.fromFile||null,W:p.map.W,objCount:objs.length,t:rec.t,lines:lines.join('\n')});
+  }catch(e){ console.warn('edits to account',e); } }
 
 /* ---------------- Reset all (with a warning first) ---------------- */
 async function resetAll(){
