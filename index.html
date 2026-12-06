@@ -70,6 +70,8 @@ header p{margin:0;color:var(--mute);font-size:13px}
 .appfoot{display:flex;justify-content:center;padding:4px 24px 36px}
 .btn.resetfront{display:inline-flex;align-items:center;gap:6px;border-color:var(--danger);color:#ff8a78}.btn.resetfront svg{width:15px;height:15px}.btn.resetfront:hover{background:var(--danger);color:#fff}
 .tools .toolbreak{flex-basis:100%;height:0}
+#tools{row-gap:8px;column-gap:5px}#tools .tool{padding:6px 7px;gap:5px}#tools .tool.ib{padding:6px 8px}
+#sub-brush{gap:10px}#sub-brush .brush-hint{flex-basis:100%;margin:0;font-size:12px}
 .tools .sep{width:1px;height:24px;background:var(--line);margin:0 2px}
 .subtools{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap;color:var(--mute);font-size:13px;min-height:32px}
 .status{margin-top:10px;color:var(--mute);font-size:12.5px;min-height:18px}
@@ -279,7 +281,7 @@ a.proj:hover{background:var(--panel2)}
 #phTipsX{background:none;border:0;color:var(--mute);font-size:17px;line-height:1;cursor:pointer;padding:0 4px}#phTipsX:hover{color:var(--text)}
 #syncModal{z-index:70!important}
 #appLogo{cursor:pointer}#appLogo:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
-#upList{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:8px 0 2px;font-size:12px;color:var(--mute)}
+#upList{display:flex;flex-direction:column;gap:3px;margin:8px 0 12px;padding:7px 10px;border:1px solid rgba(255,255,255,.1);border-radius:9px;background:rgba(255,255,255,.03);font-size:12.5px;color:var(--mute)}#upList .uph{display:flex;align-items:center;margin-bottom:2px}#upList .upr{display:flex;align-items:baseline;gap:8px;min-width:0}#upList .upr.in{padding-left:14px}#upList .upr.in b{width:104px}#upList .upr b{flex:none;width:118px;font-weight:600;color:var(--mute)}#upList .upr .upn{color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}#upList .upr i{font-style:normal;font-size:11px;color:var(--mute);white-space:nowrap}#upList .upr.bad .upn{text-decoration:line-through;opacity:.65}
 #upList[hidden]{display:none}
 #upList .uph{font-weight:600;color:var(--text)}
 #upList .upf{display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -291,8 +293,37 @@ a.proj:hover{background:var(--panel2)}
 #phMM.on,#phMiniBtn.on{border-color:var(--accent);color:var(--accent2)}
 #phMini{display:none;position:absolute;right:12px;bottom:14px;z-index:3;padding:5px;background:rgba(20,16,12,.85);border:1px solid rgba(255,255,255,.12);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 #phMini.on{display:block}
+#chkPanel{display:none;position:fixed;right:16px;top:70px;z-index:80;width:min(390px,92vw);max-height:calc(100vh - 100px);overflow:auto;background:var(--panel,#1c1a17);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.55);font-size:13px;color:var(--text);scrollbar-width:thin}#chkPanel.open{display:block}
+#chkPanel .ck-head{position:sticky;top:0;display:flex;align-items:center;gap:4px;padding:7px 8px;background:var(--panel,#1c1a17);box-shadow:inset 0 -1px 0 var(--line),inset 0 0 0 999px rgba(0,0,0,.18);z-index:1}
+#chkPanel .ck-tab{background:none;border:1px solid transparent;border-radius:7px;color:var(--mute);font:inherit;font-weight:600;padding:5px 11px;cursor:pointer}#chkPanel .ck-tab.hl{color:var(--text);background:rgba(255,255,255,.1);border-color:var(--accent,#d6a23a)}
+#chkPanel .ck-slope{background:none;border:1px solid var(--line);border-radius:7px;color:var(--mute);font:inherit;font-size:12px;padding:4px 9px;cursor:pointer;margin-right:2px}#chkPanel .ck-slope.hl{color:var(--text);border-color:var(--accent,#d6a23a);background:rgba(255,255,255,.08)}
+#chkPanel .ck-x{background:none;border:0;color:var(--mute);font-size:18px;line-height:1;padding:3px 7px;border-radius:6px;cursor:pointer}#chkPanel .ck-x:hover{color:var(--text);background:rgba(255,255,255,.08)}
+#chkPanel .ck-body{padding:10px 10px 4px}#chkPanel .ck-foot{padding:6px 12px 11px;color:var(--mute);font-size:11.5px;line-height:1.45}
+#chkPanel .ck-sum{padding:8px 10px;border-radius:8px;font-weight:600;margin-bottom:8px}#chkPanel .ck-sum.good{background:rgba(90,190,100,.16);color:#9be39f}#chkPanel .ck-sum.meh{background:rgba(255,180,60,.14);color:#ffcf7a}#chkPanel .ck-sum.bad{background:rgba(240,80,60,.15);color:#ff9d8c}
+#chkPanel .ck-it{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:7px;color:var(--text);font:inherit;padding:6px 7px;cursor:pointer;line-height:1.35}#chkPanel .ck-it:hover:not(:disabled),#chkPanel .ck-it.on{background:rgba(255,255,255,.07);border-color:var(--line)}#chkPanel .ck-it:disabled{cursor:default;opacity:.9}#chkPanel .ck-ic{flex:none;width:18px}
+#chkPanel .ck-tab-t{width:100%;border-collapse:collapse;font-size:12.5px}#chkPanel .ck-tab-t th{text-align:right;font-weight:600;padding:4px 6px;color:var(--mute)}#chkPanel .ck-tab-t td{padding:5px 6px;text-align:right;border-top:1px solid var(--line)}#chkPanel .ck-tab-t td:first-child,#chkPanel .ck-tab-t th:first-child{text-align:left}#chkPanel .ck-tab-t tr:not(:first-child){cursor:pointer}#chkPanel .ck-tab-t tr:not(:first-child):hover,#chkPanel .ck-tab-t tr.on{background:rgba(255,255,255,.07)}#chkPanel .ck-tab-t .good{color:#9be39f}#chkPanel .ck-tab-t .meh{color:#ffcf7a}#chkPanel .ck-tab-t .bad{color:#ff9d8c}
+#phTerPanel{display:none;position:absolute;left:12px;top:64px;max-height:calc(100% - 80px);z-index:6;width:276px;overflow-y:auto;background:var(--panel,#1c1a17);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.5);font-size:12.5px;color:var(--text);padding-bottom:8px;scrollbar-width:thin}#phTerPanel.open{display:block}
+#phTerPanel .tp-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:center;padding:7px 10px;background:var(--panel,#1c1a17);box-shadow:inset 0 -1px 0 var(--line),inset 0 0 0 999px rgba(0,0,0,.18);font-weight:600;font-size:12px;letter-spacing:.03em}
+#phTerPanel .tp-x{position:absolute;right:6px;top:2px;background:none;border:0;color:var(--mute);font-size:19px;line-height:1;padding:3px 6px;cursor:pointer;border-radius:5px}#phTerPanel .tp-x:hover{color:var(--text);background:rgba(255,255,255,.08)}
+#phTerPanel .tp-tools{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:9px 8px 8px}
+#phTerPanel .tp-tools button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 1px 5px;background:none;border:1px solid transparent;border-radius:7px;color:var(--text);font-size:11px;cursor:pointer}
+#phTerPanel .tp-tools button:hover{background:rgba(255,255,255,.06)}#phTerPanel .tp-tools button.hl{background:rgba(255,255,255,.12);border-color:var(--accent,#d6a23a)}
+#phTerPanel .tp-tools svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#phTerPanel .tp-tools svg .ac{stroke:var(--accent,#d6a23a)}#phTerPanel .tp-tools svg .gr{fill:rgba(140,190,110,.35);stroke:none}
+#phTerPanel .tp-sec{display:flex;align-items:center;gap:7px;padding:7px 10px;font-weight:600;border-top:1px solid var(--line);cursor:pointer;user-select:none}#phTerPanel .tp-sec::before{content:'\25BE';font-size:11px;color:var(--mute);width:9px}#phTerPanel .tp-sec.shut::before{content:'\25B8'}
+#phTerPanel .tp-body{padding:0 12px 8px}#phTerPanel .tp-sec.shut+.tp-body{display:none}
+#phTerPanel .tp-row{display:flex;align-items:center;gap:8px;margin:7px 0}#phTerPanel .tp-row>label{width:60px;flex:none;color:var(--mute)}#phTerPanel .tp-row input[type=range]{flex:1;min-width:0}
+#phTerPanel input[type=number],#phTerPanel input[type=search]{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:5px;color:var(--text);font:inherit;padding:3px 6px}#phTerPanel .tp-row input[type=number]{width:58px;flex:none}
+#phTerPanel .tp-seg{display:flex;flex:1;border:1px solid var(--line);border-radius:6px;overflow:hidden}#phTerPanel .tp-seg button{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:4px 0;background:none;border:0;color:var(--mute);cursor:pointer;font:inherit;font-size:12px}#phTerPanel .tp-seg button+button{border-left:1px solid var(--line)}#phTerPanel .tp-seg button.hl{background:rgba(255,255,255,.14);color:var(--text)}#phTerPanel .tp-seg svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8}
+#phTerPanel .tp-note{color:var(--mute);margin:2px 0 6px}#phTerFind{width:100%;box-sizing:border-box;margin:0 0 8px}
+#phTerTex{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}#phTerTex .ter-tex{aspect-ratio:1;padding:0;border:2px solid transparent;border-radius:4px;background:#333;cursor:pointer;overflow:hidden}#phTerTex .ter-tex img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}#phTerTex .ter-tex:hover{border-color:rgba(255,255,255,.45)}#phTerTex .ter-tex.hl{border-color:var(--accent,#d6a23a);box-shadow:0 0 0 1px var(--accent,#d6a23a)}#phTerTex .ter-tex.from{border-color:#e0705e;box-shadow:0 0 0 1px #e0705e}
+#phTerPanel .tp-name{margin-top:7px;color:var(--mute);font-size:11.5px;min-height:1.2em}
+#phTerPanel .tp-rep{display:flex;align-items:center;gap:6px;margin:0 0 8px;color:var(--mute)}#phTerPanel .tp-rep button{flex:1;display:flex;align-items:center;gap:6px;padding:4px;border:1px solid var(--line);border-radius:6px;background:none;color:var(--mute);cursor:pointer;font:inherit;font-size:11.5px;text-align:left}#phTerPanel .tp-rep button.hl{border-color:var(--accent,#d6a23a);color:var(--text)}#phTerPanel .tp-rep img{width:30px;height:30px;flex:none;border-radius:3px;background:#333;object-fit:cover}
+#phTerPanel .tp-hint{padding:7px 12px 0;color:var(--mute);font-size:11px;line-height:1.45;border-top:1px solid var(--line)}
 #phOpts{display:none;position:absolute;top:calc(100% + 6px);right:0;z-index:5;min-width:270px;padding:10px 12px;background:var(--panel,#1c1a17);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.5)}
-#phOpts.open{display:block}#phOpts label{display:flex;gap:8px;align-items:center;font-size:13px;margin:4px 0;color:var(--text);white-space:nowrap}
+#phOpts.open{display:block}
+.ph-bar{padding-right:178px}#phClose{position:absolute;top:0;right:0}
+.ph-dd{display:none;position:absolute;top:calc(100% + 6px);right:0;z-index:5;min-width:210px;padding:8px;background:var(--panel,#1c1a17);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.5)}.ph-dd.open{display:block}
+.ph-dd .ph-dd-row,#phOpts .ph-dd-act{display:block;width:100%;text-align:left;margin:2px 0;padding:6px 9px!important;font-size:12.5px!important}.ph-dd .ph-dd-row.hl{border-color:var(--accent,#d6a23a);color:var(--text)}.ph-dd-sep{height:1px;background:var(--line);margin:8px 0 6px}#phViewBtn.hl{border-color:var(--accent,#d6a23a)}#phOpts label{display:flex;gap:8px;align-items:center;font-size:13px;margin:4px 0;color:var(--text);white-space:nowrap}
 #photoMode #phQ{padding:5px 6px;cursor:pointer;width:auto;min-width:0;flex:0 0 auto;max-width:none}
 #photoMode .ph-bar{flex-wrap:wrap;row-gap:6px}#photoMode .ph-bar .btn{white-space:nowrap;flex-shrink:0;padding:6px 10px;font-size:12.5px}
 @media (max-width:1700px){#photoMode .ph-bar{gap:5px}#photoMode .ph-bar .btn{padding:5px 8px;font-size:12px}}
@@ -366,10 +397,12 @@ a.proj:hover{background:var(--panel2)}
   <p class="hint" style="margin:0 0 14px">Ctrl+Z straight afterwards brings your work back, and it's also kept in Settings → Autosaves.</p>
   <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" id="resetNo">Cancel</button><button class="btn" id="resetYes" style="background:var(--danger);border-color:var(--danger);color:#fff;font-weight:600">Reset everything</button></div>
 </div></div>
+<div id="chkPanel" role="dialog" aria-label="Map check"><div class="ck-head"><button class="ck-tab hl" data-ck="prob">Problems</button><button class="ck-tab" data-ck="bal">Balance</button><span style="flex:1"></span><button class="ck-slope" id="chkSlope" title="Show ground too steep to walk on (red) and nearly too steep (amber), by the game's own rule and your Steepest walkable slope setting">Slopes: off</button><button class="ck-x" id="chkAgain" title="Check again">&#8635;</button><button class="ck-x" id="chkClose" title="Close" aria-label="Close">&times;</button></div><div class="ck-body" id="chkBody"></div><div class="ck-foot" id="chkFoot"></div></div>
 <div id="syncModal" role="alertdialog" aria-label="Update my map"><div class="kpanel" style="width:min(420px,92vw)">
   <h3 style="margin:0 0 8px;color:#ffb35c">&#9888; Change the real map?</h3>
   <p style="margin:0 0 8px;font-size:13.5px">This writes your minimap changes into a copy of <b id="syncName"></b>. Anything you didn't change (hills, textures, lighting, sounds, other objects) stays as it is.</p>
   <div id="syncList" style="font-size:13px;margin:0 0 8px"></div>
+  <div id="syncCheck" style="font-size:13px;margin:0 0 8px"></div>
   <label id="syncTerWrap" class="hint" style="display:flex;gap:7px;align-items:flex-start;color:var(--text);margin:0 0 8px"><input type="checkbox" id="syncTer" style="margin-top:3px"><span>Also change the terrain where you painted walls or ground (<span id="syncTerN"></span>). Raised walls are plain: they won't get cliff textures.</span></label>
   <p class="hint" style="margin:0 0 14px">The download has the same name as your map, so copying it into your world folder <b>replaces the original</b>. Keep a copy of the original first. Tunnels, water and text on the minimap aren't written into the map.</p>
   <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" id="syncNo">Cancel</button><button class="btn" id="syncYes" style="background:#c77a1c;border-color:#c77a1c;color:#fff;font-weight:600">Update my map</button></div>
@@ -393,8 +426,28 @@ a.proj:hover{background:var(--panel2)}
     <div class="hint">These are the props from the Savage DRX map editor. They show in X-ray and go into the game when you press <b>Update my map</b>. Double-click one to place it.</div>
     <button class="btn primary" id="pbPlace" style="margin-top:auto">Place it on the map</button></div>
 </div></div>
-<div id="photoMode" role="dialog" aria-label="Photo mode"><canvas id="phView"></canvas>
-  <div class="ph-bar"><button class="btn" id="phAdd" title="Add a prop from the map editor's list where you're looking" style="display:none">+ Add prop</button><button class="btn" id="phNavAdd" title="Put a nav point down where you're looking: the game floods its walking map out from these, so AI units know where they can go" style="display:none">+ Nav point</button><button class="btn" id="phUndo" title="Undo (Ctrl+Z)" aria-label="Undo" style="display:none">&#8630; Undo</button><button class="btn" id="phRedo" title="Redo (Ctrl+Y or Ctrl+Shift+Z)" aria-label="Redo" style="display:none">&#8631; Redo</button><button class="btn" id="phMM" title="Off: changes you make in 3D only change the map, not the minimap picture. On: things that have a minimap icon (trees, NPCs, mines, buildings…) move, turn, appear or disappear on the minimap too. Props without an icon never go on it" style="display:none">Update minimap: off</button><span style="flex:1"></span><span id="phOptWrap" style="position:relative;display:none"><button class="btn" id="phOptBtn" title="Prop options: mirrored copy, snapping">Prop options &#9662;</button><div id="phOpts"><label><input type="checkbox" id="phOptMir"> Place a mirrored copy on the other side</label><label><input type="checkbox" id="phOptCliff"> Snap props against cliffs</label><label><input type="checkbox" id="phOptSnap"> Snap props to nearby props</label><div class="hint" style="margin:4px 0 0">Hold Alt while dragging to place freely.</div></div></span><button class="btn" id="phMiniBtn" title="Show the minimap with where you are and which way you're looking (M). Click the minimap to jump there" style="display:none">&#128506; Minimap</button><button class="btn" id="phNav" title="Show the map's nav points: where the game starts working out where AI units can walk (N)" style="display:none">Nav points: off</button><button class="btn" id="phOcc" title="Show the map's occluders: invisible panels inside the walls that stop the game drawing what's behind them (O)" style="display:none">Occluders: off</button><button class="btn" id="phFog" title="Turn the map's fog off to see further (F)" style="display:none">Fog: on</button><button class="btn" id="phSaveMap" title="Write the changes you've made (moved, added, turned, resized or removed objects) into a copy of your map" style="display:none">&#128190; Save map changes</button><button class="btn" id="phShot" title="Save this view as a picture">Save picture</button><button class="btn primary" id="phClose">Back to the map (Esc)</button></div>
+<div id="photoMode" role="dialog" aria-label="Photo mode"><canvas id="phView"></canvas><div id="phTerPanel" role="dialog" aria-label="Terrain editor"><div class="tp-head">Terrain Editor<button class="tp-x" id="phTerClose" title="Close (T)" aria-label="Close">&times;</button></div>
+<div class="tp-tools"><button data-ter="raise" title="Raise the ground. Right-drag lowers it"><svg viewBox="0 0 32 32"><path class="gr" d="M2 28 Q9 28 12 21 Q16 12 20 21 Q23 28 30 28Z"/><path d="M2 28 Q9 28 12 21 Q16 12 20 21 Q23 28 30 28"/><path class="ac" d="M16 10V2M12.5 5.5 16 2l3.5 3.5"/></svg><span>Raise</span></button><button data-ter="lower" title="Lower the ground. Right-drag raises it"><svg viewBox="0 0 32 32"><path class="gr" d="M2 16 Q9 16 12 22 Q16 30 20 22 Q23 16 30 16V30H2Z"/><path d="M2 16 Q9 16 12 22 Q16 30 20 22 Q23 16 30 16"/><path class="ac" d="M16 2v9M12.5 7.5 16 11l3.5-3.5"/></svg><span>Lower</span></button><button data-ter="smooth" title="Blend steep edges into slopes you can walk up. Right-drag roughens"><svg viewBox="0 0 32 32"><path d="M2 18l4-5 3 6 4-7 3 7 3-6 4 6 3-4 4 3" opacity=".35"/><path class="ac" d="M2 25 Q9 18 16 21 Q23 24 30 18"/></svg><span>Smooth</span></button><button data-ter="flatten" title="Level the ground to one height"><svg viewBox="0 0 32 32"><path d="M2 26l5-5 4 4 5-6 5 5 4-3 5 4" opacity=".35"/><path class="ac" d="M2 15h28"/><path d="M9 4v7M6.5 8.5 9 11l2.5-2.5M23 4v7M20.5 8.5 23 11l2.5-2.5"/></svg><span>Flatten</span></button><button data-ter="noise" title="Make the ground bumpy and natural. Right-drag smooths"><svg viewBox="0 0 32 32"><path class="ac" d="M2 25l3-7 3 4 3-10 3 8 3-6 3 9 3-12 3 8 3-3 3 6"/></svg><span>Roughen</span></button><button data-ter="paint" title="Paint a terrain type (grass, dirt, rock, snow…). Right-drag rubs it back to how the map was"><svg viewBox="0 0 32 32"><path d="M19 3l10 10-9 9-10-10z"/><path class="ac" d="M10 12l-4 4c-2 2-2 4 0 5l5 5c1 2 3 2 5 0l4-4"/><path d="M4 29h8" class="ac"/></svg><span>Paint</span></button><button data-ter="ramp" title="Drag from the bottom to the top: the ground in between becomes a straight ramp, and you're told if units can walk up it"><svg viewBox="0 0 32 32"><path class="gr" d="M3 28 L29 10 V28Z"/><path d="M3 28 L29 10 V28Z"/><path class="ac" d="M7 21 L22 11M18 10.5l4 .5-1.5 3.7"/></svg><span>Ramp</span></button><button data-ter="replace" title="Swap one terrain type for another, only where that type shows"><svg viewBox="0 0 32 32"><rect x="2.5" y="3" width="11" height="11" rx="2"/><rect class="ac" x="18.5" y="18" width="11" height="11" rx="2"/><path d="M17 8.5h7v6M21 11.5l3 3 3-3M15 23.5H8v-6M11 20.5l-3-3-3 3"/></svg><span>Replace</span></button></div>
+<div class="tp-sec">Brush Settings</div><div class="tp-body">
+<div class="tp-note tp-rmp" style="display:none">Drag from where the ramp starts to where it ends. The width is the brush size.</div>
+<div class="tp-row"><label>Mirror</label><div class="tp-seg" data-opt="mir"><button data-v="off" title="Only where you paint">Off</button><button data-v="rot" title="The same change on the opposite side, turned round (like most Savage maps, and like the prop mirror)">Turn</button><button data-v="lr" title="Mirrored left to right">&harr;</button><button data-v="tb" title="Mirrored top to bottom">&varr;</button></div></div>
+<div class="tp-row"><label>Shape</label><div class="tp-seg" data-opt="shape"><button data-v="circle" title="Round brush"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/></svg>Circle</button><button data-v="square" title="Square brush"><svg viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="11" height="11" rx="1"/></svg>Square</button><button data-v="tiles" title="Whole tiles of the map's grid: exact squares, clean edges"><svg viewBox="0 0 16 16"><path d="M2.5 2.5h11v11h-11zM8 2.5v11M2.5 8h11"/></svg>Tiles</button></div></div>
+<div class="tp-row tp-nt"><label>Tiles</label><input type="range" id="phTerTiles" min="1" max="16" step="1" value="2"><input type="number" id="phTerTilesN" min="1" max="16" step="1" value="2" title="How many tiles across"></div>
+<div class="tp-row tp-st"><label>Step</label><div class="tp-seg" data-opt="step"><button data-v="25" title="Each tile goes up or down 25 units per click">25</button><button data-v="50">50</button><button data-v="100">100</button><button data-v="200">200</button></div></div>
+<div class="tp-row tp-rd"><label>Size</label><input type="range" id="phTerSize" min="100" max="2000" step="25" value="400"><input type="number" id="phTerSizeN" min="100" max="2000" step="25" value="400" title="Brush radius in game units"></div>
+<div class="tp-row"><label>Strength</label><input type="range" id="phTerStr" min="1" max="100" step="1" value="40"><input type="number" id="phTerStrN" min="1" max="100" step="1" value="40"></div>
+<div class="tp-row tp-rd"><label>Edge</label><div class="tp-seg" data-opt="edge"><button data-v="soft" title="Fades out towards the edge of the brush">Soft</button><button data-v="hard" title="Same strength right to the edge">Hard</button></div></div>
+<div class="tp-row tp-flat"><label>Height</label><div class="tp-seg" data-opt="plane"><button data-v="auto" title="Level to the height where you start dragging">Auto</button><button data-v="manual" title="Level to the height you type below">Manual</button></div></div>
+<div class="tp-row tp-flat"><label></label><input type="number" id="phTerZ" step="10" style="width:90px" title="Flatten height in game units"><span style="color:var(--mute)">units</span></div>
+</div>
+<div class="tp-sec tp-mat">Material Settings</div><div class="tp-body tp-mat">
+<div class="tp-rep" id="tpRep"><button data-slot="from" title="Click, then pick the terrain type to replace"><img alt=""><span>Replace</span></button>&rarr;<button data-slot="to" title="Click, then pick the terrain type to put there"><img alt=""><span>With</span></button></div>
+<div class="tp-note" id="tpMatNote">Choose a material to apply</div>
+<input type="search" id="phTerFind" placeholder="Filter: grass, snow, rock…">
+<div id="phTerTex"></div><div class="tp-name" id="phTerName"></div></div>
+<div class="tp-hint">Left-drag: use the tool &middot; Right-drag: the opposite<br>Tiles: each tile moves once per drag, by the step. H shows the grid.<br>Save map changes writes it into the map.</div></div>
+  <div class="ph-bar"><button class="btn" id="phAdd" title="Add a prop from the map editor's list where you're looking" style="display:none">+ Add prop</button><span id="phTerWrap" style="position:relative;display:none"><button class="btn" id="phTer" title="Terrain brush: raise or lower the ground, smooth it into slopes you can walk up, or flatten it (T). Drag on the ground to paint">&#9968; Terrain</button></span><button class="btn" id="phUndo" title="Undo (Ctrl+Z)" aria-label="Undo" style="display:none">&#8630; Undo</button><button class="btn" id="phRedo" title="Redo (Ctrl+Y or Ctrl+Shift+Z)" aria-label="Redo" style="display:none">&#8631; Redo</button><button class="btn" id="phMM" title="Off: changes you make in 3D only change the map, not the minimap picture. On: things that have a minimap icon (trees, NPCs, mines, buildings…) move, turn, appear or disappear on the minimap too. Props without an icon never go on it" style="display:none">Update minimap: off</button><span style="flex:1"></span><span id="phOptWrap" style="position:relative;display:none"><button class="btn" id="phOptBtn" title="Prop options: mirrored copy, snapping">Prop options &#9662;</button><div id="phOpts"><button class="btn ph-dd-act" id="phNavAdd" title="Put a nav point down where you're looking: the game floods its walking map out from these, so AI units know where they can go">+ Add a nav point where you're looking</button><div class="ph-dd-sep"></div><label><input type="checkbox" id="phOptMir"> Place a mirrored copy on the other side</label><label><input type="checkbox" id="phOptCliff"> Snap props against cliffs</label><label><input type="checkbox" id="phOptSnap"> Snap props to nearby props</label><div class="hint" style="margin:4px 0 0">Hold Alt while dragging to place freely.</div></div></span><button class="btn" id="phMiniBtn" title="Show the minimap with where you are and which way you're looking (M). Click the minimap to jump there" style="display:none">&#128506; Minimap</button><span id="phViewWrap" style="position:relative;display:none"><button class="btn" id="phViewBtn" title="What to show: nav points, occluders, steep ground, the grid, fog">View &#9662;</button><div id="phViewMenu" class="ph-dd"><button class="btn ph-dd-row" id="phNav" title="Show the map's nav points: where the game starts working out where AI units can walk (N)">Nav points: off</button><button class="btn ph-dd-row" id="phOcc" title="Show the map's occluders: invisible panels inside the walls that stop the game drawing what's behind them (O)">Occluders: off</button><button class="btn ph-dd-row" id="phSlope" title="Show ground too steep to walk on (red) and nearly too steep (amber) (L)">Steep ground: off</button><button class="btn ph-dd-row" id="phGrid" title="Show the map's grid on the ground: one square per tile, the squares the terrain is built from (H)">Grid: off</button><button class="btn ph-dd-row" id="phFog" title="Turn the map's fog off to see further (F)">Fog: on</button><div class="hint" style="margin:6px 2px 0">Keys: N, O, L, H, F</div></div></span><button class="btn" id="phCheck" title="Check the map for problems and see how fair it is for both teams" style="display:none">Check map</button><button class="btn" id="phSaveMap" title="Write the changes you've made (moved, added, turned, resized or removed objects) into a copy of your map" style="display:none">&#128190; Save map changes</button><button class="btn" id="phShot" title="Save this view as a picture">Save picture</button><button class="btn primary" id="phClose">Back to the map (Esc)</button></div>
+
   <div id="phMini"><canvas id="phMiniCv" width="240" height="240"></canvas><button id="phMiniX" title="Hide the minimap" aria-label="Hide the minimap">&times;</button></div>
   <div id="phTips"><span id="phNote"></span><button id="phTipsX" title="Hide the tips" aria-label="Hide the tips">&times;</button></div><button class="btn" id="phTipsOpen" title="Show the tips">? Tips</button>
   <div id="phTip"><b>This is the simple view.</b> To see the detailed version, with the game's real textures, lighting, fog, grass and buildings, download your map first. Photo mode then shows it the way it will look in the game.<button class="btn primary" id="phTipBtn">Download playable map</button></div></div>
@@ -426,12 +479,12 @@ a.proj:hover{background:var(--panel2)}
       <button class="tool on" data-mode="select" title="Move / select icons (V)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 2l15 9-7 1.5L9 20z"/></svg>Move</button>
       <button class="tool" data-mode="paint" title="Paint playable terrain (B)"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="8"/></svg>Terrain</button>
       <button class="tool" data-mode="erase" title="Paint background / wall (E)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="7"/></svg>Background</button>
-      <button class="tool" data-mode="restore" title="Brush edits back to automatic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/></svg>Restore</button>
       <button class="tool" data-mode="tunnel" title="Draw a tunnel: drag its route under the walls, from walkable ground to walkable ground. Click on a wall (no drag) for a cave room, then drag a tunnel into it (T)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 19c0-5 3-6 6-8s4-5 10-6" stroke-dasharray="3 3"/><path d="M2 21a3 3 0 0 1 4 0M18 7a3 3 0 0 1 4-2" stroke-dasharray="0"/></svg>Tunnel</button>
       <button class="tool" data-mode="place" title="Place icons (I)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 7h-6zM6 11h12l-2 11H8z"/></svg>Icons</button>
+      <button class="tool" id="photoBtn" style="margin-left:auto" title="Editor: walk around the map in 3D as it looks in the game, and edit the ground, props and nav points"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Editor</button>
       <span class="toolbreak"></span>
-      <button class="tool" id="undo" title="Undo (Ctrl+Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
-      <button class="tool" id="redo" title="Redo (Ctrl+Y)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 14l5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+      <button class="tool ib" id="undo" title="Undo (Ctrl+Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+      <button class="tool ib" id="redo" title="Redo (Ctrl+Y)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 14l5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
       <span class="sep"></span>
       <button class="tool" id="xrayBtn" title="X-ray (X): show creatures, bases and anything marked X-ray only, so you can move and edit them. They never appear on the finished minimap."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3" stroke-dasharray="2 2"/></svg>X-ray</button>
       <button class="tool" id="gridBtn" title="Show a grid over the map (G)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg>Grid</button>
@@ -449,14 +502,13 @@ a.proj:hover{background:var(--panel2)}
             <button class="btn" data-mirror="lr180">Left &rarr; right</button><button class="btn" data-mirror="rl180">Right &rarr; left</button>
             <button class="btn" data-mirror="tb180">Top &rarr; bottom</button><button class="btn" data-mirror="bt180">Bottom &rarr; top</button>
           </div></div></span>
-      <span class="sep"></span>
-      <button class="tool" id="photoBtn" title="Photo mode: walk around the map in 3D, as it looks in the game"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>3D</button>
-      <button class="tool ib" id="photoSaveBtn" title="Download your map first, then 3D shows it in full detail" aria-label="Download your map for the detailed 3D view" style="padding-left:8px;padding-right:8px;margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3"/><rect x="8" y="13" width="8" height="5" rx="1"/></svg></button>
+      <button class="tool" id="checkBtn" title="Check the map for problems (floating or buried objects, mines nobody can reach, missing bases…) and see how fair it is for both teams"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l2.5 2.5L16 9"/><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg>Check</button>
+      <button class="tool ib" id="photoSaveBtn" title="Download your map first, then 3D shows it in full detail" aria-label="Download your map for the detailed 3D view" style="margin-left:auto;padding-left:8px;padding-right:8px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3"/><rect x="8" y="13" width="8" height="5" rx="1"/></svg></button>
     </div>
     <div class="subtools" id="sub-brush">
-      <span class="shapes"><button class="tool on" data-shape="circle" title="Round brush"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="8"/></svg></button><button class="tool" data-shape="square" title="Square brush"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="4.5" y="4.5" width="15" height="15"/></svg></button></span>
-      Brush size <span data-help="brush"></span> <input type="range" id="brush" min="3" max="80" value="18" style="width:150px"> <span id="brushv">18</span>px
-      <span class="hint" style="margin:0">— <kbd>[</kbd> <kbd>]</kbd> to resize · right-drag paints the opposite</span>
+      <span class="shapes"><button class="tool on" data-shape="circle" title="Round brush"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="8"/></svg></button><button class="tool" data-shape="square" title="Square brush"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="4.5" y="4.5" width="15" height="15"/></svg></button><button class="tool" data-shape="tiles" title="Tiles brush: paints whole tiles of the map's grid, the same squares the game uses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4zM12 4v16M4 12h16"/></svg></button></span>
+      Brush size <span data-help="brush"></span> <input type="range" id="brush" min="3" max="80" value="18" style="width:150px"> <span id="brushv">18px</span>
+      <span class="hint brush-hint"><kbd>[</kbd> <kbd>]</kbd> resize · right-drag paints the opposite · <kbd>Alt</kbd>-drag puts it back to automatic</span>
     </div>
     <div class="subtools" id="sub-place" style="display:none;flex-direction:column;align-items:stretch">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span>Placing</span><div class="picker" data-picker></div> <span data-help="place"></span>
@@ -773,7 +825,7 @@ void main(){ vW=aPos; vN=aNrm; vS=aShd; gl_Position=uVP*vec4(aPos,1.); }`;
 precision highp float; precision highp int; precision highp sampler2D; precision highp usampler2D; precision highp sampler2DArray;
 in vec3 vW; in vec3 vN; in float vS; out vec4 o;
 uniform usampler2D uMat; uniform usampler2D uMat2; uniform sampler2D uCol; uniform sampler2D uNoise; uniform ivec2 uSize; uniform sampler2DArray uTex; uniform int uReal;
-uniform int uNCap; uniform vec4 uCapA[24]; uniform vec4 uCapB[24];
+uniform int uNCap; uniform vec4 uCapA[24]; uniform vec4 uCapB[24]; uniform float uGrid; uniform float uSlope; uniform sampler2D uWalk;
 uniform vec3 uL0,uL1,uAmb;
 ${COMMON}
 float nz(vec2 p){ return texture(uNoise,p).r; }
@@ -845,6 +897,13 @@ void main(){
   float d=max(dot(n,uSunDir),0.)*vS;
   vec3 light=uL1*(.36+.12*n.z)+uL0*d*.80+vec3(.06);
   vec3 col=c*light;
+  if(uGrid>0.){   // the map's grid: a thin line on every tile edge, a stronger one every 8 tiles; fades out where the lines would crowd
+    vec2 gq=vW.xy/${TILE}., gw=max(fwidth(gq),vec2(1e-4)), gd=abs(fract(gq+.5)-.5)/gw, g8=abs(fract(gq/8.+.5)-.5)*8./gw;
+    float ln=(1.-clamp(min(gd.x,gd.y)-.3,0.,1.))*(1.-smoothstep(.1,.3,max(gw.x,gw.y))), l8=(1.-clamp(min(g8.x,g8.y)-.6,0.,1.))*(1.-smoothstep(.5,1.4,max(gw.x,gw.y)));
+    col=mix(col,vec3(1.,.96,.82),max(ln*.38,l8*.6)); }
+  if(uSlope>0.){   // ground too steep to walk on (red), or nearly (amber): the game's own per-tile rule, worked out on the CPU
+    float st=texelFetch(uWalk,clamp(ivec2(floor(vW.xy/${TILE}.)),ivec2(0),uSize-2),0).r;
+    if(st>.75) col=mix(col,vec3(.95,.16,.1),.5); else if(st>.25) col=mix(col,vec3(1.,.66,.12),.32); }
   o=vec4(tone(applyFog(col,vW)),1.);
 }`;
   const OBJT_VS = `#version 300 es
@@ -986,17 +1045,147 @@ void main(){ vec2 t=vW.xy/${TILE}.; ivec2 i=ivec2(floor(t)); vec2 f=fract(t);
       return t;
     }
 
+    /* heights changed (the terrain brush): rebuild the ground mesh and its self-shadow */
+    /* heights changed (the terrain brush). With a region {i0,i1,j0,j1} (map grid points) only that patch of the mesh is
+       recomputed and sent to the graphics card; shadow:true also redoes the self-shadow it casts. No region = everything. */
+    setHeights(hm, rg) {
+      this.hm = hm; const A = this.terA;
+      if (!rg || !A || A.GW !== this.W + EXT * 2 || A.GH !== this.H + EXT * 2) return this.buildTerrainMesh();
+      this.updateTerrain(rg);
+    }
+    async setMaterials(d, base) {
+      const gl = this.gl, W = this.W, H = this.H, s1 = b64(d.s1), s2 = b64(d.s2), am = b64(d.am);
+      this.s1a = s1; this.s2a = s2; this.amArr = am; this.map = d;
+      if (!this._mb || this._mb.length !== W * H * 4) { this._mb = new Uint8Array(W * H * 4); this._mb2 = new Uint8Array(W * H * 4); }   // reused: painting calls this many times a second
+      const mat = this._mb; for (let i = 0; i < W * H; i++) { mat[i * 4] = s1[i]; mat[i * 4 + 1] = s2[i]; mat[i * 4 + 2] = am[i]; }
+      gl.bindTexture(gl.TEXTURE_2D, this.texMat); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, W, H, gl.RGBA_INTEGER, gl.UNSIGNED_BYTE, mat);
+      const m2b = this._mb2; m2b.fill(0); if (d.s3 && d.am2) { const s3 = b64(d.s3), a2 = b64(d.am2); for (let i = 0; i < W * H; i++) { m2b[i * 4] = s3[i]; m2b[i * 4 + 1] = a2[i]; } }
+      gl.bindTexture(gl.TEXTURE_2D, this.texMat2); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, W, H, gl.RGBA_INTEGER, gl.UNSIGNED_BYTE, m2b);
+      const key = d.tex.join('|'); if (key !== this._texKey) { this._texKey = key; const ok = await this.loadTextures(d, base); this.real = ok || this.real; }
+    }
+    /* the steep-ground view: per tile, two triangles; a tile is too steep if either is (the game's rule) */
+    setSlope(on, lim) { this.slopeOn = !!on; this.slopeLim = lim; if (on && this.hm) this.walkFlags(0, this.W - 2, 0, this.H - 2); }
+    walkFlags(i0, i1, j0, j1) {
+      const gl = this.gl, W = this.W, H = this.H, hm = this.hm, TW = W - 1, TH = H - 1;
+      if (!this.walkTex || this._walkW !== W || this._walkH !== H) {
+        if (this.walkTex) gl.deleteTexture(this.walkTex);
+        this.walkTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, this.walkTex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, W, H, 0, gl.RED, gl.UNSIGNED_BYTE, null);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+        this.walkBuf = new Uint8Array(W * H); this._walkW = W; this._walkH = H; i0 = 0; i1 = TW - 1; j0 = 0; j1 = TH - 1;
+      }
+      i0 = Math.max(0, i0); i1 = Math.min(TW - 1, i1); j0 = Math.max(0, j0); j1 = Math.min(TH - 1, j1); if (i0 > i1 || j0 > j1) return;
+      const lim = this.slopeLim || 45, near = lim - 6, B = this.walkBuf;
+      for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+        const p00 = hm[j * W + i], p10 = hm[j * W + i + 1], p01 = hm[(j + 1) * W + i], p11 = hm[(j + 1) * W + i + 1];
+        const g1 = Math.hypot((p11 - p01) / 100, (p00 - p01) / 100), g2 = Math.hypot((p10 - p00) / 100, (p10 - p11) / 100), a = Math.atan(Math.max(g1, g2)) * 57.2958;
+        B[j * W + i] = a >= lim ? 255 : a >= near ? 128 : 0;
+      }
+      gl.bindTexture(gl.TEXTURE_2D, this.walkTex); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, j0, W, j1 - j0 + 1, gl.RED, gl.UNSIGNED_BYTE, B.subarray(j0 * W, (j1 + 1) * W));
+    }
+    /* how lit a map grid point is: march the heightmap toward the sun */
+    shadowAt(x, y) {
+      const hm = this.hm, W = this.W, H = this.H, sd = this.sunDir, hl = Math.hypot(sd[0], sd[1]) || 1e-3, rise = (sd[2] / hl) * TILE, ux = sd[0] / hl * 0.7, uy = sd[1] / hl * 0.7;
+      const h0 = hm[y * W + x], mx = W - 1.001, my = H - 1.001; let lit = 1;
+      for (let s = 1; s < 60; s++) {
+        let fx = x + ux * s, fy = y + uy * s;
+        if (fx < 0 || fy < 0 || fx > W - 1 || fy > H - 1) break;
+        if (fx > mx) fx = mx; if (fy > my) fy = my;   // the same sample hAt takes, inlined (this runs millions of times on big maps)
+        const ix = fx | 0, iy = fy | 0, tx = fx - ix, ty = fy - iy, k = iy * W + ix, a = hm[k] + (hm[k + 1] - hm[k]) * tx, b = hm[k + W] + (hm[k + W + 1] - hm[k + W]) * tx;
+        const h = a + (b - a) * ty, need = h0 + rise * s * 0.7;
+        if (h > need) { lit = Math.max(0, lit - Math.min(1, (h - need) / 60)); if (lit <= 0) break; }
+      }
+      return lit;
+    }
+    /* one mesh vertex (grid i,j including the skirt) from the heights */
+    terVertex(i, j) {
+      const A = this.terA, W = this.W, H = this.H, hm = this.hm, pos = A.pos, nrm = A.nrm, sh = A.sh, x = i - EXT, y = j - EXT, k = j * A.GW + i;
+      const cx = x < 0 ? 0 : x > W - 1 ? W - 1 : x, cy = y < 0 ? 0 : y > H - 1 ? H - 1 : y;
+      const H0 = (a, b) => hm[(b < 0 ? 0 : b > H - 1 ? H - 1 : b) * W + (a < 0 ? 0 : a > W - 1 ? W - 1 : a)];
+      const out = x < 0 || y < 0 || x > W - 1 || y > H - 1;
+      pos[k * 3] = cx * TILE; pos[k * 3 + 1] = cy * TILE;
+      pos[k * 3 + 2] = out ? A.hMin - 400 : hm[cy * W + cx];   // the map ends at its real edge: a clean cut down, no extra land around it
+      const dx = (H0(x + 1, y) - H0(x - 1, y)) / (2 * TILE), dy = (H0(x, y + 1) - H0(x, y - 1)) / (2 * TILE), l = Math.hypot(dx, dy, 1);
+      nrm[k * 3] = -dx / l; nrm[k * 3 + 1] = -dy / l; nrm[k * 3 + 2] = 1 / l;
+      sh[k] = A.shd[cy * W + cx];
+    }
+    buildTerrainMesh() {
+      const gl = this.gl, W = this.W, H = this.H, hm = this.hm, GW = W + EXT * 2, GH = H + EXT * 2;
+      let A = this.terA;
+      const same = A && A.GW === GW && A.GH === GH;
+      if (!same) A = this.terA = { GW, GH, pos: new Float32Array(GW * GH * 3), nrm: new Float32Array(GW * GH * 3), sh: new Float32Array(GW * GH), shd: new Float32Array(W * H) };
+      let hMin = Infinity; for (let q = 0; q < W * H; q++) if (hm[q] < hMin) hMin = hm[q]; A.hMin = hMin;
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) A.shd[y * W + x] = this.shadowAt(x, y);
+      for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) this.terVertex(i, j);
+      if (this.slopeOn) this.walkFlags(0, W - 2, 0, H - 2);
+      if (same && this.ter) {   // same size: refill the buffers we already have instead of making new ones
+        gl.bindBuffer(gl.ARRAY_BUFFER, A.bPos); gl.bufferSubData(gl.ARRAY_BUFFER, 0, A.pos);
+        gl.bindBuffer(gl.ARRAY_BUFFER, A.bNrm); gl.bufferSubData(gl.ARRAY_BUFFER, 0, A.nrm);
+        gl.bindBuffer(gl.ARRAY_BUFFER, A.bSh); gl.bufferSubData(gl.ARRAY_BUFFER, 0, A.sh);
+        return;
+      }
+      const idx = new Uint32Array((GW - 1) * (GH - 1) * 6);
+      let n = 0;
+      for (let j = 0; j < GH - 1; j++)
+        for (let i = 0; i < GW - 1; i++) {
+          const a = j * GW + i, b = a + 1, c = a + GW, dd = c + 1;
+          idx[n++] = a; idx[n++] = b; idx[n++] = dd; idx[n++] = a; idx[n++] = dd; idx[n++] = c;
+        }
+      if (this.ter) { gl.deleteVertexArray(this.ter.vao); for (const b of this.ter.bufs || []) gl.deleteBuffer(b); }
+      const vao = gl.createVertexArray();
+      gl.bindVertexArray(vao);
+      const P = this.pTer.p, bufs = [];
+      const buf = (arr, name, size) => {
+        const b = gl.createBuffer(); bufs.push(b);
+        gl.bindBuffer(gl.ARRAY_BUFFER, b);
+        gl.bufferData(gl.ARRAY_BUFFER, arr, gl.DYNAMIC_DRAW);
+        const l = gl.getAttribLocation(P, name);
+        gl.enableVertexAttribArray(l);
+        gl.vertexAttribPointer(l, size, gl.FLOAT, false, 0, 0);
+        return b;
+      };
+      A.bPos = buf(A.pos, 'aPos', 3);
+      A.bNrm = buf(A.nrm, 'aNrm', 3);
+      A.bSh = buf(A.sh, 'aShd', 1);
+      const eb = gl.createBuffer(); bufs.push(eb);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, eb);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
+      gl.bindVertexArray(null);
+      this.ter = { vao, count: n, bufs };
+    }
+    updateTerrain(rg) {
+      const gl = this.gl, W = this.W, H = this.H, hm = this.hm, A = this.terA, GW = A.GW;
+      const cl = (v, a, b) => (v < a ? a : v > b ? b : v);
+      let i0 = cl(rg.i0 | 0, 0, W - 1), i1 = cl(Math.ceil(rg.i1), 0, W - 1), j0 = cl(rg.j0 | 0, 0, H - 1), j1 = cl(Math.ceil(rg.j1), 0, H - 1);
+      for (let y = j0; y <= j1; y++) for (let x = i0; x <= i1; x++) if (hm[y * W + x] < A.hMin) return this.buildTerrainMesh();   // dug below the old lowest point: the skirt moves too
+      let y0 = j0 - 1, y1 = j1 + 1, x0 = i0 - 1, x1 = i1 + 1;   // normals use the neighbours
+      if (rg.shadow) {   // points whose line to the sun crosses the patch: the patch, slid away from the sun
+        const sd = this.sunDir, hl = Math.hypot(sd[0], sd[1]) || 1e-3, L = 59 * 0.7, ux = sd[0] / hl * L, uy = sd[1] / hl * L;
+        const sx0 = cl(Math.floor(i0 - Math.max(0, ux)), 0, W - 1), sx1 = cl(Math.ceil(i1 - Math.min(0, ux)), 0, W - 1), sy0 = cl(Math.floor(j0 - Math.max(0, uy)), 0, H - 1), sy1 = cl(Math.ceil(j1 - Math.min(0, uy)), 0, H - 1);
+        for (let y = sy0; y <= sy1; y++) for (let x = sx0; x <= sx1; x++) A.shd[y * W + x] = this.shadowAt(x, y);
+        x0 = Math.min(x0, sx0); x1 = Math.max(x1, sx1); y0 = Math.min(y0, sy0); y1 = Math.max(y1, sy1);
+      }
+      // mesh rows/columns to redo (skirt included when the patch reaches the map edge)
+      const gi0 = x0 <= 0 ? 0 : x0 + EXT, gi1 = x1 >= W - 1 ? GW - 1 : x1 + EXT, gj0 = y0 <= 0 ? 0 : y0 + EXT, gj1 = y1 >= H - 1 ? A.GH - 1 : y1 + EXT;
+      for (let j = gj0; j <= gj1; j++) for (let i = gi0; i <= gi1; i++) this.terVertex(i, j);
+      const a = gj0 * GW, b = (gj1 + 1) * GW;   // whole rows go up in one piece
+      gl.bindBuffer(gl.ARRAY_BUFFER, A.bPos); gl.bufferSubData(gl.ARRAY_BUFFER, a * 12, A.pos, a * 3, (b - a) * 3);
+      gl.bindBuffer(gl.ARRAY_BUFFER, A.bNrm); gl.bufferSubData(gl.ARRAY_BUFFER, a * 12, A.nrm, a * 3, (b - a) * 3);
+      if (rg.shadow) { gl.bindBuffer(gl.ARRAY_BUFFER, A.bSh); gl.bufferSubData(gl.ARRAY_BUFFER, a * 4, A.sh, a, b - a); }
+      if (this.slopeOn) this.walkFlags(i0 - 1, i1, j0 - 1, j1);
+    }
     async loadMap(d, texBase = 'tex/') {
       const gl = this.gl;
-      const texReady = this.loadTextures(d, texBase);
+      const texReady = this.loadTextures(d, texBase); this._texKey = (d.tex || []).join('|');
       this.map = d;
       const W = d.W,
         H = d.H;
       this.W = W;
       this.H = H;
-      const q = new Uint16Array(b64(d.hm).buffer);
-      const hm = new Float32Array(W * H);
-      for (let i = 0; i < W * H; i++) hm[i] = d.hmin + (q[i] / 65535) * (d.hmax - d.hmin);
+      let hm;
+      if (d._hm instanceof Float32Array && d._hm.length === W * H) hm = d._hm;   // the map's exact heights, shared with the terrain brush
+      else { const q = new Uint16Array(b64(d.hm).buffer); hm = new Float32Array(W * H); for (let i = 0; i < W * H; i++) hm[i] = d.hmin + (q[i] / 65535) * (d.hmax - d.hmin); }
       this.hm = hm;
       const m1 = b64(d.m1),
         m2 = b64(d.m2),
@@ -1022,93 +1211,7 @@ void main(){ vec2 t=vW.xy/${TILE}.; ivec2 i=ivec2(floor(t)); vec2 f=fract(t);
         const el = (38 * Math.PI) / 180;
         this.sunDir = [sx * Math.cos(el), sy * Math.cos(el), Math.sin(el)];
       }
-      // terrain self-shadow by marching the heightmap toward the sun
-      const shd = new Float32Array(W * H);
-      const sd = this.sunDir,
-        hl = Math.hypot(sd[0], sd[1]) || 1e-3,
-        rise = (sd[2] / hl) * TILE;
-      for (let y = 0; y < H; y++)
-        for (let x = 0; x < W; x++) {
-          const h0 = hm[y * W + x];
-          let lit = 1;
-          for (let s = 1; s < 60; s++) {
-            const fx = x + (sd[0] / hl) * s * 0.7,
-              fy = y + (sd[1] / hl) * s * 0.7;
-            if (fx < 0 || fy < 0 || fx > W - 1 || fy > H - 1) break;
-            const h = this.hAt(fx * TILE, fy * TILE);
-            const need = h0 + rise * s * 0.7;
-            if (h > need) {
-              lit = Math.max(0, lit - Math.min(1, (h - need) / 60));
-              if (lit <= 0) break;
-            }
-          }
-          shd[y * W + x] = lit;
-        }
-      // mesh with an outer skirt so the world never ends in a void
-      const GW = W + EXT * 2,
-        GH = H + EXT * 2,
-        pos = new Float32Array(GW * GH * 3),
-        nrm = new Float32Array(GW * GH * 3),
-        sh = new Float32Array(GW * GH);
-      const cl = (v, a, b) => (v < a ? a : v > b ? b : v);
-      const H0 = (x, y) => hm[cl(y, 0, H - 1) * W + cl(x, 0, W - 1)];
-      let hMin = Infinity; for (let q = 0; q < W * H; q++) if (hm[q] < hMin) hMin = hm[q];
-      for (let j = 0; j < GH; j++)
-        for (let i = 0; i < GW; i++) {
-          const x = i - EXT,
-            y = j - EXT,
-            k = j * GW + i;
-          const out = Math.max(0, -x, -y, x - (W - 1), y - (H - 1));
-          const ox = out > 0 ? (x < 0 ? x * 1.0 : x > W - 1 ? W - 1 + (x - (W - 1)) * 1.0 : x) : x,
-            oy = out > 0 ? (y < 0 ? y : y > H - 1 ? y : y) : y;
-          pos[k * 3] = cl(ox, 0, W - 1) * TILE;
-          pos[k * 3 + 1] = cl(oy, 0, H - 1) * TILE;
-          pos[k * 3 + 2] = out > 0 ? hMin - 400 : H0(x, y);   // the map ends at its real edge: a clean cut down, no extra land around it
-          const dx = (H0(x + 1, y) - H0(x - 1, y)) / (2 * TILE),
-            dy = (H0(x, y + 1) - H0(x, y - 1)) / (2 * TILE);
-          const l = Math.hypot(dx, dy, 1);
-          nrm[k * 3] = -dx / l;
-          nrm[k * 3 + 1] = -dy / l;
-          nrm[k * 3 + 2] = 1 / l;
-          sh[k] = shd[cl(y, 0, H - 1) * W + cl(x, 0, W - 1)];
-        }
-      const idx = new Uint32Array((GW - 1) * (GH - 1) * 6);
-      let n = 0;
-      for (let j = 0; j < GH - 1; j++)
-        for (let i = 0; i < GW - 1; i++) {
-          const a = j * GW + i,
-            b = a + 1,
-            c = a + GW,
-            dd = c + 1;
-          idx[n++] = a;
-          idx[n++] = b;
-          idx[n++] = dd;
-          idx[n++] = a;
-          idx[n++] = dd;
-          idx[n++] = c;
-        }
-      if (this.ter) {
-        gl.deleteVertexArray(this.ter.vao);
-      }
-      const vao = gl.createVertexArray();
-      gl.bindVertexArray(vao);
-      const P = this.pTer.p;
-      const buf = (arr, name, size) => {
-        const b = gl.createBuffer();
-        gl.bindBuffer(gl.ARRAY_BUFFER, b);
-        gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW);
-        const l = gl.getAttribLocation(P, name);
-        gl.enableVertexAttribArray(l);
-        gl.vertexAttribPointer(l, size, gl.FLOAT, false, 0, 0);
-      };
-      buf(pos, 'aPos', 3);
-      buf(nrm, 'aNrm', 3);
-      buf(sh, 'aShd', 1);
-      const eb = gl.createBuffer();
-      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, eb);
-      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
-      gl.bindVertexArray(null);
-      this.ter = { vao, count: n };
+      this.buildTerrainMesh();
       this.buildTunnels(d);
       // material + colour textures
       const real = !!(d.tex && d.s1);
@@ -1946,6 +2049,9 @@ void main(){ vec2 t=vW.xy/${TILE}.; ivec2 i=ivec2(floor(t)); vec2 f=fract(t);
       gl.bindTexture(gl.TEXTURE_2D_ARRAY, this.texArr || null);
       gl.uniform1i(u.uTex, 3);
       gl.uniform1i(u.uReal, this.real ? 1 : 0);
+      gl.uniform1f(u.uGrid, this.gridOn ? 1 : 0);
+      gl.uniform1f(u.uSlope, this.slopeOn ? 1 : 0);
+      gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, this.walkTex || this.noise); gl.uniform1i(u.uWalk, 5);
       {
         const caps = this.caps || [], A = new Float32Array(96), B = new Float32Array(96);
         caps.forEach((c, k) => { A.set([c[0], c[1], c[2], c[6]], k * 4); B.set([c[3], c[4], c[5], c[7] || 0], k * 4); });
@@ -2400,7 +2506,7 @@ function phClearView(focusIc){   // turn the camera until nothing big stands bet
 function phDraw(){ if(!PH.on||!PH.r) return; const c=PH.cam, cp=Math.cos(c.pitch), eye=[c.tx-Math.cos(c.yaw)*cp*c.dist, c.ty-Math.sin(c.yaw)*cp*c.dist, c.tz+Math.sin(c.pitch)*c.dist];
   const g=PH.hAt?PH.hAt(eye[0],eye[1])+60:0; if(eye[2]<g) eye[2]=g;
   PH.r.draw(PH.items||[],{fov:1.0,eye,at:[c.tx,c.ty,c.tz],near:Math.max(4,c.dist*.01),far:PH.ter.WS*2.5},{bg:[.74,.79,.86,1],extra:PH.ground?[PH.ground]:[]}); }
-function closePhoto(){ $('#phAdd').style.display='none'; $('#phSaveMap').style.display='none'; $('#phUndo').style.display=$('#phRedo').style.display=$('#phMM').style.display=$('#phMiniBtn').style.display='none'; $('#phOptWrap').style.display='none'; $('#phOpts').classList.remove('open'); $('#phMini').classList.remove('on'); $('#photoMode').classList.remove('mini'); if(PR){ PR.sel=null; } { const ps=document.getElementById('phSel'); if(ps) ps.getContext('2d').clearRect(0,0,ps.width,ps.height); } setTimeout(()=>{ if(popSpin) popSpin.kick(); if(pbSpin) pbSpin.kick(); },0); $('#phTip').classList.remove('on'); $('#phFog').style.display='none';$('#phOcc').style.display='none';$('#phNav').style.display='none';$('#phNavAdd').style.display='none'; $('#photoMode').classList.remove('open'); PH.on=false; PH.real=false; if(PH.dirty2d){ PH.dirty2d=false; render(); } const c2=$('#phView2'); if(c2) c2.style.display='none'; $('#phView').style.display=''; }
+function closePhoto(){ $('#phTerWrap').style.display='none'; terToggle(false); $('#phAdd').style.display='none'; $('#phSaveMap').style.display='none'; $('#phUndo').style.display=$('#phRedo').style.display=$('#phMM').style.display=$('#phMiniBtn').style.display='none'; $('#phOptWrap').style.display='none'; $('#phOpts').classList.remove('open'); $('#phViewWrap').style.display='none'; $('#phViewMenu').classList.remove('open'); $('#phMini').classList.remove('on'); $('#photoMode').classList.remove('mini'); if(PR){ PR.sel=null; } { const ps=document.getElementById('phSel'); if(ps) ps.getContext('2d').clearRect(0,0,ps.width,ps.height); } setTimeout(()=>{ if(popSpin) popSpin.kick(); if(pbSpin) pbSpin.kick(); },0); $('#phTip').classList.remove('on'); $('#phFog').style.display='none';$('#phGrid').style.display='none';$('#phSlope').style.display='none';$('#phCheck').style.display='none';$('#phOcc').style.display='none';$('#phNav').style.display='none'; $('#photoMode').classList.remove('open'); PH.on=false; PH.real=false; if(PH.dirty2d){ PH.dirty2d=false; render(); } const c2=$('#phView2'); if(c2) c2.style.display='none'; $('#phView').style.display=''; }
 // ---- photo mode, the full version: the map rebuilt from its own .s2z with Lost in Savage's renderer
 const DRX3D='drx3d/', MODEL_SCALE=0.390625;
 const DRX_TEXIDX={"_bump_1024_grass_grassc":0,"_bump_1024_grass_grasse":1,"_bump_1024_grass_grassf":2,"_bump_1024_grass_grassg":0,"_bump_1024_grass_grassi":1,"_bump_1024_grass_grassj":2,"_bump_1024_grass_grassk":0,"_bump_1024_grass_grasswheata":1,"_bump_1024_grass_grasswheatc":2,"_bump_1024_grass_snowd":0,"_bump_1024_nograss_ng_acracked_light":1,"_bump_1024_nograss_ng_dirt2brown":2,"_bump_1024_nograss_ng_gravel":0,"_bump_1024_nograss_ng_grounda":1,"_bump_1024_nograss_ng_groundb":2,"_bump_1024_nograss_ng_groundc":0,"_bump_1024_nograss_ng_lava_dark":1,"_bump_1024_nograss_ng_lava_hot":2,"_bump_1024_nograss_ng_lpebbles":0,"_bump_1024_nograss_ng_mossy_stone":1,"_bump_1024_nograss_ng_road":2,"_bump_1024_nograss_ng_roadbrick":0,"_bump_1024_nograss_ng_rockb":1,"_bump_1024_nograss_ng_rockc":2,"_bump_1024_nograss_ng_rockd":0,"_bump_1024_nograss_ng_rocke":1,"_bump_1024_nograss_ng_rockf":2,"_bump_1024_nograss_ng_rockg":0,"_bump_1024_nograss_ng_water_bed_1_dark":1,"_bump_512_grass_deadleavesa":2,"_bump_512_grass_deadleavesb":0,"_bump_512_grass_deadleavesc":1,"_bump_512_grass_grassa":2,"_bump_512_grass_grassb":0,"_bump_512_grass_grassgreen":1,"_bump_512_grass_grasswheatb":2,"_bump_512_grass_grassydirtya":0,"_bump_512_grass_grassydirtyb":1,"_bump_512_grass_grassypaved":2,"_bump_512_grass_grassyrocky":0,"_bump_512_grass_snowa":1,"_bump_512_grass_snowb":2,"_bump_512_nograss_ng_acracked_dark":0,"_bump_512_nograss_ng_acracked_earth":1,"_bump_512_nograss_ng_dirt1red":2,"_bump_512_nograss_ng_lightdirt":0,"_bump_512_nograss_ng_lriverbed":1,"_bump_512_nograss_ng_mountainrock_gray":2,"_bump_512_nograss_ng_mountainrock_orange":0,"_bump_512_nograss_ng_mountainrock_salmon":1,"_bump_512_nograss_ng_mountainrock_ultimate":2,"_bump_512_nograss_ng_rocka":0,"_bump_512_nograss_ng_rockfacea":1,"_bump_512_nograss_ng_rockfaceb":2,"_bump_512_nograss_ng_sandb":0,"aztec_aztec_grass":1,"aztec_ng_aztec_dirt":2,"aztec_ng_mossy_cliff":0,"aztec_ng_mountain_rocks":1,"canyon_wall_ng_canyon_rocks":2,"canyon_wall_ng_sandstone_rocks":0,"canyon_wall_ng_sandstone_veins2_rocks":1,"canyon_wall_ng_sandstone_veins_rocks":2,"canyon_wall_ng_sandstone_yella":0,"grass_grass_1":1,"grass_grass_2":2,"grass_grass_3":0,"grass_grass_4":1,"grass_wheat":2,"mossgrass_mossgrass_1":0,"mossgrass_mossgrass_2":1,"mossgrass_mossgrass_3":2,"mossgrass_mossgrass_basic":0,"mossgrass_mossgrass_dirt":1,"mossgrass_mossgrass_double_bottom":2,"mossgrass_mossgrass_double_left":0,"mossgrass_mossgrass_double_right":1,"mossgrass_mossgrass_double_top":2,"pavement_ng_pavement1":0,"pavement_ng_pavement10":1,"pavement_ng_pavement11":2,"pavement_ng_pavement12":0,"pavement_ng_pavement2":1,"pavement_ng_pavement3":2,"pavement_ng_pavement4":0,"pavement_ng_pavement5":1,"pavement_ng_pavement6":2,"pavement_ng_pavement7":0,"pavement_ng_pavement8":1,"pavement_ng_pavement9":2,"samurai_grass":0,"samurai_grass2":1,"samurai_ng_dirt2":2,"snow_finesnow_test":0,"snow_nm_ng_snow_dirt":1,"snow_roughsnow1":2,"snow_snow":0,"snow_snow1_1":1,"snow_snow2_1":2,"snow_snow3_1":0,"snow_snow_cliff":1,"tiledgrassroads2_m_azg_grass":2,"tiledgrassroads2_ng_m_az_pine":0,"tiledgrassroads2_ng_m_azg_botleft":1,"tiledgrassroads2_ng_m_azg_botleft_corner":2,"tiledgrassroads2_ng_m_azg_botmid":0,"tiledgrassroads2_ng_m_azg_botright":1,"tiledgrassroads2_ng_m_azg_botright_corner":2,"tiledgrassroads2_ng_m_azg_midleft":0,"tiledgrassroads2_ng_m_azg_midright":1,"tiledgrassroads2_ng_m_azg_road_botblend":2,"tiledgrassroads2_ng_m_azg_road_botleft":0,"tiledgrassroads2_ng_m_azg_road_botright":1,"tiledgrassroads2_ng_m_azg_road_leftblend":2,"tiledgrassroads2_ng_m_azg_road_leftright":0,"tiledgrassroads2_ng_m_azg_road_leftt":1,"tiledgrassroads2_ng_m_azg_road_rightblend":2,"tiledgrassroads2_ng_m_azg_road_topblend":0,"tiledgrassroads2_ng_m_azg_road_topleft":1,"tiledgrassroads2_ng_m_azg_road_topright":2,"tiledgrassroads2_ng_m_azg_road_topt":0,"tiledgrassroads2_ng_m_azg_road_updown":1,"tiledgrassroads2_ng_m_azg_topleft":2,"tiledgrassroads2_ng_m_azg_topleft_corner":0,"tiledgrassroads2_ng_m_azg_topmid":1,"tiledgrassroads2_ng_m_azg_topright":2,"tiledgrassroads2_ng_m_azg_topright_corner":0,"tiledgrassroads2_ng_m_azg_xsection":1,"tiledgrassroads2_ng_m_gr_dirt":2,"tiledgrassroads2_ng_m_moss_stone":0,"tiledgrassroads_handgrass2":1,"tiledgrassroads_ng_dirt":2,"tiledgrassroads_nm_moss_grass":0,"tiledgrassroads_nm_ng_blcornersm":1,"tiledgrassroads_nm_ng_brcornersm":2,"tiledgrassroads_nm_ng_broadblend":0,"tiledgrassroads_nm_ng_cross":1,"tiledgrassroads_nm_ng_dirtbl":2,"tiledgrassroads_nm_ng_dirtbottom":0,"tiledgrassroads_nm_ng_dirtbr":1,"tiledgrassroads_nm_ng_dirtleftedge":2,"tiledgrassroads_nm_ng_dirtright":0,"tiledgrassroads_nm_ng_dirttlcorner":1,"tiledgrassroads_nm_ng_dirttop":2,"tiledgrassroads_nm_ng_dirttrcorner":0,"tiledgrassroads_nm_ng_handgrassroad":1,"tiledgrassroads_nm_ng_handgrassroadbrcorner":2,"tiledgrassroads_nm_ng_handgrassroadlrcorner":0,"tiledgrassroads_nm_ng_handgrassroadside":1,"tiledgrassroads_nm_ng_handgrassroadtlcorner":2,"tiledgrassroads_nm_ng_handgrassroadtrcorner":0,"tiledgrassroads_nm_ng_handgrasstshape":1,"tiledgrassroads_nm_ng_handgrasstshapeleft":2,"tiledgrassroads_nm_ng_handgrasstshaperight":0,"tiledgrassroads_nm_ng_handgrasstshapeupsidedown":1,"tiledgrassroads_nm_ng_leftroadblend":2,"tiledgrassroads_nm_ng_orientationcheck":0,"tiledgrassroads_nm_ng_rightroadblend":1,"tiledgrassroads_nm_ng_stoneroad":2,"tiledgrassroads_nm_ng_tlcornersm":0,"tiledgrassroads_nm_ng_toproadblend":1,"tiledgrassroads_nm_ng_trcornersm":2,"tiledgrassroads_nm_ng_wheat":0,"tiledgrassroads_nm_ng_wheatbright":1,"tropical_ng_tropicalsand":2,"tropical_ng_tropicalsand_512x512":0,"tropical_tropicalgrass":1,"tropical_tropicalgrass_512x512":2,"western_ng_dirt":0,"western_ng_dirt2":1,"western_ng_linedstone":2,"western_ng_riverbed":0,"western_ng_sandrockwall":1,"western_ng_scortched_earth":2,"wheat2_m_azw_pine_botleft":0,"wheat2_m_azw_pine_botleft_corner":1,"wheat2_m_azw_pine_botmid":2,"wheat2_m_azw_pine_botright":0,"wheat2_m_azw_pine_botright_corner":1,"wheat2_m_azw_pine_midleft":2,"wheat2_m_azw_pine_midright":0,"wheat2_m_azw_pine_topleft":1,"wheat2_m_azw_pine_topleft_corner":2,"wheat2_m_azw_pine_topmid":0,"wheat2_m_azw_pine_topright":1,"wheat2_m_azw_pine_topright_corner":2,"wheat2_m_azw_pine_wheat":0,"wheat2_m_azw_wheat":1,"wheat2_ng_m_azw_botleft":2,"wheat2_ng_m_azw_botleft_corner":0,"wheat2_ng_m_azw_botmid":1,"wheat2_ng_m_azw_botright":2,"wheat2_ng_m_azw_botright_corner":0,"wheat2_ng_m_azw_midleft":1,"wheat2_ng_m_azw_midright":2,"wheat2_ng_m_azw_road_botblend":0,"wheat2_ng_m_azw_road_botleft":1,"wheat2_ng_m_azw_road_botright":2,"wheat2_ng_m_azw_road_bott":0,"wheat2_ng_m_azw_road_leftblend":1,"wheat2_ng_m_azw_road_leftright":2,"wheat2_ng_m_azw_road_topleft":0,"wheat2_ng_m_azw_road_topright":1,"wheat2_ng_m_azw_road_topt":2,"wheat2_ng_m_azw_road_updown":0,"wheat2_ng_m_azw_topleft":1,"wheat2_ng_m_azw_topleft_corner":2,"wheat2_ng_m_azw_topmid":0,"wheat2_ng_m_azw_topright":1,"wheat2_ng_m_azw_topright_corner":2,"wheat_nm_ng_wheatbmiddle":0,"wheat_nm_ng_wheatdark":1,"wheat_nm_ng_wheateftroadblend":2,"wheat_nm_ng_wheatllcorner":0,"wheat_nm_ng_wheatlmiddle":1,"wheat_nm_ng_wheatlrcorner":2,"wheat_nm_ng_wheatrightroadblend":0,"wheat_nm_ng_wheatrmiddle":1,"wheat_nm_ng_wheatroad":2,"wheat_nm_ng_wheatroadblcorner":0,"wheat_nm_ng_wheatroadbrcorner":1,"wheat_nm_ng_wheatroadcross":2,"wheat_nm_ng_wheatroadside":0,"wheat_nm_ng_wheatroadtlcorner":1,"wheat_nm_ng_wheatroadtrcorner":2,"wheat_nm_ng_wheatroadtshape":0,"wheat_nm_ng_wheatroadtshapeleft":1,"wheat_nm_ng_wheatroadtshaperight":2,"wheat_nm_ng_wheatroadtshapeupsidedown":0,"wheat_nm_ng_wheatscornerbl":1,"wheat_nm_ng_wheatscornerbr":2,"wheat_nm_ng_wheatscornerul":0,"wheat_nm_ng_wheatscornerur":1,"wheat_nm_ng_wheatulcorner":2,"wheat_nm_ng_wheatumiddle":0,"wheat_nm_ng_wheaturcorner":1,"wheat_nm_wheatbright":2};
@@ -2424,27 +2530,36 @@ function parseCarves(txt){ const out=[];
   return out.slice(0,64); }
 // the height of a carved shape's floor at a point along it (t from 0 at the start to 1 at the end), or null if it's round
 const carveFloorZ=(c,t)=>c[7]>0?c[2]+(c[5]-c[2])*t-c[7]:null;
+// the terrain types (shdref slots per height point, two layers blended by .am, a third by .am2) as the 3D view's list of textures
+const terKey=pth=>{ const v=String(pth).toLowerCase(); return v.includes('textures/terrain/')?v.split('textures/terrain/')[1].replace(/\.[^.]*$/,'').replace(/[^a-z0-9]+/g,'_'):''; };
+function texDerive({N,sm,sm2,am,sm3,am2,shdPath}){ const keys={}; for(const [i,pth] of Object.entries(shdPath)){ const k=terKey(pth); if(k) keys[+i]=k; }
+  const flag=new Uint8Array(256); for(let i=0;i<N;i++){ flag[sm[i]]=1; if(am[i]>0) flag[sm2[i]]=1; } const used=[]; for(let i=0;i<256;i++) if(flag[i]) used.push(i);   // a flag table, not a Set: fast on big maps
+  const tex=[], remap=new Uint8Array(256); for(const i of [...used].sort((a,b)=>a-b)){ remap[i]=tex.length; tex.push(keys[i]||''); }
+  const s1=new Uint8Array(N), s2=new Uint8Array(N); for(let i=0;i<N;i++){ s1[i]=remap[sm[i]]; s2[i]=remap[sm2[i]]; }
+  let s3=null, a2=am2;
+  if(sm3&&am2&&am2.some(v=>v>0)){ a2=am2.slice(); const r3=new Uint8Array(256), u3=new Set(); for(let i=0;i<N;i++) if(a2[i]>0) u3.add(sm3[i]);
+    for(const i of u3){ const k=keys[i]; if(!k){ for(let j=0;j<N;j++) if(sm3[j]===i) a2[j]=0; continue; } if(!tex.includes(k)) tex.push(k); r3[i]=tex.indexOf(k); }
+    s3=new Uint8Array(N); for(let i=0;i<N;i++) s3[i]=r3[sm3[i]]; } else a2=null;
+  return {tex,s1,s2,s3,am2:a2}; }
 async function drxMapData(bytes){
   const z=await readZip(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength));
   const pick=ext=>z.names.find(n=>n.toLowerCase().endsWith(ext)&&!/-hd\//i.test(n));
   const rd=async ext=>{ const n=pick(ext); return n?await z.read(n):null; };
   const hb=await rd('.hm'); if(!hb||hb.byteLength<8) throw new Error('No heightmap in this map'); const dv=new DataView(hb.buffer,hb.byteOffset,hb.byteLength), W=dv.getInt32(0,true), H=dv.getInt32(4,true), N=W*H;
   if(!(W>1&&H>1&&W<=4096&&H<=4096&&hb.byteLength>=8+N*4)) throw new Error('Heightmap looks damaged.');
-  const hm=new Float32Array(N); let hmin=Infinity,hmax=-Infinity; for(let i=0;i<N;i++){ const v=dv.getFloat32(8+i*4,true)*1000; hm[i]=v; if(v<hmin) hmin=v; if(v>hmax) hmax=v; }
+  const hm=new Float32Array(N); let hmin=Infinity,hmax=-Infinity; for(let i=0;i<N;i++){ const v=dv.getFloat32(8+i*4,true)*1000; hm[i]=v; }
+  const hm0=hm.slice(), TD=map&&map.terDelta; if(TD&&TD.length===N) for(let i=0;i<N;i++) hm[i]+=TD[i]*1000;   // your reshaping with the terrain brush
+  for(let i=0;i<N;i++){ const v=hm[i]; if(v<hmin) hmin=v; if(v>hmax) hmax=v; }
   const q16=new Uint16Array(N); for(let i=0;i<N;i++) q16[i]=Math.round((hm[i]-hmin)/Math.max(hmax-hmin,1e-6)*65535);
   const grid=(b,ch=1)=>{ if(!b) return null; const v=new DataView(b.buffer,b.byteOffset,b.byteLength), w=v.getInt32(0,true), h=v.getInt32(4,true); if(w!==W||h!==H) return null; return b.slice(8,8+N*ch); };
   const cm=grid(await rd('.cm'),3)||new Uint8Array(N*3).fill(180);
-  const sm=grid(await rd('.sm'))||new Uint8Array(N), sm2=grid(await rd('.sm2'))||new Uint8Array(N), am=grid(await rd('.am'))||new Uint8Array(N);
+  let sm=grid(await rd('.sm'))||new Uint8Array(N), sm2=grid(await rd('.sm2'))||new Uint8Array(N), am=grid(await rd('.am'))||new Uint8Array(N);
   let sm3=grid(await rd('.sm3')), am2=grid(await rd('.am2'));
-  const keys={}; const shd=new TextDecoder('latin1').decode((await rd('.shdref'))||new Uint8Array());
-  for(const m of shd.matchAll(/(\d+)\s*=\s*(\S+)/g)){ const v=m[2].toLowerCase(); if(v.includes('textures/terrain/')) keys[+m[1]]=v.split('textures/terrain/')[1].replace(/\.[^.]*$/,'').replace(/[^a-z0-9]+/g,'_'); }
-  const used=new Set(sm); for(let i=0;i<N;i++) if(am[i]>0) used.add(sm2[i]);
-  const tex=[], remap=new Uint8Array(256); for(const i of [...used].sort((a,b)=>a-b)){ remap[i]=tex.length; tex.push(keys[i]||''); }
-  const s1=new Uint8Array(N), s2=new Uint8Array(N); for(let i=0;i<N;i++){ s1[i]=remap[sm[i]]; s2[i]=remap[sm2[i]]; }
-  let s3=null;
-  if(sm3&&am2&&am2.some(v=>v>0)){ am2=am2.slice(); const r3=new Uint8Array(256), u3=new Set(); for(let i=0;i<N;i++) if(am2[i]>0) u3.add(sm3[i]);
-    for(const i of u3){ const k=keys[i]; if(!k){ for(let j=0;j<N;j++) if(sm3[j]===i) am2[j]=0; continue; } if(!tex.includes(k)) tex.push(k); r3[i]=tex.indexOf(k); }
-    s3=new Uint8Array(N); for(let i=0;i<N;i++) s3[i]=r3[sm3[i]]; } else am2=null;
+  const shdPath={}, shdTxt=new TextDecoder('latin1').decode((await rd('.shdref'))||new Uint8Array());
+  for(const m of shdTxt.matchAll(/(\d+)\s*=\s*(\S+)/g)) shdPath[+m[1]]=m[2];
+  const texOrig={sm:sm.slice(),sm2:sm2.slice(),am:am.slice(),am2:am2?am2.slice():null,shd:{...shdPath}};
+  const TP=map&&map.texPaint; if(TP&&TP.sm&&TP.sm.length===N){ sm=TP.sm.slice(); sm2=TP.sm2.slice(); am=TP.am.slice(); if(TP.am2){ am2=TP.am2.slice(); sm3=sm3||new Uint8Array(N); } Object.assign(shdPath,TP.shd); }   // terrain types you painted in 3D
+  const am2raw=am2, tx=texDerive({N,sm,sm2,am,sm3,am2,shdPath}); const {tex,s1,s2,s3}=tx; am2=tx.am2;
   // lighting, fog and sky from the map's own config
   const cfgN=z.names.filter(n=>/\.cfg$/i.test(n)&&!/tod\.cfg$/i.test(n)&&!/-hd\//i.test(n)&&!/config_(server|client)\.cfg$/i.test(n));
   const cfg={}; for(const n of cfgN) for(const m of new TextDecoder('latin1').decode(await z.read(n)).matchAll(/set (\S+) "?([^"\s]*)"?/g)) cfg[m[1]]=m[2];
@@ -2469,20 +2584,21 @@ async function drxMapData(bytes){
   const carves=[]; const cv=await rd('.carve');
   if(cv) carves.push(...parseCarves(new TextDecoder('latin1').decode(cv)));
   const walk=new Uint8Array(Math.ceil((W-1)*(H-1)/8)).fill(255);
-  return {name:map.name,W,H,hmin,hmax,hm:new Uint8Array(q16.buffer),cm,m1:new Uint8Array(N),m2:new Uint8Array(N),am,walk,env,objs:[],s1,s2,tex,s3,am2,rn:[],ro:[],ros:8,carves,_hm:hm,_lines:lines,_occ:occ,_nav:nav};
+  return {name:map.name,W,H,hmin,hmax,hm:new Uint8Array(q16.buffer),cm,m1:new Uint8Array(N),m2:new Uint8Array(N),am,walk,env,objs:[],s1,s2,tex,s3,am2,rn:[],ro:[],ros:8,carves,_hm:hm,_hm0:hm0,_sm:sm,_sm2:sm2,_am:am,_sm3:sm3,_am2:am2raw,_shd:shdPath,_texOrig:texOrig,_lines:lines,_occ:occ,_nav:nav};
 }
 function drxObjects(d,MI){   // the map's objects as they stand now: your moves, turns, deletions and new props included
-  const W=d.W,H=d.H,hm=d._hm, hAt=(x,y)=>{ const fx=clamp(x/100,0,W-1.001), fy=clamp(y/100,0,H-1.001), i=fx|0, j=fy|0, u=fx-i, v=fy-j;
-    return (hm[j*W+i]*(1-u)+hm[j*W+i+1]*u)*(1-v)+(hm[(j+1)*W+i]*(1-u)+hm[(j+1)*W+i+1]*u)*v; };
+  const W=d.W,H=d.H,hm=d._hm, at=a=>(x,y)=>{ const fx=clamp(x/100,0,W-1.001), fy=clamp(y/100,0,H-1.001), i=fx|0, j=fy|0, u=fx-i, v=fy-j;
+    return (a[j*W+i]*(1-u)+a[j*W+i+1]*u)*(1-v)+(a[(j+1)*W+i]*(1-u)+a[(j+1)*W+i+1]*u)*v; }, hAt=at(hm), hAt0=at(d._hm0||hm);
+  const zNow=(o,n)=>REF_RE.test(n)&&Math.abs(o.z||0)<.01?o.z:(o.z||0)+hAt(o.x,o.y)-hAt0(o.x,o.y);   // objects keep sitting on ground you reshaped
   const WS=W*100, list=[], byOi=new Map(); for(const ic of icons) if(ic.oi!=null&&ic.src==='map') byOi.set(ic.oi,ic);
   const ok=n=>n==='navfloodfillpoint'?!!PR.navOn:SOUND_RE.test(n)?true:(MI[n]||PROPS[n])&&!DRX_SKIP.test(n);
   (map.objs||[]).forEach((o,oi)=>{ const n=o.n.toLowerCase(), tl=d._lines[oi]||{tx:0,ty:0};
     if(map.iconOi&&map.iconOi.has(oi)){ const ic=byOi.get(oi); if(!ic||ic.del3) return;   // deleted
       const E=phE(ic);
       if(ic.moved||ic.wsc!=null||ic.zoff!=null||ic.wx!=null||ic.wrot!=null||Math.abs(E.x/R*WS-o.x)>2||Math.abs((R-E.y)/R*WS-o.y)>2||Math.abs(((E.rot||0)-(o.rot||0))%360)>.5){ const x=E.x/R*WS, y=(R-E.y)/R*WS;
-        list.push({n,x,y,z:hAt(x,y)+(ic.zoff!=null?ic.zoff:(o.z||0)-hAt(o.x,o.y)),rot:E.rot||0,sc:ic.wsc!=null?ic.wsc:ic.t==='prop'?(ic.sc||o.sc||1):(o.sc||1),tx:tl.tx,ty:tl.ty,ic,oi}); return; }
-      list.push({n,x:o.x,y:o.y,z:o.z,rot:o.rot,sc:o.sc,tx:tl.tx,ty:tl.ty,ic,oi}); return; }
-    list.push({n,x:o.x,y:o.y,z:o.z,rot:o.rot,sc:o.sc,tx:tl.tx,ty:tl.ty,oi}); });
+        list.push({n,x,y,z:hAt(x,y)+(ic.zoff!=null?ic.zoff:(o.z||0)-hAt0(o.x,o.y)),rot:E.rot||0,sc:ic.wsc!=null?ic.wsc:ic.t==='prop'?(ic.sc||o.sc||1):(o.sc||1),tx:tl.tx,ty:tl.ty,ic,oi}); return; }
+      list.push({n,x:o.x,y:o.y,z:zNow(o,n),rot:o.rot,sc:o.sc,tx:tl.tx,ty:tl.ty,ic,oi}); return; }
+    list.push({n,x:o.x,y:o.y,z:zNow(o,n),rot:o.rot,sc:o.sc,tx:tl.tx,ty:tl.ty,oi}); });
   for(const ic of icons){ if(ic.oi!=null&&ic.src==='map') continue; if(ic.del3||ic.mmOnly||ic.link||/^(cave|water|text|label|arrow)$/.test(ic.t)) continue;
     const o=ic.t==='base'?['command_center',.75]:ic.t==='prop'?[ic.n,ic.sc||1]:objFor(ic); if(!o||!o[0]) continue; const E=phE(ic), x=E.x/R*WS, y=(R-E.y)/R*WS;
     list.push({n:String(o[0]).toLowerCase(),x,y,z:hAt(x,y)+(ic.zoff||0),rot:E.rot||0,sc:ic.wsc!=null?ic.wsc:o[1]||1,tx:0,ty:0,ic}); }
@@ -2515,7 +2631,7 @@ function PHQ(){ return PH_QUAL[phQKey()]; }
 async function openPhotoReal(focusIc,bytes){
   const el=$('#photoMode'); el.classList.add('open'); PH.on=true; PH.real=true; $('#phNote').textContent='Building the map in 3D…';
   $('#phView').style.display='none'; let cv=$('#phView2'); if(!cv){ cv=document.createElement('canvas'); cv.id='phView2'; $('#phView').after(cv); phWire2(cv); } cv.style.display='block';
-  const fit=()=>{ const r=cv.getBoundingClientRect(), dpr=Math.min(PHQ().scale,(devicePixelRatio||1)*(PHQ().scale<1?PHQ().scale:1)); cv.width=Math.max(160,Math.round(r.width*dpr)); cv.height=Math.max(120,Math.round(r.height*dpr)); if(PR.R) phRender(); }; fit(); PH.fit=fit;
+  const fit=()=>{ const r=cv.getBoundingClientRect(), dpr=Math.min(PHQ().scale,(devicePixelRatio||1)*(PHQ().scale<1?PHQ().scale:1))*(PR.dyn||1); cv.width=Math.max(160,Math.round(r.width*dpr)); cv.height=Math.max(120,Math.round(r.height*dpr)); if(PR.R) phRender(); }; fit(); PH.fit=fit;
   try{
     if(!PR.R){ PR.R=new SavageRenderer(cv); PR.R.asset=async(kind,k)=>{ if(kind==='fol') return (await drxGet('foliage.json'))[k]||null; const c=DRX_TEXIDX[k]; return c==null?null:(await drxGet('tex'+c+'.json'))[k]||null; }; }
     const R3=PR.R;
@@ -2548,17 +2664,26 @@ async function openPhotoReal(focusIc,bytes){
         if(!best||hit<best.hit-1e-6) best={hit,e,vx,vy}; if(hit===0) break; }
       if(!best) best={e:[bx+ux*450,by+uy*450,gb+280],vx:ux,vy:uy};
       R3.eye=best.e; R3.yaw=Math.atan2(-best.vx,-best.vy); R3.pitch=-.2; }
-    PR.fog0=null; $('#phFog').textContent='Fog: on'; $('#phFog').style.display=''; PR.occOn=false; $('#phOcc').textContent='Occluders: off'; $('#phOcc').classList.remove('hl'); $('#phOcc').style.display=''; PR.navOn=false; $('#phNav').textContent='Nav points: off'; $('#phNav').classList.remove('hl'); $('#phNav').style.display=''; $('#phNavAdd').style.display='none'; $('#phAdd').style.display=PROPS_ON?'':'none'; $('#phSaveMap').style.display=syncable()?'':'none'; $('#phUndo').style.display=$('#phRedo').style.display=''; $('#phMM').style.display=syncable()||map?'':'none'; phMMButton(); phHist(); $('#phMiniBtn').style.display=''; $('#phOptWrap').style.display=''; phOptSync(); phMiniOpen(true);   /* the minimap always starts open in 3D (M or × hides it) */ PR.walk=false;
+    PR.fog0=null; $('#phFog').textContent='Fog: on'; $('#phFog').style.display=''; $('#phGrid').style.display=''; phSetGrid(!!PR.gridOn); $('#phSlope').style.display=''; $('#phCheck').style.display=''; phSetSlope(!!PR.slopeOn); setTimeout(phViewMark,0); PR.occOn=false; $('#phOcc').textContent='Occluders: off'; $('#phOcc').classList.remove('hl'); $('#phOcc').style.display=''; PR.navOn=false; $('#phNav').textContent='Nav points: off'; $('#phNav').classList.remove('hl'); $('#phNav').style.display='';  $('#phAdd').style.display=PROPS_ON?'':'none'; $('#phSaveMap').style.display=syncable()?'':'none'; $('#phUndo').style.display=$('#phRedo').style.display=''; $('#phMM').style.display=syncable()||map?'':'none'; phMMButton(); phHist(); $('#phMiniBtn').style.display=''; $('#phOptWrap').style.display=''; $('#phViewWrap').style.display=''; phOptSync(); phMiniOpen(true); $('#phTerWrap').style.display=''; terToggle(false);   /* the minimap always starts open in 3D (M or × hides it) */ PR.walk=false;
     PR.lastGrass=null; phGrass(); phRender();
     phSelNote();
   }catch(e){ console.warn(e); $('#phNote').textContent='Couldn’t build the full 3D view ('+e.message+'). Showing the simple one.'; PH.real=false; cv.style.display='none'; $('#phView').style.display=''; return openPhotoSimple(focusIc); } }
 function phRender(){ if(!PH.on||!PH.real||!PR.R||!PR.R.ter) return; if(PR.raf||PR.rto) return;
-  const go=()=>{ PR.rto=0; PR.raf=requestAnimationFrame(()=>{ PR.raf=0; if(!PH.on||!PR.R) return; PR.lastF=performance.now(); PR.R.render(); phDrawSel(); phMiniDraw(); }); };
+  const go=()=>{ PR.rto=0; PR.raf=requestAnimationFrame(()=>{ PR.raf=0; if(!PH.on||!PR.R) return; const t=performance.now(); phPace(t-(PR.motionT||0)<400?t-(PR.lastF||0):-1); PR.lastF=t; PR.R.render(); phDrawSel(); phMiniDraw(); }); };   // frames are only judged while you fly or look around
   const wait=PR.lastF?1000/PHQ().fps-(performance.now()-PR.lastF):0;   // a frame cap: no more frames than the quality allows
   if(wait>4) PR.rto=setTimeout(go,wait); else go(); }
+// Automatic resolution: while you move, if frames keep coming slower than ~15 a second the 3D view draws fewer pixels
+// (down to 60% of Low); when there's plenty of time again it goes back up. Weak laptops stay usable without a setting.
+function phPace(gap){ if(gap<0||gap>3000||TB.iv){ PR.paceN=0; PR.paceT=0; return; }   // only judge steady movement, not the brush (that's not drawing)
+  PR.paceN=(PR.paceN||0)+1; PR.paceT=(PR.paceT||0)+gap; if(PR.paceN<8) return;
+  const avg=PR.paceT/PR.paceN, goal=1000/PHQ().fps; PR.paceN=0; PR.paceT=0; const d0=PR.dyn||1;
+  if(avg>Math.max(66,goal*2)&&d0>.6){ PR.dyn=Math.max(.6,d0-.15); PR.paceGood=0; }
+  else if(avg<goal*1.25&&d0<1){ PR.paceGood=(PR.paceGood||0)+1; if(PR.paceGood>=3){ PR.dyn=Math.min(1,d0+.1); PR.paceGood=0; } }
+  else PR.paceGood=0;
+  if(PR.dyn!==d0&&PH.fit) setTimeout(PH.fit,0); }
 function phGrass(){ const R3=PR.R, e=R3.eye, g=PR.hAt(e[0],e[1]); if(!PHQ().grass||e[2]-g>700){ R3.showGrass=false; return; } R3.showGrass=true;
   if(!PR.lastGrass||Math.hypot(e[0]-PR.lastGrass[0],e[1]-PR.lastGrass[1])>350){ PR.lastGrass=[e[0],e[1]]; try{ R3.grass(e[0],e[1]); }catch(err){} } }
-function phFly(f,r,u){ const R3=PR.R, cy=Math.cos(R3.yaw), sy=Math.sin(R3.yaw), cp=Math.cos(R3.pitch), sp=Math.sin(R3.pitch), e=R3.eye, WS=PR.d.W*100;
+function phFly(f,r,u){ PR.motionT=performance.now(); const R3=PR.R, cy=Math.cos(R3.yaw), sy=Math.sin(R3.yaw), cp=Math.cos(R3.pitch), sp=Math.sin(R3.pitch), e=R3.eye, WS=PR.d.W*100;
   const p0=e.slice(), inT=(x,y,z)=>{ const g=PR.hAt(x,y); return z<g-20&&R3.inTunnel(x,y,Math.min(z,g-1),20); }, rock=(x,y,z)=>{ const g=PR.hAt(x,y); return z<g-20&&!R3.inTunnel(x,y,Math.min(z,g-1),20); }, was=inT(p0[0],p0[1],p0[2]);
   e[0]=clamp(e[0]+sy*cp*f+cy*r,-WS*.3,WS*1.3); e[1]=clamp(e[1]+cy*cp*f-sy*r,-WS*.3,WS*1.3); e[2]+=sp*f+u;
   if(was&&rock(e[0],e[1],e[2])){   // inside a tunnel the walls stop you, instead of popping you up onto the ground above (out through the mouth is fine)
@@ -2608,7 +2733,8 @@ function phTunFloor(x,y){ let f=null; for(const c of (PR.d&&PR.d.carves)||[]){ c
 // the surface a point found by phGroundAt stands on: a tunnel's floor when it's under the terrain, otherwise the terrain
 function phSurfZ(x,y,hitZ){ const h=PR.hAt(x,y); if(hitZ!=null&&hitZ<h-20){ const f=phTunFloor(x,y); if(f!=null) return f; } return h; }
 function phGroundAt(cx,cy){ const {o,d}=phRay(cx,cy); for(let t=10;t<20000;t+=t<600?8:25){ const p=[o[0]+d[0]*t,o[1]+d[1]*t,o[2]+d[2]*t]; if(p[2]<=PR.hAt(p[0],p[1])&&!phInCap(p)) return p; } return null; }
-function phDrawSel(){ const c=$('#phSel'); if(!c) return; const r=c.getBoundingClientRect(); if(c.width!==Math.round(r.width)){ c.width=Math.round(r.width); c.height=Math.round(r.height); } const x=c.getContext('2d'); x.clearRect(0,0,c.width,c.height);
+function phDrawSel(){ phDrawSel0(); terRing(); chkDraw3D(); }   // the terrain brush's circle goes on top
+function phDrawSel0(){ const c=$('#phSel'); if(!c) return; const r=c.getBoundingClientRect(); if(c.width!==Math.round(r.width)){ c.width=Math.round(r.width); c.height=Math.round(r.height); } const x=c.getContext('2d'); x.clearRect(0,0,c.width,c.height);
   // sound objects can't be seen in the game, so 3D marks them: a little speaker where each ambient sound plays
   if(PR.soundsFor!==map){ PR.soundsFor=map; PR.sounds=((map&&map.objs)||[]).filter(o=>SOUND_RE.test(o.n)).map(o=>({x:o.x,y:o.y,z:o.z||0,n:o.n})); }
   const seen=(p)=>{ const e=PR.R.eye, d=Math.hypot(p[0]-e[0],p[1]-e[1],p[2]-e[2]), n=Math.max(2,Math.ceil(d/50)); for(let k=1;k<n;k++){ const t=k/n, x0=e[0]+(p[0]-e[0])*t, y0=e[1]+(p[1]-e[1])*t, z0=e[2]+(p[2]-e[2])*t; if(PR.hAt(x0,y0)>z0+8) return false; } return true; };   // hidden behind walls and hills
@@ -2702,6 +2828,315 @@ async function phRebuild(now){ if(!now){ if(phRebuildT) return; phRebuildT=setTi
   const R3=PR.R, d=PR.d, o=drxObjects(d,R3.mIndex.models); d.rn=o.rn; d.ro=o.ro; PR.list=o.list;
   const missing=o.rn.filter(n=>!R3.mIndex.models[n]&&!(R3.extra&&R3.extra.models[n])); if(missing.length){ const ex=await drxExtraModels(missing,R3.mIndex.models); for(const k of ['models','g','tex','texData']) Object.assign(R3.extra[k],ex[k]); } addNavModel(R3.extra);
   await R3.loadReal(d,DRX3D); if(PR.sel){ const s=PR.sel; PR.sel=o.list.find(it=>(s.ic&&it.ic===s.ic)||(s.oi!=null&&it.oi===s.oi))||null; } phRender(); phSelNote(); }
+// The terrain brush in 3D, like the map editor's: raise, lower, smooth (blend a sharp edge into a slope units can walk
+// up) or flatten the ground. It reshapes the map's height points (100 apart); the change is kept as an offset from the
+// map you loaded (map.terDelta), so it shows straight away, survives a rebuild, undoes, and Save map changes writes it in.
+const TB={on:false,mode:'raise',size:400,str:40,tiles:2,step:'50',mir:'off',shape:'circle',edge:'soft',plane:'auto',planeZ:null,slot:'to',from:null,seed:1};
+function terToggle(on){ TB.on=!!on; const b=$('#phTer'); if(b) b.classList.toggle('hl',TB.on); const p=$('#phTerPanel'); if(p) p.classList.toggle('open',TB.on);
+  const cv=$('#phView2'); if(cv) cv.style.cursor=TB.on?'crosshair':'grab'; if(TB.on) tpSync(); if(PR.R) phDrawSel(); }
+// the terrain editor panel: tool grid, brush settings, materials
+function tpSync(){ const p=$('#phTerPanel'); if(!p) return; const bar=$('#photoMode .ph-bar'); if(bar){ const t=Math.round(bar.getBoundingClientRect().bottom+8); p.style.top=t+'px'; p.style.maxHeight=`calc(100% - ${t+14}px)`; }
+  p.querySelectorAll('[data-ter]').forEach(x=>x.classList.toggle('hl',x.dataset.ter===TB.mode));
+  p.querySelectorAll('.tp-seg').forEach(g=>g.querySelectorAll('button').forEach(x=>x.classList.toggle('hl',TB[g.dataset.opt]===x.dataset.v)));
+  p.querySelectorAll('.tp-rmp').forEach(x=>x.style.display=TB.mode==='ramp'?'':'none');
+  const tl=TB.shape==='tiles'; p.querySelectorAll('.tp-flat').forEach(x=>x.style.display=TB.mode==='flatten'?'':'none'); p.querySelectorAll('.tp-rd').forEach(x=>x.style.display=tl?'none':''); p.querySelectorAll('.tp-nt').forEach(x=>x.style.display=tl?'':'none'); p.querySelectorAll('.tp-st').forEach(x=>x.style.display=tl&&(TB.mode==='raise'||TB.mode==='lower')?'':'none'); $('#phTerZ').disabled=TB.plane!=='manual';
+  const mat=TB.mode==='paint'||TB.mode==='replace'; p.querySelectorAll('.tp-mat').forEach(x=>x.style.display=mat?'':'none'); $('#tpRep').style.display=TB.mode==='replace'?'':'none';
+  if(mat) terPaintPanel(); tpMark(); }
+const TER_THUMB={};
+function tpMark(){ const box=$('#phTerTex'); if(!box) return; const rp=TB.mode==='replace';
+  box.querySelectorAll('.ter-tex').forEach(x=>{ x.classList.toggle('hl',!!TB.tex&&x.dataset.key===TB.tex.key); x.classList.toggle('from',rp&&!!TB.from&&x.dataset.key===TB.from.key); });
+  const nm=t=>t?t.name:'—'; $('#phTerName').textContent=rp?(TB.from?`Replace ${nm(TB.from)} with ${nm(TB.tex)}`:'Pick the terrain type to replace'):(TB.tex?nm(TB.tex):'');
+  $('#tpMatNote').textContent=rp?(TB.slot==='from'?'Choose the material to replace':'Choose the material to put in its place'):'Choose a material to apply';
+  document.querySelectorAll('#tpRep [data-slot]').forEach(x=>{ x.classList.toggle('hl',x.dataset.slot===TB.slot); const t=x.dataset.slot==='from'?TB.from:TB.tex, im=x.querySelector('img'); if(t&&TER_THUMB[t.key]) im.src=TER_THUMB[t.key]; else im.removeAttribute('src'); x.querySelector('span').textContent=(x.dataset.slot==='from'?'Replace':'With')+(t?': '+t.name.split(' · ').pop():''); }); }
+// Mirrored editing: what you do on one side happens on the other too. Same centre as the prop mirror (the middle of the
+// map, W*100/2), so mirrored props and mirrored ground line up. Heights and blend amounts live on grid points (i -> W-i);
+// a tile's texture lives on its corner point, and tile t mirrors to tile W-1-t.
+function terMirV(i,j,W,H){ const m=TB.mir, mi=m==='rot'||m==='lr'?W-i:i, mj=m==='rot'||m==='tb'?H-j:j; return mi<0||mj<0||mi>=W||mj>=H?-1:mj*W+mi; }
+function terMirT(i,j,W,H){ const m=TB.mir, mi=m==='rot'||m==='lr'?W-1-i:i, mj=m==='rot'||m==='tb'?H-1-j:j; return mi<0||mj<0||mi>=W||mj>=H?-1:mj*W+mi; }
+function terMirRect(r,W,H){ if(!r||TB.mir==='off') return null; const m=TB.mir, fx=m==='rot'||m==='lr', fy=m==='rot'||m==='tb';
+  const o={i0:fx?W-r.i1:r.i0,i1:fx?W-r.i0:r.i1,j0:fy?H-r.j1:r.j0,j1:fy?H-r.j0:r.j1}; o.i0=Math.max(0,o.i0); o.j0=Math.max(0,o.j0); o.i1=Math.min(W-1,o.i1); o.j1=Math.min(H-1,o.j1); return o.i0>o.i1||o.j0>o.j1?null:o; }
+const rUni=(a,b)=>!b?a:!a?{...b}:{i0:Math.min(a.i0,b.i0),i1:Math.max(a.i1,b.i1),j0:Math.min(a.j0,b.j0),j1:Math.max(a.j1,b.j1)};
+function terSnap(hm,W,r){ const w=r.i1-r.i0+1, o=new Float32Array(w*(r.j1-r.j0+1)); for(let j=r.j0;j<=r.j1;j++) o.set(hm.subarray(j*W+r.i0,j*W+r.i1+1),(j-r.j0)*w); return o; }
+// copy the change you just made in rect r to its mirror image; returns the mirrored rect (for the mesh update)
+function terMirror(hm,snap,r,W,H){ if(TB.mir==='off') return null; const w=r.i1-r.i0+1, inR=(i,j)=>i>=r.i0&&i<=r.i1&&j>=r.j0&&j<=r.j1;
+  for(let j=r.j0;j<=r.j1;j++) for(let i=r.i0;i<=r.i1;i++){ const k=j*W+i, d0=hm[k]-snap[(j-r.j0)*w+i-r.i0]; const mk=terMirV(i,j,W,H); if(mk<0||mk===k) continue;
+    const mi=mk%W, mj=(mk/W)|0;
+    if(inR(mi,mj)){ if(mk<k) continue; const dm=hm[mk]-snap[(mj-r.j0)*w+mi-r.i0], df=Math.abs(d0)>=Math.abs(dm)?d0:dm;   // both sides of the centre under the brush: one change, not two
+      hm[k]=snap[(j-r.j0)*w+i-r.i0]+df; hm[mk]=snap[(mj-r.j0)*w+mi-r.i0]+df; }
+    else if(d0) hm[mk]=clamp(hm[mk]+d0,-3000,6000); }
+  return terMirRect(r,W,H); }
+// the Tiles brush: a block of whole tiles under the mouse (n across); its corner points are the heights it moves
+function terBlock(g){ const n=TB.tiles|0||1, i0=Math.floor(g[0]/100-n/2+.5), j0=Math.floor(g[1]/100-n/2+.5); return {i0,j0,n}; }
+function phSetGrid(on){ PR.gridOn=!!on; if(PR.R) PR.R.gridOn=PR.gridOn; const b=$('#phGrid'); if(b){ b.textContent='Grid: '+(PR.gridOn?'on':'off'); b.classList.toggle('hl',PR.gridOn); } phRender(); }
+function terW(i,j,g){ const dx=i*100-g[0], dy=j*100-g[1], r=TB.size, dd=TB.shape==='square'?Math.max(Math.abs(dx),Math.abs(dy)):Math.hypot(dx,dy); if(dd>=r) return 0; if(TB.edge==='hard') return 1; const w=1-dd/r; return w*w*(3-2*w); }
+function terHash(x,y){ let h=(Math.imul(x,374761393)+Math.imul(y,668265263)+TB.seed)|0; h=Math.imul(h^(h>>>13),1274126177); return ((h^(h>>>16))>>>0)/4294967296; }
+function terNoise(i,j){ const x=i/3, y=j/3, x0=Math.floor(x), y0=Math.floor(y), fx=x-x0, fy=y-y0, a=terHash(x0,y0), b=terHash(x0+1,y0), c=terHash(x0,y0+1), e=terHash(x0+1,y0+1);
+  return (a+(b-a)*fx)*(1-fy)+(c+(e-c)*fx)*fy-.5+.35*(terHash(i+7919,j-104729)-.5); }
+function terBegin(e){ if(!PR.d||!PR.R) return; if(!syncable()) toast('You can shape the ground here, but saving it needs the .s2z map you uploaded');
+  pushUndo(); TB.at=[e.clientX,e.clientY]; TB.shift=e.shiftKey; const g=phGroundAt(e.clientX,e.clientY); TB.seed=(Math.random()*2147483647)|0;
+  if((TB.mode==='paint'||TB.mode==='replace')&&!TB.tex){ toast('Pick a material first'); } if(TB.mode==='replace'&&!TB.from) toast('Pick the material to replace first');
+  if(TB.mode==='flatten'&&TB.plane==='manual'&&TB.planeZ!=null) TB.flatZ=TB.planeZ; else { TB.flatZ=g?PR.hAt(g[0],g[1]):null; if(TB.flatZ!=null){ TB.planeZ=Math.round(TB.flatZ); $('#phTerZ').value=TB.planeZ; } }
+  TB.t=performance.now(); TB.bb=null; TB.rg=null; TB.bbM=null; TB.rgM=null; TB.done=new Set(); clearInterval(TB.iv);
+  if(TB.mode==='ramp'){ TB.rampA=g?[g[0],g[1],PR.hAt(g[0],g[1])]:null; return; }   // a ramp is built when you let go
+  TB.iv=setInterval(terTick,33); terTick(); }
+function terEnd(){ clearInterval(TB.iv); TB.iv=0; if(!PR.d) return;
+  if(TB.mode==='ramp'){ const A=TB.rampA, g=TB.at&&phGroundAt(TB.at[0],TB.at[1]); TB.rampA=null; if(A&&g) terRamp(A,g); phDrawSel(); return; }
+  if(TB.mode==='paint'||TB.mode==='replace'){ terPaintApply(true); autoDirty=true; return; } terApply(true); phRebuild(true); autoDirty=true; }
+function terTick(){ const now=performance.now(), dt=Math.min(.1,(now-TB.t)/1000); TB.t=now; if(!TB.at) return; const g=phGroundAt(TB.at[0],TB.at[1]); if(!g) return;
+  if(TB.mode==='paint'||TB.mode==='replace') return terPaintTick(g,dt);
+  const flip=!!TB.shift!==!!TB.inv, d=PR.d, W=d.W, H=d.H, hm=d._hm, r=TB.size, mode=flip?({raise:'lower',lower:'raise',smooth:'noise',noise:'smooth'}[TB.mode]||TB.mode):TB.mode, rate=TB.str/100;
+  const tl=TB.shape==='tiles', bk=tl?terBlock(g):null;
+  const i0=tl?Math.max(0,bk.i0):Math.max(0,Math.floor((g[0]-r)/100)), i1=tl?Math.min(W-1,bk.i0+bk.n):Math.min(W-1,Math.ceil((g[0]+r)/100)), j0=tl?Math.max(0,bk.j0):Math.max(0,Math.floor((g[1]-r)/100)), j1=tl?Math.min(H-1,bk.j0+bk.n):Math.min(H-1,Math.ceil((g[1]+r)/100));
+  if(i0>i1||j0>j1) return;
+  const rg={i0,i1,j0,j1}, snap=TB.mir!=='off'?terSnap(hm,W,rg):null;
+  if(tl&&(mode==='raise'||mode==='lower'||mode==='flatten')){   // whole tiles: each corner point moves once per stroke, by the step (or to the flatten height)
+    const st=+TB.step||50; let any=false;
+    for(let j=j0;j<=j1;j++) for(let i=i0;i<=i1;i++){ const k=j*W+i; if(TB.done.has(k)) continue; TB.done.add(k); any=true;
+      if(mode==='raise') hm[k]+=st; else if(mode==='lower') hm[k]-=st; else if(TB.flatZ!=null) hm[k]=TB.flatZ; hm[k]=clamp(hm[k],-3000,6000); }
+    if(!any) return; }
+  TB.rg=rUni(TB.rg,rg); TB.bb=rUni(TB.bb,rg);
+  let src=null; if(mode==='smooth'){ if(!TB.src||TB.src.length!==hm.length) TB.src=new Float32Array(hm.length); src=TB.src; for(let j=Math.max(0,j0-1);j<=Math.min(H-1,j1+1);j++){ const a=j*W+Math.max(0,i0-1), b=j*W+Math.min(W-1,i1+1)+1; src.set(hm.subarray(a,b),a); } }   // only the patch is copied
+  if(!(tl&&(mode==='raise'||mode==='lower'||mode==='flatten'))) for(let j=j0;j<=j1;j++) for(let i=i0;i<=i1;i++){ const w=tl?1:terW(i,j,g); if(!w) continue; const k=j*W+i;
+    if(mode==='raise') hm[k]+=900*rate*w*dt;                       // up to ~900 a second at full strength
+    else if(mode==='lower') hm[k]-=900*rate*w*dt;
+    else if(mode==='smooth'){ let s=0,n=0; for(let b=-1;b<=1;b++) for(let a=-1;a<=1;a++){ const x=i+a, y=j+b; if(x<0||y<0||x>=W||y>=H) continue; s+=src[y*W+x]; n++; } hm[k]+=(s/n-hm[k])*Math.min(1,w*rate*dt*12); }
+    else if(mode==='noise') hm[k]+=terNoise(i,j)*1400*rate*w*dt;
+    else if(mode==='flatten'&&TB.flatZ!=null) hm[k]+=(TB.flatZ-hm[k])*Math.min(1,w*rate*dt*10);
+    hm[k]=clamp(hm[k],-3000,6000); }
+  if(snap){ const mr=terMirror(hm,snap,rg,W,H); if(mr){ TB.rgM=rUni(TB.rgM,mr); TB.bbM=rUni(TB.bbM,mr); } }
+  terApply(false); }
+function terApply(final){ const d=PR.d; if(!d) return; const W=d.W, N=d.W*d.H, hm=d._hm, h0=d._hm0||hm; if(!map.terDelta||map.terDelta.length!==N){ map.terDelta=new Float32Array(N); for(let k=0;k<N;k++) map.terDelta[k]=(hm[k]-h0[k])/1000; }
+  const now=performance.now(); if(!final&&TB.mesh&&now-TB.mesh<70) return;   // the mesh goes up at most ~14 times a second
+  const regs=(final?[TB.bb,TB.bbM]:[TB.rg,TB.rgM]).filter(Boolean); TB.rg=TB.rgM=null; TB.mesh=now; TER_VER++;
+  if(!regs.length){ for(let k=0;k<N;k++) map.terDelta[k]=(hm[k]-h0[k])/1000; PR.R.setHeights(hm,null); }
+  else for(const rg of regs){ for(let j=rg.j0;j<=rg.j1;j++) for(let i=rg.i0;i<=rg.i1;i++){ const k=j*W+i; map.terDelta[k]=(hm[k]-h0[k])/1000; }   // only the patch changed (and its mirror)
+    PR.R.setHeights(hm,{...rg,shadow:!!final}); }
+  phRender(); }
+var TER_VER=0;   // bumps whenever the ground changes, so the 2D steep-ground view knows to redraw
+// ---------- ground analysis shared by the steep-ground view, the map check and the balance report ----------
+// Heights in game units on the map's grid (row 0 = south, as in the file), with any terrain-brush changes.
+function curHeights(){ if(!map||!map.raw) return null; const W=map.W, H=map.H, N=W*H;
+  if(PH.on&&PH.real&&PR.d&&PR.d._hm&&PR.d.W===W&&PR.d.H===H) return PR.d._hm;
+  const T=map.terDelta&&map.terDelta.length===N?map.terDelta:null, h=new Float32Array(N); for(let k=0;k<N;k++) h[k]=(map.raw[k]+(T?T[k]:0))*1000; return h; }
+function slopeLimit(){ return S.maxSlope>=90?999:S.maxSlope; }
+// the game's rule: each tile is two triangles, and it's too steep if either one is
+function tileAngles(h,W,H){ const TW=W-1, TH=H-1, a=new Float32Array(TW*TH);
+  for(let j=0;j<TH;j++) for(let i=0;i<TW;i++){ const p00=h[j*W+i], p10=h[j*W+i+1], p01=h[(j+1)*W+i], p11=h[(j+1)*W+i+1];
+    a[j*TW+i]=Math.atan(Math.max(Math.hypot((p11-p01)/100,(p00-p01)/100),Math.hypot((p10-p00)/100,(p10-p11)/100)))*57.2958; } return a; }
+function groundAt(h,W,H,x,y){ const fx=clamp(x/100,0,W-1.001), fy=clamp(y/100,0,H-1.001), i=fx|0, j=fy|0, tx=fx-i, ty=fy-j, k=j*W+i, a=h[k]+(h[k+1]-h[k])*tx, b=h[k+W]+(h[k+W+1]-h[k+W])*tx; return a+(b-a)*ty; }
+const OBJ_NICE={command_center:'Command centre',redstone_mine:'Redstone mine',gold_mine:'Gold mine',spawnflag:'Spawn flag',navfloodfillpoint:'Nav point'};
+const niceObj=n=>{ const k=String(n||'').toLowerCase(); return OBJ_NICE[k]||(k.replace(/^npc_/,'').replace(/_/g,' ').replace(/^./,c=>c.toUpperCase())||'Object'); };
+// every object as it would be saved now, in world units: {n,x,y,z,sc,rot,ic?,oi?}
+function worldObjs(){ const W=map.W, H=map.H, WS=W*100, HS=H*100, h=curHeights(), h0=new Float32Array(W*H); for(let k=0;k<W*H;k++) h0[k]=map.raw[k]*1000;
+  const gz=(x,y)=>groundAt(h,W,H,x,y), g0=(x,y)=>groundAt(h0,W,H,x,y), out=[], byOi=new Map(); for(const ic of icons) if(ic.oi!=null&&ic.src==='map') byOi.set(ic.oi,ic);
+  (map.objs||[]).forEach((o,oi)=>{ const ic=byOi.get(oi);
+    if(map.iconOi&&map.iconOi.has(oi)){ if(!ic||ic.del3) return; const E=phE(ic), x=E.x/R*WS, y=(R-E.y)/R*HS, mv=Math.hypot(x-o.x,y-o.y)>2;
+      out.push({n:o.n,x,y,z:ic.zoff!=null?gz(x,y)+ic.zoff:mv?gz(x,y)+((o.z||0)-g0(o.x,o.y)):(o.z||0),sc:ic.wsc!=null?ic.wsc:(o.sc||1),rot:E.rot||0,ic,oi}); }
+    else out.push({n:o.n,x:o.x,y:o.y,z:o.z||0,sc:o.sc||1,rot:o.rot||0,oi}); });
+  for(const ic of icons){ if(ic.oi!=null&&ic.src==='map') continue; if(ic.del3||ic.mmOnly||ic.link||SYNC_SKIP.test(ic.t)) continue;
+    const o=ic.t==='base'?['command_center',.75]:objFor(ic); if(!o||!o[0]||/^(cave|waterfall)$/.test(o[0])) continue; const E=phE(ic), x=E.x/R*WS, y=(R-E.y)/R*HS;
+    out.push({n:String(o[0]),x,y,z:gz(x,y)+(ic.zoff||0),sc:ic.wsc!=null?ic.wsc:o[1]||1,rot:E.rot||0,ic}); }
+  return out; }
+// tunnels as world segments: the map's own carves plus the ones drawn in the editor
+function worldTunnels(){ const W=map.W, WS=W*100, HS=map.H*100, out=[];
+  for(const v of (map.carves||[])){ if(Math.hypot(v[3]-v[0],v[4]-v[1])>50) out.push({a:[v[0],v[1]],b:[v[3],v[4]],z:Math.min(v[2],v[5]),r:v[6],f:v[7]||0}); }
+  const ends={}; for(const ic of icons) if(ic.link&&ic.t==='cave'&&!ic.del3) (ends[ic.link]=ends[ic.link]||[]).push(ic);
+  for(const L of Object.values(ends)) if(L.length===2){ const P=L.map(ic=>{ const E=phE(ic); return [E.x/R*WS,(R-E.y)/R*HS]; }); out.push({a:P[0],b:P[1],z:null,r:170,f:80,ed:true}); }
+  return out; }
+// The walking map: tiles flat enough to walk (stairs and ladders count), joined across bridges and through tunnels
+function walkGraph(objs){ const W=map.W, H=map.H, TW=W-1, TH=H-1, h=curHeights(), ang=tileAngles(h,W,H), ms=slopeLimit(), pass=new Uint8Array(TW*TH), adj=new Map();
+  const tidx=(x,y)=>clamp(Math.floor(y/100),0,TH-1)*TW+clamp(Math.floor(x/100),0,TW-1), link=(a,b,c)=>{ if(a===b) return; (adj.get(a)||adj.set(a,[]).get(a)).push(b,c); (adj.get(b)||adj.set(b,[]).get(b)).push(a,c); };
+  for(let k=0;k<pass.length;k++) pass[k]=ang[k]<ms?1:0;
+  for(const o of objs){ const t=/ladder/i.test(o.n)?'stairs':classify(o.n); if(t!=='stairs'&&t!=='bridge'&&t!=='stonebridge') continue;
+    const sc=clamp(o.sc||1,.5,3), r=(t==='stairs'?160:320)*sc, cells=[];
+    for(let ty=Math.max(0,Math.floor((o.y-r)/100));ty<=Math.min(TH-1,Math.floor((o.y+r)/100));ty++) for(let tx=Math.max(0,Math.floor((o.x-r)/100));tx<=Math.min(TW-1,Math.floor((o.x+r)/100));tx++){
+      if(Math.hypot(tx*100+50-o.x,ty*100+50-o.y)>r) continue; const k=ty*TW+tx; if(t==='stairs') pass[k]=1; else if(pass[k]) cells.push(k); }
+    for(const k of cells) link(cells[0],k,Math.hypot((k%TW-cells[0]%TW)*100,(((k/TW)|0)-((cells[0]/TW)|0))*100)); }
+  const G={W,H,TW,TH,h,ang,ms,pass,adj,tidx};
+  for(const T of worldTunnels()){ const a=nearPass(G,T.a[0],T.a[1],3), b=nearPass(G,T.b[0],T.b[1],3); if(a!=null&&b!=null) link(a,b,Math.hypot(T.b[0]-T.a[0],T.b[1]-T.a[1])); }
+  return G; }
+function nearPass(G,x,y,maxR){ const ti=clamp(Math.floor(x/100),0,G.TW-1), tj=clamp(Math.floor(y/100),0,G.TH-1); let best=null, bd=1e9;
+  for(let r=0;r<=maxR;r++){ for(let j=tj-r;j<=tj+r;j++) for(let i=ti-r;i<=ti+r;i++){ if(i<0||j<0||i>=G.TW||j>=G.TH||Math.max(Math.abs(i-ti),Math.abs(j-tj))!==r) continue; const k=j*G.TW+i; if(!G.pass[k]) continue; const dd=Math.hypot(i*100+50-x,j*100+50-y); if(dd<bd){ bd=dd; best=k; } } if(best!=null) return best; }
+  return null; }
+// shortest walking distance from one tile to every tile (8 directions, no cutting corners past cliffs)
+function walkDist(G,src){ const n=G.TW*G.TH, TW=G.TW, dist=new Float64Array(n).fill(Infinity), prev=new Int32Array(n).fill(-1), hk=[], hd=[];
+  const push=(k,d)=>{ hk.push(k); hd.push(d); let i=hk.length-1; while(i>0){ const p=(i-1)>>1; if(hd[p]<=hd[i]) break; [hk[p],hk[i]]=[hk[i],hk[p]]; [hd[p],hd[i]]=[hd[i],hd[p]]; i=p; } };
+  const pop=()=>{ const k=hk[0], d=hd[0], lk=hk.pop(), ld=hd.pop(); if(hk.length){ hk[0]=lk; hd[0]=ld; let i=0; for(;;){ const l=i*2+1, r=l+1; let m=i; if(l<hk.length&&hd[l]<hd[m]) m=l; if(r<hk.length&&hd[r]<hd[m]) m=r; if(m===i) break; [hk[m],hk[i]]=[hk[i],hk[m]]; [hd[m],hd[i]]=[hd[i],hd[m]]; i=m; } } return [k,d]; };
+  dist[src]=0; push(src,0); const P=G.pass, D=[[1,0,100],[-1,0,100],[0,1,100],[0,-1,100],[1,1,141.4],[1,-1,141.4],[-1,1,141.4],[-1,-1,141.4]];
+  while(hk.length){ const [k,d]=pop(); if(d>dist[k]) continue; const i=k%TW, j=(k/TW)|0;
+    for(const [dx,dy,c] of D){ const x=i+dx, y=j+dy; if(x<0||y<0||x>=TW||y>=G.TH) continue; const q=y*TW+x; if(!P[q]) continue; if(dx&&dy&&(!P[j*TW+x]||!P[y*TW+i])) continue; const nd=d+c; if(nd<dist[q]){ dist[q]=nd; prev[q]=k; push(q,nd); } }
+    const L=G.adj.get(k); if(L) for(let a=0;a<L.length;a+=2){ const q=L[a], nd=d+L[a+1]; if(nd<dist[q]){ dist[q]=nd; prev[q]=k; push(q,nd); } } }
+  return {dist,prev}; }
+function walkPath(G,D,to){ const out=[]; let k=to, guard=0; while(k>=0&&guard++<1e6){ out.push([(k%G.TW)*100+50,((k/G.TW)|0)*100+50]); k=D.prev[k]; } return out.reverse(); }
+const isCC=o=>/^command_center$/i.test(o.n), isMine=o=>/^(redstone_mine|gold_mine)$/i.test(o.n), isFlag=o=>/^spawnflag$/i.test(o.n);
+// ---------- the map check ----------
+function mapCheck(){ if(!map||!map.raw) return null; const objs=worldObjs(), G=walkGraph(objs), W=map.W, H=map.H, XM=W*100, YM=H*100, issues=[];
+  const add=(sev,text,o)=>issues.push({sev,text,x:o?o.x:null,y:o?o.y:null,z:o?o.z:null,ic:o&&o.ic||null});
+  const bases=objs.filter(isCC);
+  if(!bases.length) add('err','No command centres: each team needs one to start from',null);
+  else if(bases.length===1) add('err','Only one command centre: the second team has nowhere to start',bases[0]);
+  else if(bases.length>2) add('warn',`${bases.length} command centres: only the first two are used as team bases`,bases[2]);
+  for(const o of objs) if(o.x<0||o.y<0||o.x>XM||o.y>YM) add('err',`${niceObj(o.n)} is outside the map`,o);
+  const T=worldTunnels(), inTun=(x,y,z)=>T.some(t=>{ const bx=t.b[0]-t.a[0], by=t.b[1]-t.a[1], L2=bx*bx+by*by||1, u=clamp(((x-t.a[0])*bx+(y-t.a[1])*by)/L2,0,1); return Math.hypot(x-t.a[0]-bx*u,y-t.a[1]-by*u)<t.r+60&&(t.z==null||z<t.z+t.r+80); });
+  const SKIP=/sound|light|water|fall|bird|fly|cloud|nav|occluder|spawnflag|flare|fx|smoke|fire|bridge|platform|plank|walk|ladder|stair|rope|arch|banner|lamp|torch|beam|roof|vine|ivy|river|stream|rapids|splash|foam/i, boxes=objs.map(o=>{ const d=PROPS[o.n]||PROPS[String(o.n).toLowerCase()]; if(!d||!d.bb) return null; const s=(o.sc||1)*MODEL_SCALE; return {o,r:Math.max(d.bb[3]-d.bb[0],d.bb[4]-d.bb[1])/2*s,bot:o.z+d.bb[2]*s,top:o.z+d.bb[5]*s}; });
+  boxes.forEach((B,bi)=>{ if(!B||SKIP.test(B.o.n)) return; const o=B.o; if(inTun(o.x,o.y,o.z)) return;
+    let gLo=Infinity, gHi=-Infinity; for(let a=-1;a<8;a++){ const rr=a<0?0:B.r*.8, x=o.x+Math.cos(a*Math.PI/4)*rr, y=o.y+Math.sin(a*Math.PI/4)*rr, g=groundAt(G.h,W,H,x,y); gLo=Math.min(gLo,g); gHi=Math.max(gHi,g); }   // across its footprint: things set into cliff faces are fine
+    if(B.top<gLo-5) add('warn',`${niceObj(o.n)} is completely buried under the ground`,o);
+    else if(B.bot>gHi+45&&!boxes.some((C,ci)=>C&&ci!==bi&&Math.hypot(C.o.x-o.x,C.o.y-o.y)<C.r+20&&C.top>=B.bot-40&&C.bot<B.bot)) add('warn',`${niceObj(o.n)} is floating ${Math.round(B.bot-gHi)} units above the ground`,o); });
+  for(const o of objs) if((isMine(o)||isFlag(o)||isCC(o))&&nearPass(G,o.x,o.y,1)==null) add('warn',`${niceObj(o.n)} stands on ground too steep to walk to`,o);
+  if(bases.length){ const reach=new Uint8Array(G.TW*G.TH); for(const b of bases.slice(0,2)){ const t=nearPass(G,b.x,b.y,3); if(t==null) continue; const D=walkDist(G,t); for(let k=0;k<reach.length;k++) if(D.dist[k]<Infinity) reach[k]|=1; }
+    const ok=o=>{ const t=nearPass(G,o.x,o.y,2); return t!=null&&reach[t]; };
+    if(bases.length>=2){ const t0=nearPass(G,bases[0].x,bases[0].y,3), t1=nearPass(G,bases[1].x,bases[1].y,3); if(t0!=null&&t1!=null){ const D=walkDist(G,t0); if(D.dist[t1]===Infinity) add('err','The two bases aren\'t joined by walkable ground: neither team can walk to the other',bases[1]); } }
+    for(const o of objs) if((isMine(o)||isFlag(o))&&!ok(o)) add('err',`${niceObj(o.n)} can't be reached on foot from either base`,o); }
+  const seen=new Set(); objs.forEach((o,i)=>{ if(seen.has(i)) return; const dup=objs.map((p,j)=>j).filter(j=>j>i&&!seen.has(j)&&objs[j].n===o.n&&Math.hypot(objs[j].x-o.x,objs[j].y-o.y)<2&&Math.abs((objs[j].z||0)-(o.z||0))<5); if(dup.length){ dup.forEach(j=>seen.add(j)); add('warn',`${dup.length+1} identical ${niceObj(o.n).toLowerCase()} objects on the same spot`,o); } });
+  if(!objs.some(o=>/^navfloodfillpoint$/i.test(o.n))) add('warn','No nav points (navFloodFillPoint): AI units and creatures may not know where they can walk',null);
+  issues.sort((a,b)=>(a.sev==='err'?0:1)-(b.sev==='err'?0:1)); return {issues,G,objs}; }
+// ---------- the balance report ----------
+function balanceReport(){ if(!map||!map.raw) return {err:'Load a map first'}; const objs=worldObjs(), G=walkGraph(objs), bases=objs.filter(isCC).slice(0,2);
+  if(bases.length<2) return {err:'The balance report needs two command centres (team bases).'};
+  const bt=bases.map(b=>nearPass(G,b.x,b.y,3)); if(bt.some(t=>t==null)) return {err:'A command centre stands where nothing around it is walkable.'};
+  const D=bt.map(t=>walkDist(G,t)), dTo=(k,o)=>{ const t=nearPass(G,o.x,o.y,2); return t==null?{d:Infinity,t:null}:{d:D[k].dist[t],t}; }, rows=[];
+  const ord=n=>['Closest','2nd closest','3rd closest','4th closest','5th closest','6th closest'][n]||`${n+1}th closest`;
+  for(const [test,label] of [[o=>/^redstone_mine$/i.test(o.n),'redstone mine'],[o=>/^gold_mine$/i.test(o.n),'gold mine'],[isFlag,'spawn flag']]){ const L=objs.filter(test); if(!L.length) continue;
+    const per=[0,1].map(k=>L.map(o=>({o,...dTo(k,o)})).sort((a,b)=>a.d-b.d));
+    for(let r=0;r<Math.min(L.length,6);r++) rows.push({label:`${ord(r)} ${label}`,a:per[0][r],b:per[1][r]}); }
+  const mid=nearPass(G,map.W*50,map.H*50,8); if(mid!=null) rows.push({label:'Middle of the map',a:{d:D[0].dist[mid],t:mid,o:{x:map.W*50,y:map.H*50}},b:{d:D[1].dist[mid],t:mid,o:{x:map.W*50,y:map.H*50}}});
+  rows.push({label:'The other team\'s base',a:{d:D[0].dist[bt[1]],t:bt[1],o:bases[1]},b:{d:D[1].dist[bt[0]],t:bt[0],o:bases[0]}});
+  return {rows,G,D,bases}; }
+// ---------- the check panel (both views) ----------
+const CHK={tab:'prob',res:null,bal:null,mark:null,paths:null};
+function chkOpen(tab){ if(!map||!map.raw) return toast('Load or make a map first'); CHK.tab=tab||CHK.tab; $('#chkPanel').classList.add('open'); chkSlopeMark(); chkRun(); }
+function chkClose(){ $('#chkPanel').classList.remove('open'); CHK.mark=null; CHK.paths=null; drawUI(); if(PH.on&&PH.real) phDrawSel(); }
+function chkRun(){ const t0=performance.now(); try{ if(CHK.tab==='prob') CHK.res=mapCheck(); else CHK.bal=balanceReport(); }catch(e){ console.warn(e); toast('The check failed: '+e.message); } chkDraw(); }
+function chkDraw(){ const body=$('#chkBody'); document.querySelectorAll('#chkPanel .ck-tab').forEach(b=>b.classList.toggle('hl',b.dataset.ck===CHK.tab)); body.innerHTML='';
+  const ms=slopeLimit(), esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  if(CHK.tab==='prob'){ const r=CHK.res; if(!r) return; const ne=r.issues.filter(i=>i.sev==='err').length, nw=r.issues.length-ne;
+    const sum=document.createElement('div'); sum.className='ck-sum '+(ne?'bad':nw?'meh':'good'); sum.textContent=!r.issues.length?'✓ No problems found':`${ne} problem${ne===1?'':'s'}${nw?`, ${nw} thing${nw===1?'':'s'} to look at`:''}`; body.appendChild(sum);
+    r.issues.forEach(it=>{ const b=document.createElement('button'); b.className='ck-it '+it.sev; b.innerHTML=`<span class="ck-ic">${it.sev==='err'?'⛔':'⚠'}</span><span>${esc(it.text)}</span>`; if(it.x==null) b.disabled=true; else b.onclick=()=>{ body.querySelectorAll('.ck-it').forEach(q=>q.classList.toggle('on',q===b)); chkShow(it); }; body.appendChild(b); });
+    $('#chkFoot').innerHTML=`Checks the map as it would be saved now. Walkable means flatter than ${ms}° (the <b>Steepest walkable slope</b> setting), plus stairs, bridges and tunnels.`; }
+  else { const B=CHK.bal; if(!B) return; if(B.err){ body.innerHTML=`<div class="ck-sum meh">${esc(B.err)}</div>`; $('#chkFoot').textContent=''; return; }
+    const tl=d=>d===Infinity?'can\'t reach':(d/100).toFixed(d<1000?1:0), tb=document.createElement('table'); tb.className='ck-tab-t';
+    tb.innerHTML='<tr><th></th><th style="color:#7fb2ff">Team 1</th><th style="color:#ff8a78">Team 2</th><th>Diff.</th></tr>';
+    let worst=0; B.rows.forEach((r,ri)=>{ const a=r.a.d, b=r.b.d, df=a===Infinity||b===Infinity?Infinity:Math.abs(a-b)/Math.max(1,Math.min(a,b))*100; if(df!==Infinity) worst=Math.max(worst,df);
+      const cls=df===Infinity?'bad':df<=10?'good':df<=25?'meh':'bad', tr=document.createElement('tr'); tr.innerHTML=`<td>${esc(r.label)}</td><td>${tl(a)}</td><td>${tl(b)}</td><td class="${cls}">${df===Infinity?'—':Math.round(df)+'%'}</td>`;
+      tr.onclick=()=>{ tb.querySelectorAll('tr').forEach(q=>q.classList.toggle('on',q===tr)); CHK.paths=[r.a.t!=null?walkPath(B.G,B.D[0],r.a.t):null,r.b.t!=null?walkPath(B.G,B.D[1],r.b.t):null]; CHK.mark=null; chkShow({x:(r.a.o.x+r.b.o.x)/2,y:(r.a.o.y+r.b.o.y)/2,z:null,wide:true}); }; tb.appendChild(tr); });
+    const sum=document.createElement('div'); sum.className='ck-sum '+(worst<=10?'good':worst<=25?'meh':'bad'); sum.textContent=worst<=10?'✓ Looks even: every row is within 10%':worst<=25?`Fairly even: the biggest gap is ${Math.round(worst)}%`:`Uneven: one row differs by ${Math.round(worst)}%`; body.appendChild(sum); body.appendChild(tb);
+    $('#chkFoot').innerHTML='Walking distance in tiles (100 units), around cliffs, over bridges and through tunnels, from each team\'s command centre. Click a row to see both paths.'; } }
+// show a spot: fly the 3D camera there, or zoom the minimap to it
+function chkShow(it){ if(it.x==null) return; if(!it.wide) { CHK.mark={x:it.x,y:it.y}; } const WS=map.W*100, HS=map.H*100;
+  if(PH.on&&PH.real&&PR.R){ const R3=PR.R, D=it.wide?2600:700, Hh=it.wide?2200:520, g=PR.hAt(it.x,it.y), yaw=R3.yaw; R3.eye=[it.x-Math.sin(yaw)*D,it.y-Math.cos(yaw)*D,g+Hh]; R3.pitch=-Math.atan2(Hh,D); if(typeof phGrass==='function') phGrass(); phRender(); return; }
+  const px=it.x/WS*R, py=R-it.y/HS*R; zoomAt(it.wide?1:Math.max(ZOOM,3),px,py); if(it.ic){ const i=icons.indexOf(it.ic); if(i>=0&&mode==='select'){ selected=i; } } drawUI(); }
+function chkDraw2D(c){ if(!map) return; const WS=map.W*100, HS=map.H*100, P=p=>[p[0]/WS*R,R-p[1]/HS*R], k=viewK();
+  if(CHK.paths) CHK.paths.forEach((pts,ti)=>{ if(!pts||pts.length<2) return; c.save(); c.lineJoin='round'; c.lineCap='round'; c.beginPath(); pts.forEach((p,i)=>{ const q=P(p); i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]); }); c.strokeStyle='rgba(0,0,0,.6)'; c.lineWidth=5/ZOOM; c.stroke(); c.strokeStyle=ti?'#ff8a78':'#7fb2ff'; c.lineWidth=2.6/ZOOM; c.stroke(); c.restore(); });
+  if(CHK.mark){ const q=P([CHK.mark.x,CHK.mark.y]); c.save(); c.beginPath(); c.arc(q[0],q[1],14/ZOOM,0,7); c.strokeStyle='rgba(0,0,0,.7)'; c.lineWidth=5/ZOOM; c.stroke(); c.strokeStyle='#ffd34d'; c.lineWidth=2.5/ZOOM; c.stroke(); c.restore(); } }
+function chkDraw3D(){ if(!PR.R||!(CHK.paths||CHK.mark)||!$('#chkPanel').classList.contains('open')) return; const c=$('#phSel'), x=c.getContext('2d');
+  const line=(pts,col)=>{ x.beginPath(); let pen=false; for(const [px,py] of pts){ const q=phProject([px,py,PR.hAt(px,py)+20]); if(!q){ pen=false; continue; } if(pen) x.lineTo(q[0],q[1]); else { x.moveTo(q[0],q[1]); pen=true; } } x.strokeStyle='rgba(0,0,0,.6)'; x.lineWidth=6; x.stroke(); x.strokeStyle=col; x.lineWidth=3; x.stroke(); };
+  x.save(); x.lineJoin='round'; if(CHK.paths) CHK.paths.forEach((p,ti)=>p&&line(p,ti?'#ff8a78':'#7fb2ff'));
+  if(CHK.mark){ const m=CHK.mark, o=[]; for(let a=0;a<=32;a++){ const t=a/32*Math.PI*2; o.push([m.x+Math.cos(t)*160,m.y+Math.sin(t)*160]); } line(o,'#ffd34d'); } x.restore(); }
+// ---------- the steep-ground view in 2D ----------
+var SHOW_SLOPE=false, slopeCan=null, slopeKey='';
+function slopeCanvas(){ if(!map||!map.raw) return null; const key=[objId(map.raw),objId(map.terDelta),TER_VER,slopeLimit()].join('|'); if(key===slopeKey&&slopeCan) return slopeCan;
+  const W=map.W, H=map.H, TW=W-1, TH=H-1, a=tileAngles(curHeights(),W,H), ms=slopeLimit(), c=document.createElement('canvas'); c.width=TW; c.height=TH; const x=c.getContext('2d'), img=x.createImageData(TW,TH), d=img.data;
+  for(let j=0;j<TH;j++) for(let i=0;i<TW;i++){ const v=a[j*TW+i], p=((TH-1-j)*TW+i)*4; if(v>=ms){ d[p]=230; d[p+1]=40; d[p+2]=30; d[p+3]=140; } else if(v>=ms-6){ d[p]=255; d[p+1]=170; d[p+2]=40; d[p+3]=90; } }
+  x.putImageData(img,0,0); slopeCan=c; slopeKey=key; return c; }
+function toggleSlope(on){ SHOW_SLOPE=on==null?!SHOW_SLOPE:!!on; drawUI(); chkSlopeMark(); }
+function chkSlopeMark(){ const b=$('#chkSlope'); if(!b) return; const on=PH.on&&PH.real?!!PR.slopeOn:SHOW_SLOPE; b.textContent='Slopes: '+(on?'on':'off'); b.classList.toggle('hl',on); }
+function phSetSlope(on){ PR.slopeOn=!!on; setTimeout(()=>typeof chkSlopeMark==='function'&&chkSlopeMark(),0); if(PR.R) PR.R.setSlope(PR.slopeOn,slopeLimit()); const b=$('#phSlope'); if(b){ b.textContent='Steep ground: '+(PR.slopeOn?'on':'off'); b.classList.toggle('hl',PR.slopeOn); } phRender(); }
+// The ramp: drag from where it starts to where it ends; the ground between becomes a straight slope (as wide as the
+// brush), then you're told whether units can walk up it.
+function terRamp(A,B){ const d=PR.d, W=d.W, H=d.H, hm=d._hm, tl=TB.shape==='tiles', sn=v=>tl?Math.round(v/100)*100:v;
+  const ax=sn(A[0]), ay=sn(A[1]), bx=sn(B[0]), by=sn(B[1]), za=tl?PR.hAt(ax,ay):A[2], zb=PR.hAt(bx,by), L=Math.hypot(bx-ax,by-ay), r=tl?Math.max(60,(TB.tiles|0||1)*50):TB.size, hard=tl||TB.edge==='hard';
+  if(L<150) return toast('Drag further to make a ramp: from where it starts to where it ends');
+  const i0=Math.max(0,Math.floor((Math.min(ax,bx)-r)/100)), i1=Math.min(W-1,Math.ceil((Math.max(ax,bx)+r)/100)), j0=Math.max(0,Math.floor((Math.min(ay,by)-r)/100)), j1=Math.min(H-1,Math.ceil((Math.max(ay,by)+r)/100));
+  const rg={i0,i1,j0,j1}, snap=TB.mir!=='off'?terSnap(hm,W,rg):null, ux=(bx-ax)/L, uy=(by-ay)/L;
+  for(let j=j0;j<=j1;j++) for(let i=i0;i<=i1;i++){ const px=i*100-ax, py=j*100-ay, t=(px*ux+py*uy)/L, dd=Math.abs(px*uy-py*ux); if(t<-.02||t>1.02||dd>r) continue;
+    let w=hard?1:(dd<r*.55?1:(()=>{ const q=1-(dd-r*.55)/(r*.45); return q*q*(3-2*q); })()); const tc=clamp(t,0,1);
+    if(t<0||t>1) w*=.5;   // the very ends meet the ground softly
+    const k=j*W+i; hm[k]+=(za+(zb-za)*tc-hm[k])*w; }
+  TB.bb=rg; if(snap) TB.bbM=terMirror(hm,snap,rg,W,H); terApply(true); phRebuild(true); autoDirty=true;
+  const ms=slopeLimit(), ang=Math.atan(Math.abs(zb-za)/L)*57.2958;
+  let worst=0; { const a=tileAngles(hm,W,H), TW=W-1; for(let j=j0;j<j1;j++) for(let i=i0;i<i1;i++){ const cx=i*100+50-ax, cy=j*100+50-ay, t=(cx*ux+cy*uy)/L, dd=Math.abs(cx*uy-cy*ux); if(t>.08&&t<.92&&dd<r*.45) worst=Math.max(worst,a[j*TW+i]); } }
+  const need=Math.ceil(Math.abs(zb-za)/Math.tan(ms*.93/57.2958)/100);
+  if(worst<ms) toast(`Ramp built: about ${Math.round(Math.max(ang,worst))}°, units can walk up it`);
+  else toast(`Ramp built, but it's ${Math.round(worst)}°: too steep to walk (the limit is ${ms}°). For this height it needs to be at least ${need} tiles long.`); }
+// Terrain types: paint the ground with any of the game's terrain textures. The map keeps two blended layers per height
+// point (.sm under .sm2, mixed by .am); painting fades the chosen one in, taking over the point once it's fully shown.
+const TER_TGA=new Set(['tiledgrassroads/nm_moss_grass','tropical/tropicalgrass_512x512']);
+let TER_TYPES=null;
+function terTypes(){ if(TER_TYPES) return TER_TYPES; TER_TYPES=[];
+  for(const k of Object.keys(DRX_TEXIDX)){ if(k.startsWith('_')||/corner|blend|_bot|_top|_mid|left|right|double|road|_test|edge|_tl$|_tr$|_bl$|_br$|_[a-z]{1,2}\d?$/.test(k)) continue;
+    const f=k.startsWith('canyon_wall_')?'canyon_wall':k.split('_')[0], rest=k.slice(f.length+1); if(!rest) continue;
+    const rel=f+'/'+rest; TER_TYPES.push({key:k,path:'textures/terrain/'+rel+(TER_TGA.has(rel)?'.tga':'.s2g'),name:(f+' · '+rest.replace(/^n[gm]_/,'').replace(/_/g,' '))}); }
+  return TER_TYPES; }
+function terPaintPanel(){ const box=$('#phTerTex'); if(!box||box.dataset.built||!PR.R) return; box.dataset.built='1';
+  for(const t of terTypes()){ const b=document.createElement('button'); b.className='ter-tex'; b.title=t.name; b.dataset.key=t.key; b.dataset.name=t.name.toLowerCase(); const im=document.createElement('img'); im.alt=t.name; b.appendChild(im);
+    b.onclick=()=>{ if(TB.mode==='replace'&&TB.slot==='from'){ TB.from=t; TB.slot='to'; } else TB.tex=t; tpMark(); }; box.appendChild(b);
+    Promise.resolve(PR.R.asset?PR.R.asset('tex',t.key):null).then(u=>{ if(u){ im.src=u; TER_THUMB[t.key]=u; tpMark(); } }).catch(()=>{}); }
+  if(!TB.tex){ const gr=terTypes().find(t=>/grass/.test(t.key))||terTypes()[0]; if(gr) TB.tex=gr; } }
+function terPaintTick(g,dt){ const d0=PR.d; if(!d0) return; if(TB.mir==='off') return terPaintTick0(g,dt);
+  // mirrored: note what the brush area looked like, paint, then copy whatever changed to the other side
+  const W=d0.W, H=d0.H, r=TB.shape==='tiles'?(TB.tiles|0||1)*100+100:TB.size+100, rc={i0:Math.max(0,Math.floor((g[0]-r)/100)),i1:Math.min(W-1,Math.ceil((g[0]+r)/100)),j0:Math.max(0,Math.floor((g[1]-r)/100)),j1:Math.min(H-1,Math.ceil((g[1]+r)/100))};
+  const P0=map.texPaint&&map.texPaint.sm.length===W*H?map.texPaint:null, cut=a=>{ if(!a) return null; const w=rc.i1-rc.i0+1, o=new Uint8Array(w*(rc.j1-rc.j0+1)); for(let j=rc.j0;j<=rc.j1;j++) o.set(a.subarray(j*W+rc.i0,j*W+rc.i1+1),(j-rc.j0)*w); return o; };
+  const sv=P0?[cut(P0.sm),cut(P0.sm2),cut(P0.am),cut(P0.am2)]:null;
+  terPaintTick0(g,dt); const P=map.texPaint; if(!P) return; const O=d0._texOrig, rub=!!TB.shift!==!!TB.inv, w=rc.i1-rc.i0+1;
+  const was=(L,q,k)=>sv?sv[L]&&sv[L][q]:(O?[O.sm,O.sm2,O.am,O.am2][L]&&[O.sm,O.sm2,O.am,O.am2][L][k]:undefined);
+  for(let j=rc.j0;j<=rc.j1;j++) for(let i=rc.i0;i<=rc.i1;i++){ const k=j*W+i, q=(j-rc.j0)*w+i-rc.i0;
+    const tex=P.sm[k]!==was(0,q,k)||P.sm2[k]!==was(1,q,k), al=P.am[k]!==was(2,q,k)||(P.am2&&P.am2[k]!==was(3,q,k));
+    if(tex){ const mt=terMirT(i,j,W,H); if(mt>=0&&mt!==k){ if(rub&&O){ P.sm[mt]=O.sm[mt]; P.sm2[mt]=O.sm2[mt]; } else { P.sm[mt]=P.sm[k]; P.sm2[mt]=P.sm2[k]; } } }
+    if(al||tex){ const mv=terMirV(i,j,W,H); if(mv>=0&&mv!==k){ if(rub&&O){ P.am[mv]=O.am[mv]; if(P.am2&&O.am2) P.am2[mv]=O.am2[mv]; } else { P.am[mv]=P.am[k]; if(P.am2) P.am2[mv]=P.am2[k]; } } } }
+  terPaintApply(false); }
+function terPaintTick0(g,dt){ const d=PR.d, t=TB.tex; if(!d) return; const rub0=!!TB.shift!==!!TB.inv; if(!t&&!rub0) return; const W=d.W, H=d.H, N=W*H, r=TB.size, rate=TB.str/100;
+  let P=map.texPaint; if(!P||P.sm.length!==N){ P=map.texPaint={sm:d._sm.slice(),sm2:d._sm2.slice(),am:d._am.slice(),am2:d._am2?d._am2.slice():null,shd:{}}; }
+  const allShd={...d._shd,...P.shd}; let T=-1; if(t) for(const [i,pth] of Object.entries(allShd)) if(terKey(pth)===t.key){ T=+i; break; }
+  if(T<0&&t&&!rub0){ const busy=new Uint8Array(256); for(const k of Object.keys(allShd)) busy[+k&255]=1; for(const L of [P.sm,P.sm2,d._sm3]) if(L) for(let q=0;q<L.length;q++) busy[L[q]]=1; for(let i=1;i<256;i++) if(!busy[i]){ T=i; break; } if(T<0) return toast('This map has no free terrain slots left'); P.shd[T]=t.path; d._shd[T]=t.path; }
+  const i0=Math.max(0,Math.floor((g[0]-r)/100)), i1=Math.min(W-1,Math.ceil((g[0]+r)/100)), j0=Math.max(0,Math.floor((g[1]-r)/100)), j1=Math.min(H-1,Math.ceil((g[1]+r)/100));
+  const rub=!!TB.shift!==!!TB.inv, O=d._texOrig, rp=TB.mode==='replace';
+  let from=null; if(rp&&!rub){ if(!TB.from) return; from=new Set(Object.entries(allShd).filter(([,pth])=>terKey(pth)===TB.from.key).map(([i])=>+i)); if(!from.size) return; }
+  if(TB.shape==='tiles'){   // whole tiles, at once: a tile's texture lives on its corner point, so both layers there become the new type
+    const bk=terBlock(g), a0=Math.max(0,bk.i0), a1=Math.min(W-1,bk.i0+bk.n-1), b0=Math.max(0,bk.j0), b1=Math.min(H-1,bk.j0+bk.n-1); let any=false;
+    for(let j=b0;j<=b1;j++) for(let i=a0;i<=a1;i++){ const k=j*W+i; if(TB.done.has(k)) continue;
+      if(rub){ if(!O) return; TB.done.add(k); P.sm[k]=O.sm[k]; P.sm2[k]=O.sm2[k]; P.am[k]=O.am[k]; if(P.am2&&O.am2) P.am2[k]=O.am2[k]; any=true; continue; }
+      if(from){ const top=P.am[k]>127?P.sm2[k]:P.sm[k]; if(!from.has(top)) continue; }
+      TB.done.add(k); P.sm[k]=T; P.sm2[k]=T; P.am[k]=0; if(P.am2) P.am2[k]=0; any=true; }
+    if(any) terPaintApply(false); return; }
+  for(let j=j0;j<=j1;j++) for(let i=i0;i<=i1;i++){ const w=terW(i,j,g); if(!w) continue; const k=j*W+i, a=Math.round(clamp(w*rate*dt*6,0,1)*255); if(!a) continue;
+    if(rub){ if(!O) return; if(P.sm[k]===O.sm[k]&&P.sm2[k]===O.sm2[k]&&P.am[k]===O.am[k]) continue;     // rub back to how the map was
+      if(P.sm2[k]!==O.sm2[k]&&P.am[k]>a){ P.am[k]-=a; continue; } P.sm[k]=O.sm[k]; P.sm2[k]=O.sm2[k]; P.am[k]=O.am[k]; if(P.am2&&O.am2) P.am2[k]=O.am2[k]; continue; }
+    if(from){ const top=P.am[k]>127?P.sm2[k]:P.sm[k]; if(!from.has(top)&&!(P.sm2[k]===T&&from.has(P.sm[k]))) continue; }   // only where the old type shows
+    if(P.am2&&P.am2[k]) P.am2[k]=Math.max(0,P.am2[k]-a);                      // the third layer gives way too
+    if(P.sm[k]===T){ P.am[k]=Math.max(0,P.am[k]-a); continue; }
+    if(P.sm2[k]===T){ const v=P.am[k]+a; if(v>=250){ P.sm[k]=T; P.am[k]=0; } else P.am[k]=v; continue; }
+    if(P.am[k]>127) P.sm[k]=P.sm2[k];                                          // keep whichever showed most underneath
+    P.sm2[k]=T; P.am[k]=a; }
+  terPaintApply(false); }
+function terPaintApply(final){ const d=PR.d; if(!d||!PR.R) return; const P=map.texPaint||(d._texOrig&&{...d._texOrig,shd:{}}); if(!P) return; if(!map.texPaint) d._shd={...d._texOrig.shd}; const now=performance.now(); if(!final&&TB.pmesh&&now-TB.pmesh<90) return; TB.pmesh=now;
+  const N=d.W*d.H, shdPath={...d._shd,...P.shd}, am2=P.am2, sm3=d._sm3||(am2?new Uint8Array(N):null), tx=texDerive({N,sm:P.sm,sm2:P.sm2,am:P.am,sm3,am2,shdPath});
+  d._sm=P.sm; d._sm2=P.sm2; d._am=P.am; d.am=P.am; d.tex=tx.tex; d.s1=tx.s1; d.s2=tx.s2; d.s3=tx.s3; d.am2=tx.am2;
+  PR.R.setMaterials(d,DRX3D+'tex/').then(()=>phRender()); phRender(); }
+// after undo/redo: put the heights back as they were in that snapshot
+function terFromDelta(){ if(!PH.real||!PR.d||!PR.R) return; const d=PR.d, N=d.W*d.H, h0=d._hm0; if(!h0) return; const T=map.terDelta&&map.terDelta.length===N?map.terDelta:null;
+  const W=d.W; let i0=1e9,i1=-1,j0=1e9,j1=-1;
+  for(let k=0;k<N;k++){ const v=h0[k]+(T?T[k]*1000:0); if(v!==d._hm[k]){ d._hm[k]=v; const i=k%W, j=(k/W)|0; if(i<i0) i0=i; if(i>i1) i1=i; if(j<j0) j0=j; if(j>j1) j1=j; } }
+  if(i1<0) return;   // nothing moved
+  PR.R.setHeights(d._hm,{i0,i1,j0,j1,shadow:true}); phRebuild(true); }   // only the part the undo changed
+function terRing(){ if(!TB.on||!PR.R||!PR.mouse||!PR.d) return; const g=phGroundAt(PR.mouse[0],PR.mouse[1]); if(!g) return; const c=$('#phSel'), x=c.getContext('2d'), cr=$('#phView2').getBoundingClientRect();
+  const path=(pts,col,wd)=>{ x.beginPath(); let pen=false; for(const [px,py] of pts){ const q=phProject([px,py,PR.hAt(px,py)+4]); if(!q){ pen=false; continue; } if(pen) x.lineTo(q[0],q[1]); else { x.moveTo(q[0],q[1]); pen=true; } } x.strokeStyle='rgba(0,0,0,.55)'; x.lineWidth=wd+2; x.stroke(); x.strokeStyle=col; x.lineWidth=wd; x.stroke(); };
+  if(TB.mode==='ramp'){ const tl=TB.shape==='tiles', r=tl?Math.max(60,(TB.tiles|0||1)*50):TB.size; x.save(); x.setLineDash([]);
+    if(TB.rampA){ const A=TB.rampA, L=Math.hypot(g[0]-A[0],g[1]-A[1]); if(L>20){ const ux=(g[0]-A[0])/L, uy=(g[1]-A[1])/L, nx=-uy*r, ny=ux*r, seg=(sx,sy,ex,ey)=>{ const o=[]; for(let t=0;t<=1.0001;t+=.05) o.push([sx+(ex-sx)*t,sy+(ey-sy)*t]); return o; };
+        const ang=Math.atan(Math.abs(PR.hAt(g[0],g[1])-A[2])/L)*57.2958, ok=ang<slopeLimit(), col=ok?'rgba(120,230,110,.95)':'rgba(255,90,70,.95)';
+        path(seg(A[0]+nx,A[1]+ny,g[0]+nx,g[1]+ny),col,2); path(seg(A[0]-nx,A[1]-ny,g[0]-nx,g[1]-ny),col,2); path(seg(A[0],A[1],g[0],g[1]),col,1);
+        const q=phProject([g[0],g[1],PR.hAt(g[0],g[1])+30]); if(q){ x.font='600 13px system-ui,sans-serif'; const t=`${Math.round(ang)}° ${ok?'walkable':'too steep'}`; x.lineWidth=3; x.strokeStyle='rgba(0,0,0,.75)'; x.strokeText(t,q[0]+12,q[1]-8); x.fillStyle=col; x.fillText(t,q[0]+12,q[1]-8); } } }
+    else { const o=[]; for(let a=0;a<=48;a++){ const t=a/48*Math.PI*2; o.push([g[0]+Math.cos(t)*r,g[1]+Math.sin(t)*r]); } path(o,'rgba(255,214,120,.9)',1.5); }
+    x.restore(); return; }
+  if(TB.mir!=='off'){ const WS=PR.d.W*100, HS=PR.d.H*100, m=TB.mir, mx=m==='rot'||m==='lr'?WS-g[0]:g[0], my=m==='rot'||m==='tb'?HS-g[1]:g[1], R0=TB.shape==='tiles'?(TB.tiles|0||1)*50:TB.size, o=[];   // where the mirrored brush lands
+    for(let a=0;a<=40;a++){ const t=a/40*Math.PI*2; o.push([mx+Math.cos(t)*R0,my+Math.sin(t)*R0]); } x.save(); x.setLineDash([3,5]); path(o,'rgba(160,210,255,.85)',1.5); x.restore(); }
+  if(TB.shape==='tiles'){ const bk=terBlock(g), X0=bk.i0*100, Y0=bk.j0*100, L=bk.n*100, line=(ax,ay,bx,by)=>{ let pen=false; for(let t=0;t<=1.0001;t+=1/Math.max(4,bk.n*4)){ const px=ax+(bx-ax)*t, py=ay+(by-ay)*t, q=phProject([px,py,PR.hAt(px,py)+3]); if(!q){ pen=false; continue; } if(pen) x.lineTo(q[0],q[1]); else { x.moveTo(q[0],q[1]); pen=true; } } };
+    x.save(); x.lineJoin='round'; x.strokeStyle='rgba(255,214,120,.45)'; x.lineWidth=1; x.beginPath(); for(let k=1;k<bk.n;k++){ line(X0+k*100,Y0,X0+k*100,Y0+L); line(X0,Y0+k*100,X0+L,Y0+k*100); } x.stroke();
+    x.strokeStyle='rgba(0,0,0,.55)'; x.lineWidth=4; x.beginPath(); line(X0,Y0,X0+L,Y0); line(X0+L,Y0,X0+L,Y0+L); line(X0+L,Y0+L,X0,Y0+L); line(X0,Y0+L,X0,Y0); x.stroke(); x.strokeStyle='rgba(255,214,120,.98)'; x.lineWidth=2; x.stroke(); x.restore(); return; }
+  x.save(); x.strokeStyle='rgba(255,214,120,.95)'; x.lineWidth=2; x.setLineDash([6,4]); x.beginPath(); let pen=false;
+  const R=TB.size, sqr=TB.shape==='square', pt=a=>{ if(!sqr){ const t=a/64*Math.PI*2; return [g[0]+Math.cos(t)*R,g[1]+Math.sin(t)*R]; } const s=a/16|0, f=a%16/16, c=[[-1,-1],[1,-1],[1,1],[-1,1],[-1,-1]]; return [g[0]+R*(c[s][0]+(c[s+1][0]-c[s][0])*f),g[1]+R*(c[s][1]+(c[s+1][1]-c[s][1])*f)]; };
+  for(let a=0;a<=64;a++){ const [px,py]=pt(a%64), q=phProject([px,py,PR.hAt(px,py)+4]); if(!q){ pen=false; continue; } if(pen) x.lineTo(q[0],q[1]); else { x.moveTo(q[0],q[1]); pen=true; } }
+  x.stroke(); x.restore(); }
 function phEditKey(e){ if(!PH.real||!PR.sel) return false; const it=PR.sel, K=KEYS3;
   if(e.code===K.del||e.code==='Backspace'&&K.del==='Delete'){ pushUndo(); const ic=phIconFor(it); if(ic){ if(ic.h3||phLive(ic)){ const i=icons.indexOf(ic); if(i>=0) icons.splice(i,1); } else ic.del3=true; } PR.sel=null; phRebuild(true); render(); drawUI(); toast(`${it.n} removed (Ctrl+Z to bring it back)`); return true; }
   if(e.code===K.smaller||e.code===K.bigger){ pushUndo(); phApply(it,{sc:(it.sc||1)*(e.code===K.bigger?1.1:1/1.1)}); render(); return true; }
@@ -2714,13 +3149,14 @@ function phWire2(cv){ let dr=null;
   cv.addEventListener('mousedown',e=>{ if(e.button===1) e.preventDefault(); });   // no browser auto-scroll on the middle button
   cv.addEventListener('pointerdown',e=>{ if(dr&&dr.drag) return;   // a second button while holding a prop: handled in pointermove
     dr={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,pan:e.button===2,look:e.button===1,moved:false}; cv.setPointerCapture(e.pointerId);
+    if(TB.on&&(e.button===0||e.button===2)){ dr.ter=true; dr.moved=true; TB.inv=e.button===2; terBegin(e); return; }   // right button: the opposite (lower when raising, raise when lowering)   // the terrain brush paints instead of looking around
     { const r=cv.getBoundingClientRect(), mx=e.clientX-r.left, my=e.clientY-r.top, near=e.button===0&&phHandleAt(mx,my);
       if(near){ pushUndo(); const it=PR.sel, H=phHandles(it); dr.handle=near; dr.moved=true; dr.c=H.center; dr.rot0=it.rot||0; dr.sc0=it.sc||1; dr.z0=it.z-PR.hAt(it.x,it.y);
         dr.a0=Math.atan2(my-H.center[1],mx-H.center[0]); dr.d0=Math.max(8,Math.hypot(mx-H.center[0],my-H.center[1])); dr.my0=my; dr.wpp=H.center[2]*2*Math.tan(PR.R.fov/2)/r.height;
         cv.style.cursor=near==='height'?'ns-resize':near==='scale'?'nwse-resize':'alias'; return; } }
     if(e.button===0&&PR.sel&&phPick(e.clientX,e.clientY,PR.sel)===PR.sel){ dr.drag=true; const g=phGroundAt(e.clientX,e.clientY); dr.off=g?[PR.sel.x-g[0],PR.sel.y-g[1]]:[0,0]; dr.base=PR.sel.z-phSurfZ(PR.sel.x,PR.sel.y,PR.sel.z+5); pushUndo(); }
     cv.style.cursor=dr.drag?'move':'grabbing'; });
-  cv.addEventListener('pointermove',e=>{ PR.mouse=[e.clientX,e.clientY]; if(!dr||!PR.R){ if(PR.R&&PR.sel&&!dr){ const r=cv.getBoundingClientRect(), hn=phHandleAt(e.clientX-r.left,e.clientY-r.top); cv.style.cursor=hn?(hn==='height'?'ns-resize':hn==='scale'?'nwse-resize':'alias'):phPick(e.clientX,e.clientY,PR.sel)===PR.sel?'move':'grab'; } return; }
+  cv.addEventListener('pointermove',e=>{ PR.mouse=[e.clientX,e.clientY]; if(TB.on&&PR.R&&!(dr&&!dr.ter)) phDrawSel(); if(dr&&dr.ter){ TB.at=[e.clientX,e.clientY]; TB.shift=e.shiftKey; return; } if(!dr||!PR.R){ if(PR.R&&PR.sel&&!dr){ const r=cv.getBoundingClientRect(), hn=phHandleAt(e.clientX-r.left,e.clientY-r.top); cv.style.cursor=hn?(hn==='height'?'ns-resize':hn==='scale'?'nwse-resize':'alias'):phPick(e.clientX,e.clientY,PR.sel)===PR.sel?'move':'grab'; } return; }
     if(dr.handle){ const r=cv.getBoundingClientRect(), mx=e.clientX-r.left, my=e.clientY-r.top, it=PR.sel; if(!it) return;
       if(dr.handle==='rotate'){ let d=-(Math.atan2(my-dr.c[1],mx-dr.c[0])-dr.a0)*180/Math.PI; if(e.shiftKey) d=Math.round(d/15)*15; phApply(it,{rot:dr.rot0+d}); }
       else if(dr.handle==='scale') phApply(it,{sc:dr.sc0*Math.hypot(mx-dr.c[0],my-dr.c[1])/dr.d0});
@@ -2735,8 +3171,8 @@ function phWire2(cv){ let dr=null;
       // on the terrain or down on a tunnel's floor, whichever the mouse is over; the height is kept as an offset from the terrain top, so it saves
       PR.sel.x=nx; PR.sel.y=ny; PR.sel.z=phSurfZ(nx,ny,g[2])+(dr.base||0); ic.zoff=Math.round(PR.sel.z-PR.hAt(nx,ny)); phQuickUpdate(PR.sel); return; }
     if(dr.pan){ const k=Math.max(1,(PR.R.eye[2]-PR.hAt(PR.R.eye[0],PR.R.eye[1]))*.004); phFly(0,-dx*k,dy*k); }
-    else { PR.R.yaw+=dx*.005; PR.R.pitch=clamp(PR.R.pitch-dy*.005,-1.5,1.2); phRender(); } });
-  cv.addEventListener('pointerup',e=>{ if(dr&&dr.drag&&e.button===1){ const g=phGroundAt(e.clientX,e.clientY); if(g){ dr.off=[PR.sel.x-g[0],PR.sel.y-g[1]]; } dr.x=e.clientX; dr.y=e.clientY; return; }   // let go of the middle button: carry on holding the prop
+    else { PR.R.yaw+=dx*.005; PR.R.pitch=clamp(PR.R.pitch-dy*.005,-1.5,1.2); PR.motionT=performance.now(); phRender(); } });
+  cv.addEventListener('pointerup',e=>{ if(dr&&dr.ter){ terEnd(); dr=null; return; } if(dr&&dr.drag&&e.button===1){ const g=phGroundAt(e.clientX,e.clientY); if(g){ dr.off=[PR.sel.x-g[0],PR.sel.y-g[1]]; } dr.x=e.clientX; dr.y=e.clientY; return; }   // let go of the middle button: carry on holding the prop
     if(dr&&!dr.moved&&!dr.pan&&!dr.look&&e.button===0&&PR.R){ PR.sel=phPick(e.clientX,e.clientY); phSelNote(); phDrawSel(); }
     if(dr&&(dr.drag||dr.handle)){ phRebuild(true); render(); drawUI(); } dr=null; cv.style.cursor='grab'; });
   cv.addEventListener('wheel',e=>{ e.preventDefault(); if(!PR.R) return; const k=Math.max(40,(PR.R.eye[2]-PR.hAt(PR.R.eye[0],PR.R.eye[1]))*.25); phFly(e.deltaY<0?k:-k,0,0); },{passive:false}); }
@@ -3173,16 +3609,34 @@ function render(){ if(typeof PH!=='undefined'&&PH.on){ PH.dirty2d=true; return; 
   if(!raf) raf=requestAnimationFrame(()=>{raf=0;doRender();}); }
 var autoDirty=false;
 let renderStamp=0;
+// The minimap picture only changes when the map, its walkable area, the brush edits or the style change. Zooming, panning,
+// hovering and dragging icons reuse the last picture, which on a slow laptop is the difference between smooth and stuck.
+const _oid=new WeakMap(); let _oidN=0; const objId=o=>o==null?0:(typeof o!=='object'&&typeof o!=='function')?String(o):(_oid.get(o)||(_oid.set(o,++_oidN),_oidN));
+function paintSig(){ if(!paint) return 0; let h=paint.length|0; const n4=paint.length>>2, v=paint.byteOffset%4===0&&paint.buffer?new Int32Array(paint.buffer,paint.byteOffset,n4):null;
+  if(v){ for(let i=0;i<n4;i++) h=Math.imul(h^v[i],16777619); for(let i=n4*4;i<paint.length;i++) h=Math.imul(h^paint[i],16777619); } else for(let i=0;i<paint.length;i++) h=Math.imul(h^paint[i],16777619); return h>>>0; }
+let pixSig=null;
 function doRender(){ autoDirty=true; renderStamp++;
   if(!Hs) return;
-  const base=getBaseMask(); const M=new Uint8Array(N);
+  const base=getBaseMask();
+  const T=S.terStyle==='custom'&&customTex('ter')||getTex(S.terStyle==='custom'?'flat':S.terStyle,S.terCol,S.detail,S.seed), B=S.bgStyle==='custom'&&customTex('bg')||getTex(S.bgStyle==='custom'?'flat':S.bgStyle,S.bgCol,S.detail,S.seed+500);
+  const W=S.water?getTex('water',S.waterCol,S.detail,S.seed+900):null;
+  const sig=[base,T,B,W,Hs,shade,map&&map.picture].map(objId).join(',')+'|'+paintSig()+'|'+[S.glow,S.ledge,S.lineCol,S.lw,S.edge,S.hillT,S.hillB,S.vig,S.wl].join('|');
+  if(sig!==pixSig||!finalMask){ pixSig=sig; doPixels(base,T,B,W); }
+  setViewT(vctx); compose(vctx,true);
+  drawUI();
+  updateChecks(); updateSummary();
+  // highlight the loaded map's size among the "start blank" sizes
+  $$('[data-blank]').forEach(b=>{ const on=map&&map.W===map.H&&+b.dataset.blank===map.W; b.classList.toggle('current',on); b.title=on?'Current map size':''; });
+  if(catSignature()!==lastCatSig) buildCatChecks();
+  const g=S.detect==='game'; $('#thrRow').classList.toggle('off',g&&!S.capHigh); $('#capRow').classList.toggle('off',!g);
+}
+function doPixels(base,T,B,W){
+  const M=new Uint8Array(N);
   for(let i=0;i<N;i++) M[i]=paint[i]>0?1:paint[i]<0?0:base[i];
   finalMask=M;
   const fIn=new Float32Array(N), fOut=new Float32Array(N);
   for(let i=0;i<N;i++){ fIn[i]=M[i]?1e20:0; fOut[i]=M[i]?0:1e20; }
   const dIn=edt(fIn), dOut=edt(fOut); lastDOut=dOut;
-  const T=S.terStyle==='custom'&&customTex('ter')||getTex(S.terStyle==='custom'?'flat':S.terStyle,S.terCol,S.detail,S.seed), B=S.bgStyle==='custom'&&customTex('bg')||getTex(S.bgStyle==='custom'?'flat':S.bgStyle,S.bgCol,S.detail,S.seed+500);
-  const W=S.water?getTex('water',S.waterCol,S.detail,S.seed+900):null;
   const img=mctx.createImageData(R,R), px=img.data;
   const glow=Math.max(1,S.glow), glowA=Math.min(.95,.5+glow/60), ledge=S.ledge===true, softEdge=S.ledge==='soft';
   const [lr,lg,lb]=hex2rgb(S.lineCol), lw=S.lw, edge=S.edge/100, hT=S.hillT/100, hB=S.hillB/100, vig=S.vig/100, wl=S.wl/100;
@@ -3213,13 +3667,6 @@ function doRender(){ autoDirty=true; renderStamp++;
   }
   mctx.putImageData(img,0,0);
   if(map&&map.picture) mctx.drawImage(map.picture,0,0,R,R);   // an uploaded picture is shown as it is
-  setViewT(vctx); compose(vctx,true);
-  drawUI();
-  updateChecks(); updateSummary();
-  // highlight the loaded map's size among the "start blank" sizes
-  $$('[data-blank]').forEach(b=>{ const on=map&&map.W===map.H&&+b.dataset.blank===map.W; b.classList.toggle('current',on); b.title=on?'Current map size':''; });
-  if(catSignature()!==lastCatSig) buildCatChecks();
-  const g=S.detect==='game'; $('#thrRow').classList.toggle('off',g&&!S.capHigh); $('#capRow').classList.toggle('off',!g);
 }
 
 function compose(ctx,forScreen){
@@ -3531,9 +3978,13 @@ function hitText(p){
 /* ---------------- UI overlay (brush cursor, selection) ---------------- */
 let hover=null;
 var SHOW_GRID=false;
-function drawGrid(c){   // a line every 8 map tiles (4 on small maps), with the centre lines picked out
-  const W=map.W, H=map.H, k=W>=64?8:4;
-  c.save(); c.lineWidth=1;
+function drawGrid(c){   // a line every 8 map tiles (4 on small maps), with the centre lines picked out; every tile too once they're big enough to see
+  const W=map.W, H=map.H, k=W>=64?8:4, vk=viewK();
+  c.save();
+  if(R/W*vk>=6||BRUSH_TILES){ c.lineWidth=1/vk; c.strokeStyle=R/W*vk>=6?'rgba(255,255,255,.22)':'rgba(255,255,255,.12)'; c.beginPath();
+    for(let t=1;t<W;t++){ if(t%k===0) continue; const x=t/W*R; c.moveTo(x,0); c.lineTo(x,R); }
+    for(let t=1;t<H;t++){ if(t%k===0) continue; const y=t/H*R; c.moveTo(0,y); c.lineTo(R,y); } c.stroke(); }
+  c.lineWidth=1;
   for(let pass=0;pass<2;pass++){
     c.strokeStyle=pass?'rgba(255,255,255,.38)':'rgba(0,0,0,.45)'; c.beginPath();
     for(let t=k;t<W;t+=k){ if(t*2===W) continue; const x=Math.round(t/W*R)+(pass?.5:1.5); c.moveTo(x,0); c.lineTo(x,R); }
@@ -3564,9 +4015,11 @@ function drawUI(){
   setViewT(uctx);
   if(mode==='select'&&selected>=0&&icons[selected]){ const ic=icons[selected], h=iconBox(ic)+3; uctx.strokeStyle='#f0c46a'; uctx.lineWidth=2/ZOOM; uctx.setLineDash([4/ZOOM,3/ZOOM]);
     uctx.strokeRect(ic.x-h,ic.y-h,h*2,h*2); uctx.setLineDash([]); drawHandles(uctx,ic); }
+  if(SHOW_SLOPE&&map&&map.raw){ const sc=slopeCanvas(); if(sc){ uctx.save(); uctx.imageSmoothingEnabled=false; uctx.drawImage(sc,0,R/map.H,(map.W-1)*R/map.W,(map.H-1)*R/map.H); uctx.restore(); } }
   if(SHOW_GRID&&map) drawGrid(uctx);
+  if(CHK.mark||CHK.paths) chkDraw2D(uctx);
   if(!hover) return;
-  if(['paint','erase','restore'].includes(mode)){ uctx.beginPath(); if(BRUSH_SQUARE) uctx.rect(hover.x-brush,hover.y-brush,brush*2,brush*2); else uctx.arc(hover.x,hover.y,brush,0,7);
+  if(['paint','erase','restore'].includes(mode)){ uctx.beginPath(); if(BRUSH_TILES){ const b=tileBlock(hover.x,hover.y); uctx.rect(b.x0,b.y0,b.x1-b.x0,b.y1-b.y0); } else if(BRUSH_SQUARE) uctx.rect(hover.x-brush,hover.y-brush,brush*2,brush*2); else uctx.arc(hover.x,hover.y,brush,0,7);
     uctx.lineWidth=2.5/ZOOM; uctx.strokeStyle='rgba(0,0,0,.7)'; uctx.stroke(); uctx.lineWidth=1.2/ZOOM;
     uctx.strokeStyle=mode==='paint'?'#9cff7a':mode==='erase'?'#ff8a6a':'#ffffff'; uctx.stroke(); }
   if(mode==='tunnel'&&map&&map.W){ const rp=clamp(+S.caveRad||170,85,170)*R/(map.W*100); uctx.save();
@@ -3586,7 +4039,7 @@ $('#zoomFit').onclick=()=>{ ZOOM=1; PANX=PANY=0; updZoomUI(); render(); drawUI()
 setTimeout(sizeCanvases,0);
 function toggleGrid(){ SHOW_GRID=!SHOW_GRID; $('#gridBtn').classList.toggle('on',SHOW_GRID); drawUI(); }
 $('#gridBtn').onclick=toggleGrid;
-for(const b of $$('[data-shape]')) b.onclick=()=>setBrushShape(b.dataset.shape==='square');
+for(const b of $$('[data-shape]')) b.onclick=()=>setBrushShape(b.dataset.shape);
 $('#mirrorBtn').onclick=e=>{ e.stopPropagation(); $('#mirrorPop').classList.toggle('open'); };
 $('#mirrorPop').addEventListener('click',e=>e.stopPropagation());
 document.addEventListener('click',()=>$('#mirrorPop').classList.remove('open'));
@@ -3620,9 +4073,10 @@ for(const b of $$('[data-mirror]')) b.onclick=()=>mirrorCopy(b.dataset.mirror);
 
 /* ---------------- Undo ---------------- */
 const undoStack=[], redoStack=[];
-function snap(){ return {paint:paint.slice(),icons:JSON.stringify(icons),text:JSON.stringify([S.tpos,S.tx,S.ty,S.cpos,S.cx,S.cy])}; }
+function snap(){ return {paint:paint.slice(),icons:JSON.stringify(icons),text:JSON.stringify([S.tpos,S.tx,S.ty,S.cpos,S.cx,S.cy]),ter:map&&map.terDelta?map.terDelta.slice():null,tp:map&&map.texPaint?{sm:map.texPaint.sm.slice(),sm2:map.texPaint.sm2.slice(),am:map.texPaint.am.slice(),am2:map.texPaint.am2?map.texPaint.am2.slice():null,shd:{...map.texPaint.shd}}:null}; }
 function pushUndo(){ autoDirty=true; undoStack.push(snap()); if(undoStack.length>40) undoStack.shift(); redoStack.length=0; phHist(); }
-function restoreSnap(s){ paint=s.paint; icons=JSON.parse(s.icons); if(s.text) [S.tpos,S.tx,S.ty,S.cpos,S.cx,S.cy]=JSON.parse(s.text); syncInputs(); selected=-1; updateSel(); render(); }
+function restoreSnap(s){ if('ter' in s&&map){ const had=!!map.terDelta||!!s.ter; map.terDelta=s.ter?s.ter.slice():null; if(had) terFromDelta(); }
+  if('tp' in s&&map){ const had=!!map.texPaint||!!s.tp; map.texPaint=s.tp?{sm:s.tp.sm.slice(),sm2:s.tp.sm2.slice(),am:s.tp.am.slice(),am2:s.tp.am2?s.tp.am2.slice():null,shd:{...s.tp.shd}}:null; if(had&&PH.real&&PR.d) terPaintApply(true); } paint=s.paint; icons=JSON.parse(s.icons); if(s.text) [S.tpos,S.tx,S.ty,S.cpos,S.cx,S.cy]=JSON.parse(s.text); syncInputs(); selected=-1; updateSel(); render(); }
 // Whole-map snapshots, so loading a map or starting a blank layout can be undone too
 function fullSnap(){ return {kind:'map', map, S:JSON.stringify(S), paint:paint.slice(), icons:JSON.stringify(icons), theme:themeIdx}; }
 function restoreFull(f){
@@ -3644,9 +4098,15 @@ function redo(){ if(!redoStack.length) return; const top=redoStack.pop();
 
 /* ---------------- Pointer editing ---------------- */
 function pt(e){ const r=ui.getBoundingClientRect(); return {x:PANX+(e.clientX-r.left)/r.width*R/ZOOM, y:PANY+(e.clientY-r.top)/r.height*R/ZOOM}; }
-var BRUSH_SQUARE=false;
-function setBrushShape(sq){ BRUSH_SQUARE=sq; $$('[data-shape]').forEach(b=>b.classList.toggle('on',(b.dataset.shape==='square')===sq)); drawUI(); }
+var BRUSH_SQUARE=false, BRUSH_TILES=false;
+function setBrushShape(sh){ if(sh===true) sh='square'; else if(sh===false) sh='circle'; BRUSH_SQUARE=sh==='square'; BRUSH_TILES=sh==='tiles';
+  $$('[data-shape]').forEach(b=>b.classList.toggle('on',b.dataset.shape===sh)); if(BRUSH_TILES&&!SHOW_GRID) toggleGrid(); brushLabel(); drawUI(); }
+// the Tiles brush: a block of whole map tiles under the mouse, about as wide as the brush size
+function tileBlock(x,y){ const W=(map&&map.W)||64, H=(map&&map.H)||W, tx=R/W, ty=R/H, n=Math.max(1,Math.round(brush*2/tx)), i0=Math.floor(x/tx-n/2+.5), j0=Math.floor(y/ty-n/2+.5);
+  return {x0:i0*tx,y0:j0*ty,x1:(i0+n)*tx,y1:(j0+n)*ty,n}; }
+function brushLabel(){ const v=$('#brushv'); if(!v) return; const n=tileBlock(0,0).n; v.textContent=BRUSH_TILES?brush+'px ('+n+'×'+n+' tiles)':brush+'px'; }
 function stamp(x,y,val){ const v=val!==undefined?val:(mode==='paint'?1:mode==='erase'?-1:0), r=brush, r2=r*r;
+  if(BRUSH_TILES){ const b=tileBlock(x,y); for(let yy=Math.max(0,Math.round(b.y0));yy<Math.min(R,Math.round(b.y1));yy++) for(let xx=Math.max(0,Math.round(b.x0));xx<Math.min(R,Math.round(b.x1));xx++) paint[yy*R+xx]=v; return; }
   for(let yy=Math.max(0,Math.floor(y-r));yy<=Math.min(R-1,Math.ceil(y+r));yy++)
     for(let xx=Math.max(0,Math.floor(x-r));xx<=Math.min(R-1,Math.ceil(x+r));xx++)
       if(BRUSH_SQUARE||(xx-x)**2+(yy-y)**2<=r2) paint[yy*R+xx]=v; }
@@ -3732,7 +4192,7 @@ ui.addEventListener('pointerdown',e=>{
       pushUndo(); stamp(p.x,p.y,v); last=p; drag={kind:'paint',val:v}; render(); return; }
     deleteAt(pt(e)); return; }
   if(e.button!==0) return; ui.setPointerCapture(e.pointerId); const p=pt(e);
-  if(['paint','erase','restore'].includes(mode)){ pushUndo(); stamp(p.x,p.y); last=p; drag={kind:'paint'}; render(); }
+  if(['paint','erase','restore'].includes(mode)){ pushUndo(); const v=e.altKey?0:undefined; stamp(p.x,p.y,v); last=p; drag={kind:'paint',val:v}; render(); }   // Alt-drag: back to automatic
   else if(mode==='tunnel'){ if(!map){ toast('Load or make a map first'); return; } drag={kind:'tunnel',pts:[[p.x,p.y]]}; drawUI(); }
   else if(mode==='place'){ let pp=p;
     if(placeType==='tunnel'){ const q=snapWalk(p.x,p.y); if(!q){ toast('Tunnel ends have to be on walkable ground'); return; } pp={x:q[0],y:q[1]}; }
@@ -3804,7 +4264,7 @@ function setMode(m){ setTimeout(()=>typeof updatePropPop==="function"&&updatePro
   ui.style.cursor=SAVCUR?'':(m==='select'?'default':'crosshair'); if(m!=='select'){selected=-1;updateSel();} drawUI(); }
 $$('#tools [data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
 $('#undo').onclick=undo; $('#redo').onclick=redo;
-const setBrush=v=>{brush=clamp(v|0,3,80);$('#brush').value=brush;$('#brushv').textContent=brush;drawUI();};
+const setBrush=v=>{brush=clamp(v|0,3,80);$('#brush').value=brush;brushLabel();drawUI();};
 $('#brush').oninput=e=>setBrush(+e.target.value);
 /* Icon picker: a dropdown with a picture of every icon — official minimap icons first, then decorations.
    Any icon can be placed, whether or not the map has one. */
@@ -3949,7 +4409,7 @@ function mouseRows(){ const wm=(typeof PREFS!=='undefined'&&PREFS.wheel)||'size'
 var KEYS={};
 // 3D mode keys (kept by physical key, so they work on any keyboard layout)
 const KEY3_ACTIONS=[['fwd','Move forward','KeyW'],['back','Move back','KeyS'],['left','Move left','KeyA'],['right','Move right','KeyD'],['up','Fly up','KeyE'],['down','Fly down','KeyQ'],
-  ['walk','Stand on the ground / fly','KeyG'],['fog','Fog on / off','KeyF'],['mini','Minimap on / off','KeyM'],['occ','Occluders on / off','KeyO'],['nav','Nav points on / off','KeyN'],
+  ['walk','Stand on the ground / fly','KeyG'],['fog','Fog on / off','KeyF'],['mini','Minimap on / off','KeyM'],['occ','Occluders on / off','KeyO'],['nav','Nav points on / off','KeyN'],['ter','Terrain brush on / off','KeyT'],['grid','Grid on / off','KeyH'],['slope','Steep ground on / off','KeyL'],
   ['rot','Turn the selected object','KeyR'],['smaller','Make it smaller','BracketLeft'],['bigger','Make it bigger','BracketRight'],['raise','Raise it','PageUp'],['lower','Sink it','PageDown'],['del','Delete it','Delete']];
 const KEY3_FIXED=[['Faster','Hold Shift'],['Also move','Arrow keys'],['Undo / redo','Ctrl+Z / Ctrl+Y'],['Copy / paste','Ctrl+C / Ctrl+V'],['Turn the other way','Shift + turn key'],['Look around','Drag (middle-drag while holding something)'],['Leave 3D','Esc']];
 var KEYS3={};
@@ -4123,7 +4583,9 @@ for(const el of [box,dropZone,document.body]){
 }
 function showUploads(list){ const el=$('#upList'); if(!el) return; if(!list||!list.length){ el.hidden=true; el.innerHTML=''; return; }
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  el.innerHTML='<span class="uph">Added:</span>'+list.map(([n,r,bad])=>`<span class="upf${bad?' bad':''}" title="${esc(n)}">${esc(n)}<i>${esc(r)}</i></span>`).join('')+'<button class="upx" title="Hide this list" aria-label="Hide this list">&times;</button>';
+  // one tidy row per file: what it is, then its name (files from inside a zip are indented under it)
+  const what=r=>/not needed/.test(r)?['Minimap picture','not needed']:/^map zip/.test(r)?['Zip','']:/^map/.test(r)?['Map file','']:/^project/.test(r)?['Minimap file','editable']:/picture/.test(r)?['Minimap picture','']:/not used/.test(r)?['Not used','']:[r.replace(/^./,c=>c.toUpperCase()),''];
+  el.innerHTML='<div class="uph">Added<button class="upx" title="Hide this list" aria-label="Hide this list">&times;</button></div>'+list.map(([n,r,bad,par])=>{ const [l,note]=what(r); return `<div class="upr${par?' in':''}${bad?' bad':''}"><b>${esc(l)}:</b><span class="upn" title="${esc(n)}">${esc(n)}</span>${note?`<i>${esc(note)}</i>`:''}</div>`; }).join('');
   el.hidden=false; el.querySelector('.upx').onclick=()=>showUploads(null); }
 async function handleFiles(files){
   const upl=[], role=f=>/\.s2z$/i.test(f.name)?'map':/\.zip$/i.test(f.name)?'zip':/\.json$/i.test(f.name)?'project':/\.(jpe?g|png|bmp)$/i.test(f.name)?'picture':'file';
@@ -4150,7 +4612,7 @@ async function handleFiles0(files,upl){
         buildCatChecks();
         let proj=null; try{ if(projFile) proj=JSON.parse(await projFile.text()); else if(inner.proj) proj=JSON.parse(inner.proj); }catch(e){ toast('Couldn\u2019t read the project: '+e.message); }
         upl.push([f.name,/\.zip$/i.test(f.name)?'map zip':'map']);
-        if(/\.zip$/i.test(f.name)&&inner.map!==f){ upl.push([inner.map.name,'map (in zip)',false,f.name]); if(inner.proj) upl.push([inner.projName||'project','project (in zip)',false,f.name]); if(inner.pic&&!proj) upl.push([inner.picName||'picture','minimap picture (in zip)',false,f.name]); }
+        if(/\.zip$/i.test(f.name)&&inner.map!==f){ upl.push([inner.map.name,'map (in zip)',false,f.name]); if(inner.proj) upl.push([inner.projName||'project','project (in zip)',false,f.name]); if(inner.picName) upl.push([inner.picName,proj?'minimap picture (in zip), not needed':'minimap picture (in zip)',false,f.name]); }
         if(projFile) upl.push([projFile.name,'project']); if(withPic&&!proj) upl.push([withPic.name,'minimap picture']);
         if(proj){ const r=projOntoMap(proj); toast(`Loaded ${m.name} with your project's look${r.kept?` and ${r.kept} of your own icon${r.kept===1?'':'s'}`:''}`); }
         const pic=proj?null:(withPic||inner.pic);
@@ -4297,6 +4759,7 @@ $('#expBoth').onclick=async()=>{ const n=fname().toLowerCase(), jpg=new Uint8Arr
   // a map you uploaded and changed: the updated map goes in too, ready for the world folder
   if(syncable()){ try{ const P=syncPlan(); if(P.moved.length||P.removed.length||P.added.length){ const tc=$('#syncTer'), z=await syncWrite(P,!!(tc&&tc.checked),{bytes:true});
       parts.push([String(map.srcName||n+'.s2z').replace(/\.zip$/i,'.s2z').toLowerCase(),new Uint8Array(await z.arrayBuffer())]); note=' with your updated map'; } }catch(e){ console.warn(e); toast('Couldn’t add the updated map: '+e.message); } }
+  if(!parts.some(q=>/\.s2z$/i.test(q[0]))&&map&&map.src&&map.src.length){ parts.push([String(map.srcName||n+'.s2z').replace(/\.zip$/i,'.s2z').toLowerCase(),map.src]); note=note||' with the map'; }   // all three files, so the zip opens straight back up
   await saveFile(n+'.zip',await zipStore(parts)); if(note) setTimeout(()=>toast('Saved '+n+'.zip'+note),400); };
 $('#expProj').onclick=async()=>saveFile(fname()+'_minimap.json',new Blob([projectJSON()],{type:'application/json'}));
 
@@ -4604,7 +5067,7 @@ const WF_SET={"mossy":[["waterfall","face",-70,0,-110,0,1.3,0,0],["waterfall","f
 // up = the direction into its bay. fallSet turns it to face out of our cliff and shapes our cliff to match.
 const WF_FEGRO={"o":[-1246.8000000000002,-1188.4],"w":27,"h":[[398,277,130,-4,0,0,0,0,3,62,145,225,445,565,615,362,223,151,98,59,23,2,0,0,44,319,498],[297,107,-4,4,0,0,0,0,3,34,76,145,158,174,204,204,142,119,93,59,26,6,3,11,47,283,510],[134,-12,0,0,0,0,0,0,0,5,40,74,98,114,106,115,116,112,93,67,35,14,17,35,77,374,492],[35,-3,0,0,0,0,0,0,0,9,30,41,66,86,94,122,138,136,113,96,79,54,54,96,225,377,464],[31,2,0,-1,0,0,4,13,14,16,28,46,72,93,104,138,159,180,215,195,213,207,178,238,384,457,459],[17,0,0,0,2,20,32,46,46,52,52,68,81,102,156,307,497,564,512,456,485,457,510,524,498,472,481],[9,0,0,7,18,34,36,42,48,47,50,59,76,131,225,631,792,779,672,608,533,526,552,585,537,472,416],[4,2,5,21,44,49,40,21,0,2,9,12,49,62,111,704,810,799,740,653,581,536,454,393,352,333,431],[3,5,20,26,48,48,15,0,0,0,0,0,0,0,7,574,763,788,781,694,631,571,486,433,362,357,489],[3,4,24,53,75,23,0,0,0,0,0,0,0,4,-13,500,725,826,869,809,716,597,478,509,525,516,642],[3,4,25,57,63,15,0,0,0,0,0,0,0,0,0,245,708,802,847,796,707,564,569,646,674,572,674],[12,6,48,103,70,3,0,0,0,0,0,0,0,0,-34,105,542,631,657,624,615,687,738,764,686,638,660],[59,92,151,166,121,58,7,-4,0,0,0,0,0,0,0,0,340,494,537,537,610,716,695,732,656,632,658],[112,163,213,255,276,362,199,120,44,11,0,0,0,0,0,0,113,427,600,664,739,757,666,680,743,751,816],[167,263,521,654,673,714,554,599,602,444,222,138,0,0,0,0,0,352,655,799,931,859,734,797,882,910,906],[208,327,741,825,824,803,681,687,674,633,557,420,177,0,0,0,0,333,670,857,990,892,779,778,813,837,826],[225,351,749,799,815,791,723,773,794,765,701,618,340,123,0,0,118,421,703,947,996,888,799,761,784,764,741],[226,318,546,656,638,657,679,754,827,829,814,716,561,334,247,263,393,590,806,997,1007,868,777,734,788,803,774],[226,261,295,311,322,323,418,700,813,853,828,736,664,590,526,553,640,731,918,939,909,799,764,779,854,852,810],[210,206,209,213,229,229,264,367,682,826,826,753,700,610,644,697,755,868,1034,974,845,745,737,803,829,819,769],[184,171,157,170,190,193,208,250,383,791,806,759,727,738,922,928,962,1104,1218,1014,867,757,739,770,773,745,761],[172,169,167,168,160,160,160,243,322,721,786,780,947,1009,951,1048,1172,1272,1193,1021,888,808,758,780,735,737,834],[168,163,160,165,163,160,160,289,420,769,802,852,949,971,1135,1218,1264,1251,1040,953,877,822,828,829,760,778,938],[164,160,160,164,167,160,160,231,559,795,839,849,889,931,1035,1119,1158,1156,1002,953,900,909,926,892,824,842,946],[163,160,160,160,160,160,203,320,680,858,858,796,830,857,925,1031,1092,1096,1040,986,965,967,990,1026,961,902,958]],"up":62,"objs":[["waterfallsound",179.8,364.6,-38.0,164.0,1.27,10.0,0.0],["monolith_rock1",376.1,450.0,-172.8,143.0,4.89,0.0,0.0],["monolith_rock1",-52.0,423.4,-245.6,284.0,5.3,349.0,359.0],["monolith_rock1",354.1,717.0,-62.0,74.0,6.78,9.0,322.0],["pillar_rock1",433.9,139.4,-396.3,88.0,3.23,12.0,0.0],["pillar_rock1",-148.2,328.1,-470.7,266.0,3.47,19.0,0.0],["pillar_rock1",-94.0,344.1,-356.0,355.0,3.03,0.0,85.0],["monolith_rock1",446.3,578.1,-109.5,153.0,3.76,325.0,15.0],["monolith_rock1",147.5,258.9,0.0,164.0,4.51,0.0,0.0],["waterfallsplitstream",34.1,213.8,-104.8,162.0,1.65,0.0,0.0],["monolith_rock1",368.8,203.2,-62.7,29.0,6.71,0.0,0.0],["pillar_rock1",-9.4,552.0,-341.0,57.0,3.26,9.0,26.0],["waterfallsplitstream",271.7,289.8,73.0,88.0,1.21,0.0,0.0],["monolith_rock1",288.9,124.2,-97.9,347.0,6.71,0.0,0.0],["monolith_rock1",581.8,134.7,-85.3,343.0,6.78,9.0,322.0],["monolith_rock1",-124.0,347.2,-257.2,328.0,4.44,25.0,36.0],["monolith_rock1",525.1,340.2,-295.1,210.0,4.8,25.0,36.0],["waterfallrapids",-0.0,0.0,12.0,152.0,2.26,0.0,0.0],["waterfallrapids",-365.7,-108.8,12.0,152.0,2.26,0.0,0.0],["pillar_rock1",-339.8,197.8,-396.3,293.0,2.42,79.0,1.0],["monolith_rock1",-215.5,220.3,-270.6,18.0,6.18,0.0,0.0],["pinetree_old",401.0,377.2,51.5,92.0,0.832,0.0,0.0],["pinetree_old",-425.9,110.4,23.3,265.0,0.9,0.0,0.0],["pinetree_old",122.9,-386.2,-32.6,117.0,1.238,0.0,0.0],["pillar_rock1",292.8,49.8,-138.8,338.0,2.42,79.0,1.0],["pinetree_old",-848.8,-21.9,-43.9,117.0,1.248,0.0,0.0],["pinetree_brown_xr",-107.3,266.9,53.9,356.0,0.54,0.0,0.0],["monolith_rock1",237.6,761.8,-10.4,37.0,6.62,9.0,322.0],["waterfall",385.8,204.1,92.1,72.0,0.65,4.0,0.0],["cattails",-865.6,-91.3,0.2,163.0,3.398,0.0,0.0],["cattails",-816.0,-99.8,1.5,224.0,3.278,0.0,0.0],["cattails",-83.5,-484.6,0.9,224.0,3.398,0.0,0.0],["cattails",-131.0,-466.2,1.3,224.0,3.178,0.0,0.0],["cattails",-17.4,-611.6,-11.7,224.0,3.398,0.0,0.0],["cattail_reeds",-863.0,-167.9,-15.9,58.0,4.139,0.0,0.0],["cattail_reeds",-768.4,-148.2,-18.6,61.0,4.239,0.0,0.0],["cattail_reeds",-144.5,-508.5,-23.4,37.0,4.049,0.0,0.0],["cattail_reeds",-133.7,-428.1,-20.1,37.0,4.049,0.0,0.0],["cattail_reeds",-218.7,-474.8,-22.9,0.0,3.139,0.0,0.0],["cattail_reeds",14.8,-620.9,-24.4,0.0,3.139,0.0,0.0],["cattail_reeds",-27.3,-579.4,-21.3,48.0,3.599,0.0,0.0],["cattail_reeds",-922.4,-56.5,-31.1,37.0,4.049,0.0,0.0],["cattail_reeds",-132.4,-614.8,-22.3,48.0,3.599,0.0,0.0],["cattail_reeds",-128.3,-638.5,-7.3,55.0,2.159,0.0,0.0],["monolith_rock1",-371.7,327.1,-77.4,127.0,6.51,344.0,343.0],["monolith_rock1",-715.8,18.3,-23.7,182.0,4.16,332.0,2.0],["pinetree_brown_xr",307.1,-808.3,-0.5,143.0,0.887,0.0,0.0],["pinetree_old",586.3,-490.5,-22.7,57.0,0.308,359.0,354.0],["pinetree_old",-78.8,722.3,-24.5,84.0,0.338,359.0,354.0],["Rockambientwaterfallsound",-693.0,-2.5,3.1,106.0,1.339,0.0,0.0]]};
 const FLOOR_LIFT=2;   // world units the flat tunnel floor sits above the ground. Level with it z-fights with the grass; under it the game shows a see-through gap at the rim
-async function exportEditorMap(){
+async function exportEditorMap(){ try{ const ck=mapCheck(), ne=ck?ck.issues.filter(i=>i.sev==='err').length:0; if(ne) setTimeout(()=>toast(`Heads up: the map check found ${ne} problem${ne===1?'':'s'}. Press Check to see ${ne===1?'it':'them'}.`),1500); }catch(e){}
   if(!map||!finalMask) throw new Error('Load a map or start a blank layout first');
   const W=editorSize();
   let base=(S.name||map.name||'mymap');
@@ -4734,6 +5197,8 @@ async function exportEditorMap(){
     for(let k=1;k<P.length;k++){ const [sx,sy]=dir(P[k-1],P[k]), rk=r+(k%2?0:3); tunnels.push({a:P[k-1],b:P[k],ux:sx,uy:sy,zc:F>0?F+FLOOR_LIFT:rk,r:rk,f:F,g}); } }   // floor a hair above the ground (see FLOOR_LIFT)
   for(const m of rooms) tunnels.push({a:[m.x,m.y],b:[m.x,m.y],ux:1,uy:0,zc:m.f>0?m.f+FLOOR_LIFT:m.r,r:m.r,f:m.f,g:m.g,room:true});               // ground level: tunnel floor just below the ground
   for(const T of tunnels) carves.push(`carve capsule ${T.a[0].toFixed(3)} ${T.a[1].toFixed(3)} ${T.zc.toFixed(3)} ${T.b[0].toFixed(3)} ${T.b[1].toFixed(3)} ${T.zc.toFixed(3)} ${T.r.toFixed(3)}${T.f>0?` floor ${T.f.toFixed(3)}`:''}${T.g?` group ${T.g}`:''}`);
+  // ground you reshaped with the 3D terrain brush on this map's last download comes along (it's kept per height point)
+  if(map.terDelta&&map.terDelta.length===W*W) for(let y=0;y<W;y++) for(let x=0;x<W;x++) TH[(W-1-y)*W+x]+=map.terDelta[y*W+x]*1000;
   for(let y=0;y<W;y++) for(let x=0;x<W;x++) dv.setFloat32(8+(y*W+x)*4,TH[(W-1-y)*W+x]/1000,true);   // file rows run south→north
   const groundZ=(x,y)=>{ const gx=clamp(x/cellPx,0,W-1), gy=clamp(y/cellPx-1,0,W-1), x0=Math.floor(gx), y0=Math.floor(gy), x1=Math.min(W-1,x0+1), y1=Math.min(W-1,y0+1), fx=gx-x0, fy=gy-y0;
     return (TH[y0*W+x0]*(1-fx)+TH[y0*W+x1]*fx)*(1-fy)+(TH[y1*W+x0]*(1-fx)+TH[y1*W+x1]*fx)*fy; };
@@ -4775,7 +5240,24 @@ async function exportEditorMap(){
       if(depth===1e9) depth=2000;
       const front=run([X-ux*60,Y-uy*60],-ux,-uy,true,1600), side=Math.min(run([X-ux*120,Y-uy*120],vx,vy,true,900),run([X-ux*120,Y-uy*120],-vx,-vy,true,900));
       return {depth,front,side,K:clamp(Math.min((depth-150)/850,front/1100,(side+150)/600,(W/64)**.5),.4,1)}; };
-  let WF_K=null;
+  let WF_K=null; const WF_SIMPLE=.75;
+  // Where there isn't room for the full set-piece (a narrow path, a thin or low wall): a simple fall like the stock maps
+  // have — one sheet of water down the cliff, a small pool at its foot and its sound, nothing standing out in the path.
+  const simpleFall=(X,Y,ux,uy,upD,rm)=>{
+    const vx=-uy, vy=ux; let top=0;
+    for(let a=100;a<=500;a+=100) for(let o=-200;o<=200;o+=100){ const PX=X+ux*a+vx*o, PY=Y+uy*a+vy*o, tx=Math.round(PX/100), ty=Math.round(W-1-PY/100); if(tx>=0&&ty>=0&&tx<W&&ty<W) top=Math.max(top,TH[ty*W+tx]); }
+    if(top<150) return false;                                                                       // no real cliff to pour from
+    if(tunD(X,Y)<500||tunD(X+ux*300,Y+uy*300)<300) return false;
+    const g0=gz([X,Y]), sc=clamp((top-g0+200)/1743,.3,.75), wide=930*sc;
+    if(rm.side*2+240<wide*.6) return false;                                                         // too tight even for this
+    const from=lines.length, FX=X-ux*40, FY=Y-uy*40;   // just in front of the cliff: pushed into it, a sheer generated cliff swallowed the whole fall
+    lines.push(`createObject waterfall ${FX.toFixed(1)} ${FY.toFixed(1)} ${(top+60-1743*sc).toFixed(1)} ${(((upD+WF_FACE)%360+360)%360).toFixed(1)} ${sc.toFixed(3)} 0.0 0.0`);
+    const ps=clamp(Math.min(rm.front*.9,rm.side*2+200,wide*1.1)/1000,.22,.5), PR=500*ps, PX=X-ux*PR*.55, PY=Y-uy*PR*.55;
+    lines.push(`createObject waterfallrapids ${PX.toFixed(1)} ${PY.toFixed(1)} ${(gz([PX,PY])+.5).toFixed(1)} ${(((upD+90)%360+360)%360).toFixed(1)} ${ps.toFixed(3)} 0.0 0.0`);
+    lines.push(`createObject waterfallsound ${X.toFixed(1)} ${Y.toFixed(1)} ${g0.toFixed(1)} 0.0 1.000 0.0 0.0`);
+    for(let i=from;i<lines.length;i++) WF_LINES.add(i); WF_SETS.push([X-ux*PR*.5,Y-uy*PR*.5,Math.max(PR,wide*.5)+60]);
+    wfPts.push([X/(W*100)*R,R-Y/(W*100)*R]); made+=3; return true; };
+  const WF_FACE=104;   // the waterfall model's turn against the way into the cliff, as eden2's falls stand
   // each piece of falling water and the rock it comes out of (template positions), with its height above that rock
   // at full size, measured from XR_AISLOP
   const WF_ANCHOR={'385.8,204.1':['368.8,203.2',277.4],'34.1,213.8':['147.5,258.9',-52.1],'271.7,289.8':['368.8,203.2',54.5]};
@@ -4784,7 +5266,7 @@ async function exportEditorMap(){
     const vx=-uy, vy=ux, F0=[X+ux*55,Y+uy*55];                                                    // F0: the cliff face
     // how much room there is: wall depth behind the fall, open ground in front, width of the pocket. On small maps,
     // thin walls or narrow paths the whole set-piece (terrain shape, rocks, falls, plants) is shrunk to fit.
-    const rm=room(X,Y,ux,uy); let K=WF_K!=null?WF_K:rm.K;
+    const rm=room(X,Y,ux,uy); if(rm.K<WF_SIMPLE) return simpleFall(X,Y,ux,uy,upD,rm); let K=WF_K!=null?WF_K:rm.K;
     // sized to the wall it stands in, evenly in every direction: the set was built for a 900-high cliff, so a lower one gets a
     // smaller copy of the same thing (squashing only its heights would leave the rock pillars towering over the cliff)
     { let top=0; for(let a=100;a<=700;a+=100) for(let o=-500;o<=500;o+=125){ const PX=X+ux*a+vx*o, PY=Y+uy*a+vy*o, tx=Math.round(PX/100), ty=Math.round(W-1-PY/100);
@@ -4843,7 +5325,7 @@ async function exportEditorMap(){
   let team=0; for(const o of BASES){ team++; const x=o.x, y=o.y; put('command_center',x,y,o.rot,o.sc||.75,`refset team ${team}`); }
   if(S.wfRich!==false){ const ks=[]; for(const ic of icons){ if(!iconVisible(ic)||(ic.src==='map'&&!ic.moved)||(objFor(ic)||[])[0]!=='waterfall') continue; const f=cliffFoot(ic.x,ic.y); if(!f) continue;
       const up=(f[2]-90)*Math.PI/180; ks.push(room(wx(f[0]),wy(f[1]),Math.cos(up),Math.sin(up)).K); }
-    if(ks.length) WF_K=Math.min(...ks); }
+    const big=ks.filter(k=>k>=WF_SIMPLE); if(big.length) WF_K=Math.min(...big); }   // narrow spots get the simple fall instead, and don't shrink the others
   // waterfall set-pieces first: they reshape the cliff around them, and everything else must then sit on the final ground
   const wfFirst=icons.filter(ic=>S.wfRich!==false&&iconVisible(ic)&&(ic.src!=='map'||ic.moved)&&(objFor(ic)||[])[0]==='waterfall'&&!(ic.link&&ic.t==='cave'));
   for(const ic of wfFirst){ const f=cliffFoot(ic.x,ic.y); if(!f){ skipped++; continue; } if(!fallSet(f[0],f[1],f[2])) skipped++; }
@@ -4995,6 +5477,17 @@ async function exportEditorMap(){
       if(best){ p[2]=best[0].toFixed(1); p[3]=best[1].toFixed(1); p[4]=groundZ(...toPx(best[0],best[1])).toFixed(1); lines[i]=p.join(' '); moved++; }
       else { lines.splice(i,1); i--; dropped++; } }
     if(moved||dropped) console.log(`trees off slopes: ${moved} moved, ${dropped} left out`); }
+  // Last check on every waterfall: if most of its sheet would sit inside the terrain (made maps have sheer cliffs), walk it
+  // out, downhill, until it stands in front of the cliff. Whatever placed it, a waterfall never ends up hidden in the rock.
+  { const WS=W*100, H0=(X,Y)=>gz([clamp(X,0,WS),clamp(Y,0,WS)]); let fixed=0;
+    for(let i=0;i<lines.length;i++){ const p=lines[i].split(' '); if(p.length<7||p[1]!=='waterfall') continue;
+      let X=+p[2], Y=+p[3]; const Z=+p[4], sc=+p[6]||1, vis=Z+1743*sc*MODEL_SCALE*.6, buried=(x,y)=>H0(x,y)>vis;
+      if(!buried(X,Y)) continue;
+      for(let t=0;t<30&&buried(X,Y);t++){ const gx=H0(X+30,Y)-H0(X-30,Y), gy=H0(X,Y+30)-H0(X,Y-30), L=Math.hypot(gx,gy); if(L<1e-3) break; X-=gx/L*20; Y-=gy/L*20; }
+      if(buried(X,Y)) continue; p[2]=X.toFixed(1); p[3]=Y.toFixed(1); lines[i]=p.join(' '); fixed++; }
+    if(fixed) console.log(`waterfalls moved out of the cliff: ${fixed}`); }
+  if(tex&&map.texPaint&&map.texPaint.sm.length===W*W){ const P=map.texPaint; for(const [k,a] of [['sm',P.sm],['sm2',P.sm2],['am',P.am],['am2',P.am2]]) if(tex[k]&&a) tex[k].set(a,8);   // terrain types painted in 3D on this map's last download
+    let t=new TextDecoder('latin1').decode(tex.shdref); for(const [i,pth] of Object.entries(P.shd)) if(!new RegExp('^'+i+' = ','m').test(t)) t+=`${i} = ${pth}\n`; tex.shdref=new TextEncoder().encode(t); }
   const z=await readZip(Uint8Array.from(atob(EDITOR1[W]),c=>c.charCodeAt(0)).buffer), out=[];
   for(const n of z.names){ if(n.endsWith('/')) continue;
     const nn=n.replace(new RegExp('new'+W,'g'),name);
@@ -5048,12 +5541,18 @@ async function exportEditorMap(){
   doRender(); afterMapChange(bm);
   syncInputs(); updateStatus(); drawUI();
   const jpg=new Uint8Array(await (await blobOf(exportCanvas(R),'image/jpeg',.92)).arrayBuffer());
-  await saveFile(name+'.zip',await zipStore([[name+'.s2z',s2z],[name+'_overhead.jpg',jpg]]));
-  setTimeout(()=>toast(`${name}.zip holds ${name}.s2z and ${name}_overhead.jpg, drawn from the made map (${W}×${W}, ${made} objects${scn.props?` incl. ${scn.props} trees, bushes & rocks`:''}${scn.npcs?` and ${scn.npcs} creatures`:''}${carves.length?`, ${carves.length} cave tunnels`:''}${occN?`, ${occN} occluders`:''}${navN?`, ${navN} nav points`:''}${skipped?`, ${skipped} picture-only icons left out`:''}). Unzip it into Savage/Graveyard/World, then type world ${name} in the editor console${team<2?'. Add the 2 command centres there':''}`),1500);
+  const pj=new TextEncoder().encode(projectJSON());   // the editable minimap: open the zip again later to carry on where you left off
+  const zipBlob=await zipStore([[name+'.s2z',s2z],[name+'_overhead.jpg',jpg],[name+'_minimap.json',pj]]);
+  await saveFile(name+'.zip',zipBlob);
+  // then open what was just saved, exactly as if you'd uploaded it: the real map, its minimap file, the Added list
+  try{ await handleFiles([new File([zipBlob],name+'.zip',{type:'application/zip'})]); }catch(e){ console.warn(e); }
+  setTimeout(()=>toast(`${name}.zip holds the map (${name}.s2z), the minimap picture (${name}_overhead.jpg) and the minimap file you can edit later (${name}_minimap.json), drawn from the made map (${W}×${W}, ${made} objects${scn.props?` incl. ${scn.props} trees, bushes & rocks`:''}${scn.npcs?` and ${scn.npcs} creatures`:''}${carves.length?`, ${carves.length} cave tunnels`:''}${occN?`, ${occN} occluders`:''}${navN?`, ${navN} nav points`:''}${skipped?`, ${skipped} picture-only icons left out`:''}). Unzip it into Savage/Graveyard/World, then type world ${name} in the editor console${team<2?'. Add the 2 command centres there':''}`),1500);
 }
 $('#expS2z').onclick=()=>exportEditorMap().catch(e=>toast(e.message));
 // ---- Update my map to match the minimap: what changed since the map was loaded
 const SYNC_SKIP=/^(cave|water|text|label|arrow)$/;
+function terBrushCount(){ const T=map&&map.terDelta; let n=0; if(T) for(let k=0;k<T.length;k++) if(Math.abs(T[k])>1e-5) n++; return n; }
+function terPaintCount(){ return map&&map.texPaint?1:0; }
 function syncPlan(){
   const ww=map.W*100, hh=map.H*100, byOi=new Map(); for(const ic of icons) if(ic.oi!=null&&ic.src==='map') byOi.set(ic.oi,ic);
   const moved=[], removed=[], added=[];
@@ -5074,12 +5573,13 @@ function syncPlan(){
   return {moved,removed,added,ter};
 }
 $('#syncMap').onclick=()=>{ if(!syncable()) return toast('Upload a .s2z map first'); if(!S.syncOn) return; const P=syncPlan(); window._syncPlan=P;
-  const nT=P.ter.length; if(!P.moved.length&&!P.removed.length&&!P.added.length&&!nT) return toast('Nothing to update: the minimap matches the map');
+  const nT=P.ter.length, nB=terBrushCount(), nTP=terPaintCount(); if(!P.moved.length&&!P.removed.length&&!P.added.length&&!nT&&!nB&&!nTP) return toast('Nothing to update: the minimap matches the map');
   $('#syncName').textContent=map.srcName;
   const row=(n,w)=>n?`<div>• <b>${n}</b> ${w}</div>`:''; const rs=P.removed.reduce((a,oi)=>(a[map.objs[oi].n]=(a[map.objs[oi].n]||0)+1,a),{});
   $('#syncList').innerHTML=row(P.moved.length,'object'+(P.moved.length===1?'':'s')+' moved or turned')+row(P.added.length,'new object'+(P.added.length===1?'':'s')+' added')
-    +row(P.removed.length,'object'+(P.removed.length===1?'':'s')+' removed'+(P.removed.length?` <span class="hint">(${Object.entries(rs).slice(0,4).map(([k,v])=>v+' '+k).join(', ')}${Object.keys(rs).length>4?'…':''})</span>`:''));
+    +row(P.removed.length,'object'+(P.removed.length===1?'':'s')+' removed'+(P.removed.length?` <span class="hint">(${Object.entries(rs).slice(0,4).map(([k,v])=>v+' '+k).join(', ')}${Object.keys(rs).length>4?'…':''})</span>`:''))+row(nB,'height point'+(nB===1?'':'s')+' reshaped with the terrain brush')+(nTP?'<div>• <b>terrain types</b> painted in 3D</div>':'');
   $('#syncTer').checked=false; $('#syncTerWrap').style.display=nT?'flex':'none'; $('#syncTerN').textContent=`${P.ter.filter(t=>t[2]).length} height points raised, ${P.ter.filter(t=>!t[2]).length} lowered`;
+  try{ const ck=mapCheck(), ne=ck?ck.issues.filter(i=>i.sev==='err').length:0, nw=ck?ck.issues.length-ne:0; $('#syncCheck').innerHTML=ck&&(ne||nw)?`<div style="color:${ne?'#ff9d8c':'#ffcf7a'}">${ne?'⛔':'⚠'} The map check found ${ne?ne+' problem'+(ne===1?'':'s'):''}${ne&&nw?' and ':''}${nw?nw+' thing'+(nw===1?'':'s')+' to look at':''}. <a href="#" id="syncCheckGo">Show me</a></div>`:''; const go=$('#syncCheckGo'); if(go) go.onclick=e=>{ e.preventDefault(); $('#syncModal').classList.remove('open'); chkOpen('prob'); }; }catch(e){ $('#syncCheck').innerHTML=''; }
   $('#syncModal').classList.add('open'); setTimeout(()=>$('#syncNo').focus(),0); };
 $('#syncNo').onclick=()=>$('#syncModal').classList.remove('open');
 $('#syncModal').addEventListener('click',e=>{ if(e.target.id==='syncModal') $('#syncModal').classList.remove('open'); else e.stopPropagation(); });
@@ -5120,6 +5620,7 @@ async function syncWrite(P,withTer,opt){
     for(const a of P.added) if(/^(command_center|redstone|gold_mine|gold_autominer|spawnflag|sawmill|infirmary)/i.test(a.n)) keepFlat.push([a.x,a.y]);
     for(const [i,j,up] of P.ter){ if(up&&keepFlat.some(([x,y])=>Math.hypot(x-i*100,y-j*100)<160)){ P.flatKept=(P.flatKept||0)+1; continue; }
       h1[j*W+i]=up?Math.max(h0[j*W+i],wH):Math.min(h0[j*W+i],gH); nT++; } }
+  if(map.terDelta&&map.terDelta.length===W*H) for(let k=0;k<W*H;k++) if(map.terDelta[k]){ h1[k]+=map.terDelta[k]; nT++; }   // reshaped with the terrain brush in 3D
   const gz=(X,Y,h)=>{ const fx=clamp(X/100,0,W-1), fy=clamp(Y/100,0,H-1), x0=Math.min(W-2,Math.floor(fx)), y0=Math.min(H-2,Math.floor(fy)), tx=fx-x0, ty=fy-y0;
     return ((h[y0*W+x0]*(1-tx)+h[y0*W+x0+1]*tx)*(1-ty)+(h[(y0+1)*W+x0]*(1-tx)+h[(y0+1)*W+x0+1]*tx)*ty)*1000; };
   if(nT){ const d0=new DataView(hmE[1].buffer,hmE[1].byteOffset,hmE[1].byteLength); for(let k=0;k<W*H;k++) d0.setFloat32(8+k*4,h1[k],true);
@@ -5128,6 +5629,17 @@ async function syncWrite(P,withTer,opt){
     if(hdE){ const d=new DataView(hdE[1].buffer,hdE[1].byteOffset,hdE[1].byteLength), Wh=d.getInt32(0,true), Hh=d.getInt32(4,true), n=Wh/W;
       for(let r=0;r<Hh;r++) for(let q=0;q<Wh;q++){ const gx=Math.min(W-1,q/n), gy=Math.min(H-1,r/n), x0=Math.min(W-2,Math.floor(gx)), y0=Math.min(H-2,Math.floor(gy)), tx=gx-x0, ty=gy-y0, D=k=>h1[k]-h0[k];
         const dd=(D(y0*W+x0)*(1-tx)+D(y0*W+x0+1)*tx)*(1-ty)+(D((y0+1)*W+x0)*(1-tx)+D((y0+1)*W+x0+1)*tx)*ty; if(dd) d.setFloat32(8+(r*Wh+q)*4,d.getFloat32(8+(r*Wh+q)*4,true)+dd,true); } } }
+  // terrain types painted in 3D: the two layers and their blend (and the third layer where painting cleared it), the
+  // new texture slots in the shdref; on the -hd copy only where the paint changed something, so its finer detail stays
+  const TP=map.texPaint; if(TP&&TP.sm.length===W*H){ const body=e=>e?e[1].subarray(8):null, getHd=ext=>files.find(f=>isHd(f[0])&&f[0].toLowerCase().endsWith(ext));
+    const L={sm:body(get('.sm')),sm2:body(get('.sm2')),am:body(get('.am')),am2:body(get('.am2'))}, O={sm:L.sm&&L.sm.slice(),sm2:L.sm2&&L.sm2.slice(),am:L.am&&L.am.slice(),am2:L.am2&&L.am2.slice()};
+    for(const k of ['sm','sm2','am','am2']) if(L[k]&&TP[k]&&L[k].length>=W*H) L[k].set(TP[k].subarray(0,W*H));
+    const chg=new Uint8Array(W*H); let nP=0; for(let k=0;k<W*H;k++) if((O.sm&&O.sm[k]!==TP.sm[k])||(O.sm2&&O.sm2[k]!==TP.sm2[k])||(O.am&&O.am[k]!==TP.am[k])||(O.am2&&TP.am2&&O.am2[k]!==TP.am2[k])){ chg[k]=1; nP++; }
+    for(const e of files.filter(f=>f[0].toLowerCase().endsWith('.shdref'))){ let t=new TextDecoder('latin1').decode(e[1]); for(const [i,pth] of Object.entries(TP.shd)) if(!new RegExp('^\\s*'+i+'\\s*=','m').test(t)) t+=(t&&!t.endsWith('\n')?'\n':'')+`${i} = ${pth}\n`; e[1]=new TextEncoder().encode(t); }
+    const hs=getHd('.sm'); if(hs&&nP){ const dvh=new DataView(hs[1].buffer,hs[1].byteOffset,8), Wh=dvh.getInt32(0,true), Hh=dvh.getInt32(4,true), n=Wh/W, Hd={sm:body(hs),sm2:body(getHd('.sm2')),am:body(getHd('.am')),am2:body(getHd('.am2'))};
+      const bil=(a,gx,gy)=>{ const x0=Math.min(W-2,Math.floor(gx)), y0=Math.min(H-2,Math.floor(gy)), tx=gx-x0, ty=gy-y0; return (a[y0*W+x0]*(1-tx)+a[y0*W+x0+1]*tx)*(1-ty)+(a[(y0+1)*W+x0]*(1-tx)+a[(y0+1)*W+x0+1]*tx)*ty; };
+      for(let r=0;r<Hh;r++) for(let q=0;q<Wh;q++){ const gx=Math.min(W-1,q/n), gy=Math.min(H-1,r/n), lo=Math.min(H-1,Math.round(gy))*W+Math.min(W-1,Math.round(gx)); if(!chg[lo]) continue; const hk=r*Wh+q;
+        if(Hd.sm) Hd.sm[hk]=TP.sm[lo]; if(Hd.sm2) Hd.sm2[hk]=TP.sm2[lo]; if(Hd.am) Hd.am[hk]=Math.round(bil(TP.am,gx,gy)); if(Hd.am2&&TP.am2) Hd.am2[hk]=Math.round(bil(TP.am2,gx,gy)); } } }
   // objects: the object list is rewritten line by line, in the same order
   const opE=get('.objpos'), txt=new TextDecoder('latin1').decode(opE[1]), nl=txt.includes('\r\n')?'\r\n':'\n', lines=txt.split(/\r?\n/);
   const mv=new Map(P.moved.map(m=>[m.oi,m])), rm=new Set(P.removed); let oi=-1, skipRef=false, navGone=0; const out=[];
@@ -5207,7 +5719,7 @@ const HELP = {
   // keyed by the option's label text, or by a data-help name
   'upload':'Load a map: pick its <b>.s2z</b> file or drag it here. A <b>picture</b> (PNG or JPEG, e.g. an existing minimap) opens as it is, ready for icons and a title. Pick a <b>.s2z and its minimap together</b> (or a .zip holding both) to edit that minimap with the real map behind it. A saved <b>.json</b> project also works.',
   'tools':'<b>Move</b>: drag icons. <b>Terrain</b> / <b>Background</b>: paint walkable ground or walls. <b>Restore</b>: undo brush edits. <b>Icons</b>: add icons.<br>Right-click deletes an icon. With an icon selected: scroll (or <b>=</b> / <b>-</b>) to resize, <b>Shift</b>+scroll or <b>R</b> to rotate, <b>Page Up/Down</b> to move it in front or behind, <b>Ctrl+C</b> / <b>Ctrl+V</b> to copy and paste it.<br><b>Grid</b> shows tile lines, never saved. Change the shortcut keys in <b>Settings → Key binds</b>. <b>Mirror</b> copies one half of the map onto the other.',
-  'brush':'Brush shape (round or square) and size. <b>[</b> and <b>]</b> change the size quickly.',
+  'brush':'Brush shape (round, square, or <b>tiles</b>: whole squares of the map\'s grid, the same tiles the game uses) and size. <b>[</b> and <b>]</b> change the size quickly.',
   'place':'Pick an icon, then click the map to place it. Under <b>Your own icons</b>, press + to upload a PNG or JPG. Right-click deletes.',
   'themes':'Ready-made looks based on the game\'s own minimaps. You can still change anything afterwards.',
   'Terrain':'Colour and texture of the walkable ground. Press <b>Image</b> to use your own PNG or JPG.',
@@ -5396,10 +5908,29 @@ function phToggleOcc(){ if(!PH.real||!PR.d) return; PR.occOn=!PR.occOn; $('#phOc
   const n=(PR.d._occ||[]).length; if(PR.occOn) toast(n?`${n} occluder${n===1?'':'s'} shown in pink (they're invisible in the game)`:'This map has no occluders'); phDrawSel(); }
 $('#phOcc').onclick=phToggleOcc;
 async function phToggleNav(){ if(!PH.real||!PR.d) return; PR.navOn=!PR.navOn; $('#phNav').textContent='Nav points: '+(PR.navOn?'on':'off'); $('#phNav').classList.toggle('hl',!!PR.navOn);
-  $('#phNavAdd').style.display=PR.navOn?'':'none'; if(!PR.navOn&&PR.sel&&PR.sel.n==='navfloodfillpoint'){ PR.sel=null; phSelNote(); }
+  if(!PR.navOn&&PR.sel&&PR.sel.n==='navfloodfillpoint'){ PR.sel=null; phSelNote(); }
   await phRebuild(true); const n=PR.list.filter(it=>it.n==='navfloodfillpoint').length;
-  if(PR.navOn) toast(n?`${n} nav point${n===1?'':'s'} shown as flags (invisible in the game): click one to move or delete it, or + Nav point to add one`:'This map has no nav points yet: + Nav point adds one'); phRender(); }
-$('#phNavAdd').onclick=()=>phAddProp('navFloodFillPoint');
+  if(PR.navOn) toast(n?`${n} nav point${n===1?'':'s'} shown as flags (invisible in the game): click one to move or delete it. Prop options has + Add a nav point`:'This map has no nav points yet: Prop options has + Add a nav point'); phRender(); }
+$('#phNavAdd').onclick=async()=>{ $('#phOpts').classList.remove('open'); if(!PR.navOn) await phToggleNav(); phAddProp('navFloodFillPoint'); phViewMark(); };
+$('#phTer').onclick=()=>terToggle(!TB.on);
+document.querySelectorAll('#phTerPanel [data-ter]').forEach(b=>b.onclick=()=>{ TB.mode=b.dataset.ter; if(TB.mode==='replace'&&!TB.from) TB.slot='from'; terToggle(true); });
+document.querySelectorAll('#phTerPanel .tp-seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{ TB[g.dataset.opt]=b.dataset.v; if(g.dataset.opt==='shape'&&b.dataset.v==='tiles') phSetGrid(true); tpSync(); phDrawSel(); }));
+document.querySelectorAll('#phTerPanel .tp-sec').forEach(h=>h.onclick=()=>h.classList.toggle('shut'));
+document.querySelectorAll('#tpRep [data-slot]').forEach(b=>b.onclick=()=>{ TB.slot=b.dataset.slot; tpMark(); });
+$('#phTerClose').onclick=()=>terToggle(false);
+$('#phGrid').onclick=()=>phSetGrid(!PR.gridOn);
+$('#phSlope').onclick=()=>phSetSlope(!PR.slopeOn);
+$('#phCheck').onclick=()=>chkOpen();
+$('#chkSlope').onclick=()=>{ if(PH.on&&PH.real){ phSetSlope(!PR.slopeOn); if(typeof phViewMark==='function') phViewMark(); } else toggleSlope(); chkSlopeMark(); };
+$('#checkBtn').onclick=()=>chkOpen();
+$('#chkClose').onclick=chkClose;
+document.querySelectorAll('#chkPanel .ck-tab').forEach(b=>b.onclick=()=>{ CHK.tab=b.dataset.ck; CHK.paths=null; CHK.mark=null; chkRun(); drawUI(); if(PH.on&&PH.real) phDrawSel(); });
+$('#chkAgain').onclick=()=>chkRun();
+const tpPair=(r,n,k,lo,hi)=>{ const set=v=>{ v=clamp(Math.round(+v||0),lo,hi); TB[k]=v; $(r).value=v; if(document.activeElement!==$(n)) $(n).value=v; if(k==='size'||k==='tiles') phDrawSel(); };
+  $(r).oninput=e=>set(e.target.value); $(n).oninput=e=>{ if(e.target.value!=='') set(e.target.value); }; $(n).onchange=e=>{ set(e.target.value); e.target.value=TB[k]; }; };
+tpPair('#phTerSize','#phTerSizeN','size',100,2000); tpPair('#phTerTiles','#phTerTilesN','tiles',1,16); tpPair('#phTerStr','#phTerStrN','str',1,100);
+$('#phTerZ').oninput=e=>{ if(e.target.value!=='') TB.planeZ=+e.target.value; };
+$('#phTerFind').oninput=e=>{ const q=e.target.value.trim().toLowerCase(); document.querySelectorAll('#phTerTex .ter-tex').forEach(b=>b.style.display=!q||b.dataset.name.includes(q)?'':'none'); };
 $('#phNav').onclick=phToggleNav;
 // undo / redo inside 3D: only edits, never a whole map load
 function phHist(){ const u=document.getElementById('phUndo'), r=document.getElementById('phRedo'); if(!u) return;
@@ -5422,8 +5953,14 @@ function phMiniDraw(){ const box=document.getElementById('phMini'); if(!box||!bo
 // prop options in 3D: the same switches as the Props section and Settings
 const PH_OPT_LINK=[['#phOptMir','#propsMirChk'],['#phOptCliff','#snapCliffChk'],['#phOptSnap','#snapPropChk']];
 function phOptSync(){ for(const [a,b] of PH_OPT_LINK){ const s=$(b); if(s) $(a).checked=s.checked; } }
-$('#phOptBtn').onclick=e=>{ e.stopPropagation(); phOptSync(); $('#phOpts').classList.toggle('open'); };
+$('#phOptBtn').onclick=e=>{ e.stopPropagation(); phOptSync(); $('#phViewMenu').classList.remove('open'); $('#phOpts').classList.toggle('open'); };
 $('#phOpts').addEventListener('pointerdown',e=>e.stopPropagation());
+['#phViewBtn','#phOptBtn'].forEach(q=>$(q).addEventListener('pointerdown',e=>e.stopPropagation()));   // a click on the button itself only toggles
+$('#phViewBtn').onclick=e=>{ e.stopPropagation(); $('#phOpts').classList.remove('open'); $('#phViewMenu').classList.toggle('open'); };
+$('#phViewMenu').addEventListener('pointerdown',e=>e.stopPropagation());
+$('#phViewMenu').addEventListener('click',()=>setTimeout(phViewMark,0));
+document.addEventListener('pointerdown',()=>$('#phViewMenu').classList.remove('open'));
+function phViewMark(){ const b=$('#phViewBtn'); if(!b) return; const on=['#phNav','#phOcc','#phSlope','#phGrid'].filter(q=>$(q).classList.contains('hl')).length+($('#phFog').textContent.endsWith('off')?1:0); b.innerHTML='View'+(on?` (${on})`:'')+' &#9662;'; b.classList.toggle('hl',!!on); }
 document.addEventListener('pointerdown',()=>$('#phOpts').classList.remove('open'));
 for(const [a,b] of PH_OPT_LINK) $(a).onchange=e=>{ const s=$(b); if(s&&s.checked!==e.target.checked){ s.checked=e.target.checked; s.dispatchEvent(new Event('change',{bubbles:true})); } if(typeof buildCatChecks==='function') buildCatChecks(); };
 $('#phMiniBtn').onclick=()=>phMiniOpen(!$('#phMini').classList.contains('on'));
@@ -5458,13 +5995,17 @@ window.addEventListener('resize',()=>{ if(PH.on&&PH.fit){ PH.fit(); if(PH.real) 
     if(PH.real){ if(!PR.R||!PR.d){ kraf=requestAnimationFrame(tick); return; } const sp=(keys.has('ShiftLeft')||keys.has('ShiftRight')?3:1)*Math.max(14,Math.min(60,(PR.R.eye[2]-PR.hAt(PR.R.eye[0],PR.R.eye[1]))*.03)), u=k(K.up)+(phFree('Space')?k('Space'):0)-k(K.down)-(phFree('KeyC')?k('KeyC'):0);
       if(f||r||u) phFly(f*sp,r*sp,u*sp*.7); kraf=requestAnimationFrame(tick); return; }
     if(f||r) phMove(r*9,f*9); if(k('KeyQ')) PH.cam.yaw+=.03; if(k('KeyE')) PH.cam.yaw-=.03; phDraw(); kraf=requestAnimationFrame(tick); };
-  window.addEventListener('keydown',e=>{ if(!PH.on) return; if(e.key==='Escape'){ closePhoto(); e.stopImmediatePropagation(); e.preventDefault(); return; }
+  window.addEventListener('keydown',e=>{ if(!PH.on) return; { const t=e.target||{}; if(/INPUT|TEXTAREA|SELECT/.test(t.tagName||'')&&!/range|checkbox|radio|button/.test(t.type||'')){ if(e.key==='Escape'||e.key==='Enter') t.blur(); e.stopImmediatePropagation(); return; } } if(e.key==='Escape'){ closePhoto(); e.stopImmediatePropagation(); e.preventDefault(); return; }
     if(PH.real&&(e.ctrlKey||e.metaKey)&&(e.code==='KeyZ'||e.code==='KeyY')){ (e.code==='KeyY'||e.shiftKey)?phRedo():phUndo(); e.stopImmediatePropagation(); e.preventDefault(); return; }
     if(PH.real&&(e.ctrlKey||e.metaKey)&&(e.code==='KeyC'||e.code==='KeyV')){ if(!e.repeat) (e.code==='KeyC'?phCopy:phPaste)(); e.stopImmediatePropagation(); e.preventDefault(); return; }
     if(phEditKey(e)){ e.stopImmediatePropagation(); e.preventDefault(); return; }
     if(PH.real&&e.code===KEYS3.fog&&!e.repeat) phToggleFog();
     if(PH.real&&e.code===KEYS3.occ&&!e.repeat) phToggleOcc();
     if(PH.real&&e.code===KEYS3.nav&&!e.repeat) phToggleNav();
+    if(PH.real&&e.code===KEYS3.ter&&!e.repeat&&PR.R) terToggle(!TB.on);
+    if(PH.real&&!e.repeat&&[KEYS3.fog,KEYS3.occ,KEYS3.nav,KEYS3.grid,KEYS3.slope].includes(e.code)) setTimeout(phViewMark,30);
+    if(PH.real&&e.code===KEYS3.grid&&!e.repeat&&PR.R) phSetGrid(!PR.gridOn);
+    if(PH.real&&e.code===KEYS3.slope&&!e.repeat&&PR.R) phSetSlope(!PR.slopeOn);
     if(PH.real&&e.code===KEYS3.mini&&!e.repeat) phMiniOpen(!$('#phMini').classList.contains('on'));
     if(PH.real&&e.code===KEYS3.walk&&!e.repeat&&PR.R){ PR.walk=!PR.walk; phFly(0,0,0); toast(PR.walk?'Standing on the ground (G to fly again)':'Flying'); }
     if(phMoveKey(e.code)||/^Shift/.test(e.code)){ keys.add(e.code); if(!kraf) kraf=requestAnimationFrame(tick); } e.stopImmediatePropagation(); if(e.code!=='F5'&&e.code!=='F12') e.preventDefault(); },true);
@@ -6174,6 +6715,11 @@ function generateLayout(seedStr,opt){
   if(T>2) nW=Math.ceil(nW/2)*T;                                          // with more teams: none, or one for each team
   if(nW%T){ const p=wSpot(true); if(p){ objs.push({t:pick(look.wk),p}); placed.push(p); } nW--; }
   while(nW>=T){ const p=wSpot(false); if(!p) break; pair(pick(look.wk),p); nW-=T; }
+  // a wall all the way round, whatever opened ground up near the edge earlier (wider paths, cleared spots): at least
+  // 1½ tiles of it, so on small maps no ground runs off the edge of the world
+  { const bw=Math.max(4,Math.ceil(R/(opt.size||64)*1.5)); let cut=0;
+    for(let y=0;y<R;y++) for(let x=0;x<R;x++){ const i=y*R+x; if(G[i]&&Math.min(x,y,R-1-x,R-1-y)<bw){ G[i]=0; cut++; } }
+    if(cut){ const seen=new Uint8Array(N), st=[]; for(const b of BASES) st.push(at(b)); fill(st,seen,G); for(let i=0;i<N;i++) if(!seen[i]) G[i]=0; } }   // and nothing left cut off
   const unreach=baseReach().length;
   return {G,objs,A,B,bases:BASES,teams:T,layout,lanes,caves:caveN,unreach};
 }
