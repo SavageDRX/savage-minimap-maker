@@ -34,6 +34,7 @@ header p{margin:0;color:var(--mute);font-size:13px}
 .playcard details.extras,details.extras{margin-left:0;margin-right:0;padding:0;background:none;box-shadow:none;margin-top:12px;border-top:1px solid var(--line)!important}
 .playcard details.extras>summary,details.extras>summary{font:600 12px Inter,sans-serif!important;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);padding:10px 0 6px}
 .extra{display:flex;align-items:center;gap:10px;margin:6px 0}.extra .btn{flex:0 0 170px}
+.btn.busy,.tool.busy{pointer-events:none;opacity:.85}.spin{display:inline-block;width:13px;height:13px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:mmspin .7s linear infinite;margin-right:7px;vertical-align:-2px;flex:none}@keyframes mmspin{to{transform:rotate(360deg)}}
 .tool .tool-ic{width:17px;height:17px;object-fit:contain;filter:grayscale(1) contrast(1.1) brightness(1.15);opacity:.9}
 .exp-all{display:block;width:100%;padding:11px 14px;font-size:14.5px;margin:4px 0 8px}
 .exp3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.exp3 .btn{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 4px;line-height:1.2}.exp3 .btn b{font-weight:600;font-size:12.5px}.exp3 .btn small{color:var(--mute);font-size:11px}.extra .hint{margin:0;font-size:12px}
@@ -456,7 +457,7 @@ a.proj:hover{background:var(--panel2)}
 <div style="display:flex;gap:6px;margin:0 0 8px"><input type="search" id="phTerFind" placeholder="Filter: grass, snow, rock…" style="flex:1;margin:0"><button class="tp-pickb" title="Click, then click the ground to copy its type">&#8982; Pick</button></div>
 <div id="phTerTex"></div><div class="tp-name" id="phTerName"></div></div>
 <div class="tp-hint">Left-drag: use the tool &middot; Right-drag: the opposite<br>Tiles: each tile moves once per drag, by the step. H shows the grid.<br>Alt-click: pick the terrain type (or, in Flatten, the height) off the ground.<br>Save map changes writes it into the map.</div></div>
-  <div class="ph-bar"><button class="btn" id="phAdd" title="Add a prop where you're looking" style="display:none">+ Add prop</button><span id="phTerWrap" style="position:relative;display:none"><button class="btn" id="phTer" title="Shape and paint the ground (T)">&#9968; Terrain</button></span><button class="btn" id="phUndo" title="Undo (Ctrl+Z)" aria-label="Undo" style="display:none">&#8630; Undo</button><button class="btn" id="phRedo" title="Redo (Ctrl+Y or Ctrl+Shift+Z)" aria-label="Redo" style="display:none">&#8631; Redo</button><button class="btn" id="phMM" title="Redraw the minimap from your 3D changes" style="display:none">Update minimap: off</button><span style="flex:1"></span><span id="phOptWrap" style="position:relative;display:none"><button class="btn" id="phOptBtn" title="Prop options: mirrored copy, snapping">Prop options &#9662;</button><div id="phOpts"><button class="btn ph-dd-act" id="phNavAdd" title="Add a nav point where you're looking (helps AI find its way)">+ Add a nav point where you're looking</button><div class="ph-dd-sep"></div><label><input type="checkbox" id="phOptMir"> Place a mirrored copy on the other side</label><label><input type="checkbox" id="phOptCliff"> Snap props against cliffs</label><label><input type="checkbox" id="phOptSnap"> Snap props to nearby props</label><div class="hint" style="margin:4px 0 0">Hold Alt while dragging to place freely.</div></div></span><button class="btn" id="phMiniBtn" title="Show the minimap (M)" style="display:none">&#128506; Minimap</button><span id="phViewWrap" style="position:relative;display:none"><button class="btn" id="phViewBtn" title="Choose what to show">View &#9662;</button><div id="phViewMenu" class="ph-dd"><button class="btn ph-dd-row" id="phNav" title="Show nav points (N)">Nav points: off</button><button class="btn ph-dd-row" id="phOcc" title="Show occluders (O)">Occluders: off</button><button class="btn ph-dd-row" id="phSlope" title="Show ground too steep to walk on (L)">Steep ground: off</button><button class="btn ph-dd-row" id="phGrid" title="Show the grid (H)">Grid: off</button><button class="btn ph-dd-row" id="phFog" title="Turn the map's fog off to see further (F)">Fog: on</button><div class="hint" style="margin:6px 2px 0">Keys: N, O, L, H, F</div></div></span><button class="btn" id="phCheck" title="Find problems and check fairness" style="display:none">Check map</button><button class="btn" id="phSaveMap" title="Save your changes into the map" style="display:none">&#128190; Save map changes</button><button class="btn" id="phShot" title="Save this view as a picture">Save picture</button><button class="btn primary" id="phClose">Back to the map (Esc)</button></div>
+  <div class="ph-bar"><button class="btn" id="phAdd" title="Add a prop where you're looking" style="display:none">+ Add prop</button><span id="phTerWrap" style="position:relative;display:none"><button class="btn" id="phTer" title="Shape and paint the ground (T)">&#9968; Terrain</button></span><button class="btn" id="phUndo" title="Undo (Ctrl+Z)" aria-label="Undo" style="display:none">&#8630; Undo</button><button class="btn" id="phRedo" title="Redo (Ctrl+Y or Ctrl+Shift+Z)" aria-label="Redo" style="display:none">&#8631; Redo</button><button class="btn" id="phMM" title="Redraw the minimap from your 3D changes" style="display:none">Update minimap: off</button><span style="flex:1"></span><span id="phOptWrap" style="position:relative;display:none"><button class="btn" id="phOptBtn" title="Prop options: mirrored copy, snapping">Prop options &#9662;</button><div id="phOpts"><button class="btn ph-dd-act" id="phNavAdd" title="Add a nav point where you're looking (helps AI find its way)">+ Add a nav point where you're looking</button><div class="ph-dd-sep"></div><label><input type="checkbox" id="phOptMir"> Place a mirrored copy on the other side</label><label><input type="checkbox" id="phOptCliff"> Snap props against cliffs</label><label><input type="checkbox" id="phOptSnap"> Snap props to nearby props</label><div class="hint" style="margin:4px 0 0">Hold Alt while dragging to place freely.</div></div></span><button class="btn" id="phMiniBtn" title="Show the minimap (M)" style="display:none">&#128506; Minimap</button><span id="phViewWrap" style="position:relative;display:none"><button class="btn" id="phViewBtn" title="Choose what to show">View &#9662;</button><div id="phViewMenu" class="ph-dd"><button class="btn ph-dd-row" id="phNav" title="Show nav points (N)">Nav points: off</button><button class="btn ph-dd-row" id="phOcc" title="Show occluders (O)">Occluders: off</button><button class="btn ph-dd-row" id="phSlope" title="Show ground too steep to walk on (L)">Steep ground: off</button><button class="btn ph-dd-row" id="phGrid" title="Show the grid (H)">Grid: off</button><button class="btn ph-dd-row" id="phFog" title="Turn the map's fog off to see further (F)">Fog: on</button><div class="hint" style="margin:6px 2px 0">Keys: N, O, L, H, F</div></div></span><button class="btn" id="phCheck" title="Find problems and check fairness" style="display:none">Check map</button><button class="btn" id="phSaveMap" title="Save your changes into the map" style="display:none">&#128190; Save map changes</button><button class="btn" id="phShot" title="Save this view as a picture">Save picture</button><span id="phCamWrap" style="position:relative"><button class="btn" id="phCamBtn" title="Camera settings" aria-label="Camera settings"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><div id="phCamMenu" class="ph-dd" style="min-width:320px"><div class="pal-h" style="margin:2px 0 8px">Camera</div><div class="ctl" style="margin:6px 0"><label>Look sensitivity</label><input type="range" id="camLook" min="20" max="300" step="5"><output id="camLookV"></output></div><div class="ctl" style="margin:6px 0"><label>Fly speed</label><input type="range" id="camFly" min="20" max="400" step="10"><output id="camFlyV"></output></div><label class="hint" style="display:flex;gap:7px;align-items:center;color:var(--text);margin:8px 0 2px"><input type="checkbox" id="camInv"> Invert up and down</label><button class="btn" id="camReset" style="margin-top:8px;width:100%">Reset to normal</button></div></span><button class="btn primary" id="phClose">Back to the map (Esc)</button></div>
 
   <div id="phMini"><canvas id="phMiniCv" width="240" height="240"></canvas><button id="phMiniX" title="Hide the minimap" aria-label="Hide the minimap">&times;</button></div>
   <div id="phTips"><span id="phNote"></span><button id="phTipsX" title="Hide the tips" aria-label="Hide the tips">&times;</button></div><button class="btn" id="phTipsOpen" title="Show the tips">? Tips</button>
@@ -2688,6 +2689,9 @@ function phPace(gap){ if(gap<0||gap>3000||TB.iv){ PR.paceN=0; PR.paceT=0; return
   if(PR.dyn!==d0&&PH.fit) setTimeout(PH.fit,0); }
 function phGrass(){ const R3=PR.R, e=R3.eye, g=PR.hAt(e[0],e[1]); if(!PHQ().grass||e[2]-g>700){ R3.showGrass=false; return; } R3.showGrass=true;
   if(!PR.lastGrass||Math.hypot(e[0]-PR.lastGrass[0],e[1]-PR.lastGrass[1])>350){ PR.lastGrass=[e[0],e[1]]; try{ R3.grass(e[0],e[1]); }catch(err){} } }
+// camera settings (the cog in the Editor toolbar), remembered on this computer
+var CAM={look:1,fly:1,inv:false}; try{ Object.assign(CAM,JSON.parse(localStorage.getItem('mm_cam')||'{}')); }catch(e){}
+function camSave(){ try{ localStorage.setItem('mm_cam',JSON.stringify(CAM)); }catch(e){} }
 function phFly(f,r,u){ PR.motionT=performance.now(); const R3=PR.R, cy=Math.cos(R3.yaw), sy=Math.sin(R3.yaw), cp=Math.cos(R3.pitch), sp=Math.sin(R3.pitch), e=R3.eye, WS=PR.d.W*100;
   const p0=e.slice(), inT=(x,y,z)=>{ const g=PR.hAt(x,y); return z<g-20&&R3.inTunnel(x,y,Math.min(z,g-1),20); }, rock=(x,y,z)=>{ const g=PR.hAt(x,y); return z<g-20&&!R3.inTunnel(x,y,Math.min(z,g-1),20); }, was=inT(p0[0],p0[1],p0[2]);
   e[0]=clamp(e[0]+sy*cp*f+cy*r,-WS*.3,WS*1.3); e[1]=clamp(e[1]+cy*cp*f-sy*r,-WS*.3,WS*1.3); e[2]+=sp*f+u;
@@ -3210,7 +3214,7 @@ function phWire2(cv){ let dr=null;
       else phApply(it,{zoff:dr.z0-(my-dr.my0)*dr.wpp});
       return; }
     const dx=e.clientX-dr.x, dy=e.clientY-dr.y; dr.x=e.clientX; dr.y=e.clientY; if(Math.hypot(e.clientX-dr.x0,e.clientY-dr.y0)>4) dr.moved=true;
-    if(dr.drag&&(e.buttons&4)){ PR.R.yaw+=dx*.005; PR.R.pitch=clamp(PR.R.pitch-dy*.005,-1.5,1.2); phRender(); return; }   // middle button while holding a prop: look around, the prop stays put
+    if(dr.drag&&(e.buttons&4)){ PR.R.yaw+=dx*.005*CAM.look; PR.R.pitch=clamp(PR.R.pitch-dy*.005*CAM.look*(CAM.inv?-1:1),-1.5,1.2); phRender(); return; }   // middle button while holding a prop: look around, the prop stays put
     if(dr.drag){ const g=phGroundAt(e.clientX,e.clientY); if(!g) return; const ic=phIconFor(PR.sel); if(!ic) return; const WS=PR.d.W*100;
       let nx=clamp(g[0]+dr.off[0],0,WS), ny=clamp(g[1]+dr.off[1],0,WS); phSetPos(ic,nx/WS*R,R-ny/WS*R);
       if(phIsProp(ic)&&PROPS[ic.n]&&(SNAP_CLIFF||SNAP_PROP)&&!e.altKey){ if(dr.rot0s==null) dr.rot0s=phE(ic).rot; const sn=snapProp(ic,ic.x,ic.y,dr.rot0s);   // snap against a cliff or the next prop, as on the minimap
@@ -3218,11 +3222,11 @@ function phWire2(cv){ let dr=null;
       // on the terrain or down on a tunnel's floor, whichever the mouse is over; the height is kept as an offset from the terrain top, so it saves
       PR.sel.x=nx; PR.sel.y=ny; PR.sel.z=phSurfZ(nx,ny,g[2])+(dr.base||0); ic.zoff=Math.round(PR.sel.z-PR.hAt(nx,ny)); phQuickUpdate(PR.sel); return; }
     if(dr.pan){ const k=Math.max(1,(PR.R.eye[2]-PR.hAt(PR.R.eye[0],PR.R.eye[1]))*.004); phFly(0,-dx*k,dy*k); }
-    else { PR.R.yaw+=dx*.005; PR.R.pitch=clamp(PR.R.pitch-dy*.005,-1.5,1.2); PR.motionT=performance.now(); phRender(); } });
+    else { PR.R.yaw+=dx*.005*CAM.look; PR.R.pitch=clamp(PR.R.pitch-dy*.005*CAM.look*(CAM.inv?-1:1),-1.5,1.2); PR.motionT=performance.now(); phRender(); } });
   cv.addEventListener('pointerup',e=>{ if(dr&&dr.ter){ terEnd(); dr=null; return; } if(dr&&dr.drag&&e.button===1){ const g=phGroundAt(e.clientX,e.clientY); if(g){ dr.off=[PR.sel.x-g[0],PR.sel.y-g[1]]; } dr.x=e.clientX; dr.y=e.clientY; return; }   // let go of the middle button: carry on holding the prop
     if(dr&&!dr.moved&&!dr.pan&&!dr.look&&e.button===0&&PR.R){ PR.sel=phPick(e.clientX,e.clientY); phSelNote(); phDrawSel(); }
     if(dr&&(dr.drag||dr.handle)){ phRebuild(true); render(); drawUI(); } dr=null; cv.style.cursor='grab'; });
-  cv.addEventListener('wheel',e=>{ e.preventDefault(); if(!PR.R) return; const k=Math.max(40,(PR.R.eye[2]-PR.hAt(PR.R.eye[0],PR.R.eye[1]))*.25); phFly(e.deltaY<0?k:-k,0,0); },{passive:false}); }
+  cv.addEventListener('wheel',e=>{ e.preventDefault(); if(!PR.R) return; const k=CAM.fly*Math.max(40,(PR.R.eye[2]-PR.hAt(PR.R.eye[0],PR.R.eye[1]))*.25); phFly(e.deltaY<0?k:-k,0,0); },{passive:false}); }
 
 function phMove(r,f){ const c=PH.cam, s=c.dist*.0018, fx=Math.cos(c.yaw), fy=Math.sin(c.yaw); c.tx=clamp(c.tx+(fy*r+fx*f)*s,-500,PH.ter.WS+500); c.ty=clamp(c.ty+(-fx*r+fy*f)*s,-500,PH.ter.WS+500); c.tz=PH.hAt(c.tx,c.ty); }
 
@@ -3414,7 +3418,7 @@ function resetIcons(){
       const P=ch.map(toPx), tr=clamp(Math.round(rMin),40,450), tf=Math.round(cv[i].f||0), link=id++;
       icons.push({t:'cave',x:P[0][0],y:P[0][1],rot:0,sc:.65,moved:true,link,src:'map',tr,tf,te:0,...(P.length>2?{tp:P.slice(1,-1)}:{})});
       icons.push({t:'cave',x:P[P.length-1][0],y:P[P.length-1][1],rot:0,sc:.65,moved:true,link,src:'map',tr,tf,te:1}); } }
-  map.iconOi=new Set(icons.map(ic=>ic.oi));
+  map.iconOi=new Set(icons.map(ic=>ic.oi)); map._tunSig=tunnelSig();   // the tunnels as the file has them: drawing, moving or deleting one shows up as a change
 }
 
 function boxBlur(src,r){
@@ -4175,6 +4179,21 @@ function deleteAt(p){ const i=hitIcon(p); if(i<0) return false;
 var tunnelPending=null;
 // A drawn tunnel is still two linked caves (its entrance and exit); the bends in between are kept on the entrance (tp,
 // with te:0) and the exit has te:1. tunPath gives the whole route, ends included, in map pixels.
+// Tunnels on a map you opened: if they differ from the file's, saving writes a fresh .carve file from the tunnel icons.
+function tunnelSig(){ return JSON.stringify(icons.filter(ic=>ic.t==='cave'&&(ic.link||ic.room)&&!ic.del3).map(ic=>[ic.room?'R':'L',Math.round(ic.x*2)/2,Math.round(ic.y*2)/2,ic.tr||0,ic.tf||0,ic.room?0:(ic.te||0),JSON.stringify(ic.tp||0)].join('|')).sort()); }
+const tunnelsChanged=()=>!!(map&&map._tunSig!=null&&tunnelSig()!==map._tunSig);
+function tunnelCarves(ground){ const W=map.W, H=map.H, wx=x=>x/R*W*100, wy=y=>(R-y)/R*H*100, cr=clamp(Math.round(+S.caveRad||170),85,170), lines=[], ends={};
+  for(const ic of icons) if(ic.link&&ic.t==='cave'&&!ic.del3) (ends[ic.link]=ends[ic.link]||[]).push(ic);
+  const rooms=icons.filter(ic=>ic.t==='cave'&&ic.room&&!ic.del3).map((ic,k)=>{ const r=clamp(Math.round(+ic.tr||300),100,600), f=clamp(Math.round(ic.tf!=null?+ic.tf:30),0,r-20), x=wx(ic.x), y=wy(ic.y); return {x,y,r,f,g:k+1,w:Math.sqrt(r*r-f*f)}; });
+  const roomAt=q=>rooms.find(m=>Math.hypot(q[0]-m.x,q[1]-m.y)<m.w-20); let g0=rooms.length+1;
+  const zOf=(q,r,F)=>ground(q[0],q[1])+(F>0?F+FLOOR_LIFT:r);   // the floor sits on the ground where the tunnel comes out
+  for(const pr of Object.values(ends)){ if(pr.length!==2) continue; const r=clamp(Math.round(+pr[0].tr||+pr[1].tr||cr),40,450), tfv=pr[0].tf!=null?+pr[0].tf:pr[1].tf!=null?+pr[1].tf:Math.round(r*8/17), F=clamp(Math.round(tfv),0,r-20);
+    const P=tunPath(pr).map(q=>[wx(q[0]),wy(q[1])]); if(P.length<2) continue; const L=[0]; for(let k=1;k<P.length;k++) L.push(L[k-1]+Math.hypot(P[k][0]-P[k-1][0],P[k][1]-P[k-1][1])); if(L[L.length-1]<r) continue;
+    const za=zOf(P[0],r,F), zb=zOf(P[P.length-1],r,F), z=k=>za+(zb-za)*L[k]/L[L.length-1];   // between the two ends it runs straight, under the walls
+    const g=(roomAt(P[0])||roomAt(P[P.length-1])||{}).g||g0++;
+    for(let k=1;k<P.length;k++){ const rk=r+(k%2?0:3); lines.push(`carve capsule ${P[k-1][0].toFixed(3)} ${P[k-1][1].toFixed(3)} ${z(k-1).toFixed(3)} ${P[k][0].toFixed(3)} ${P[k][1].toFixed(3)} ${z(k).toFixed(3)} ${rk.toFixed(3)}${F>0?` floor ${F.toFixed(3)}`:''} group ${g}`); } }
+  for(const m of rooms){ const zc=ground(m.x,m.y)+(m.f>0?m.f+FLOOR_LIFT:m.r); lines.push(`carve capsule ${m.x.toFixed(3)} ${m.y.toFixed(3)} ${zc.toFixed(3)} ${m.x.toFixed(3)} ${m.y.toFixed(3)} ${zc.toFixed(3)} ${m.r.toFixed(3)}${m.f>0?` floor ${m.f.toFixed(3)}`:''} group ${m.g}`); }
+  return lines; }
 function tunPath(pr){ const [a,b]=pr.slice().sort((p,q)=>(p.te||0)-(q.te||0)); const tp=Array.isArray(a.tp)?a.tp:[]; return [[a.x,a.y],...tp.map(q=>[q[0],q[1]]),[b.x,b.y]]; }
 // the tunnel brush: the route you drag is smoothed into a few straight pieces (each saved as one carved capsule)
 const TUN_MAX_PIECES=12;
@@ -4801,9 +4820,15 @@ function exportCanvas(size){ const c=document.createElement('canvas'); c.width=c
 const blobOf=(c,type,q)=>new Promise(r=>c.toBlob(r,type,q));
 const fname=()=> (S.name||(map&&map.name)||'map').replace(/[^\w\-!^.]+/g,'_');
 // The map file as it stands: your updated map if you changed it, else the map you opened; null for a map not built yet
-async function curMapBytes(){ if(syncable()){ try{ const P=syncPlan(); if(P.moved.length||P.removed.length||P.added.length){ const tc=$('#syncTer'), z=await syncWrite(P,!!(tc&&tc.checked),{bytes:true}); return new Uint8Array(await z.arrayBuffer()); } }catch(e){ console.warn(e); toast('Couldn’t write your changes into the map: '+e.message); } }
+async function curMapBytes(){ if(syncable()){ try{ const P=syncPlan(); if(P.moved.length||P.removed.length||P.added.length||tunnelsChanged()||terBrushCount()||terPaintCount()){ const tc=$('#syncTer'), z=await syncWrite(P,!!(tc&&tc.checked),{bytes:true}); return new Uint8Array(await z.arrayBuffer()); } }catch(e){ console.warn(e); toast('Couldn’t write your changes into the map: '+e.message); } }
   return map&&map.src&&map.src.length?map.src:null; }
-const builtMap=()=>!!(map&&map.src&&map.src.length);
+// progress while a map is built: the busy button shows how far along it is
+async function buildStep(p){ if(window.__prog) window.__prog(p); await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0))); }
+const builtMap=()=>!!(map&&map.src&&map.src.length&&!map.blank&&!map.sample);   // a real map file exists (opened, or made and saved once); a made map only holds the blank starter file
+// a button that spins while its job runs, so you know to wait (and can't start it twice)
+async function busyBtn(btn,label,fn){ if(!btn) return fn(); if(btn.classList.contains('busy')) return; const h=btn.innerHTML, w=btn.offsetWidth;
+  btn.classList.add('busy'); btn.disabled=true; btn.style.minWidth=w+'px'; btn.innerHTML=`<span class="spin"></span>${label}`; window.__prog=p=>{ btn.innerHTML=`<span class="spin"></span>${label} ${Math.round(p)}%`; }; await new Promise(r=>setTimeout(r,30));   // let the spinner show before the work starts
+  try{ return await fn(); } catch(e){ toast(e.message||String(e)); } finally{ window.__prog=null; btn.innerHTML=h; btn.classList.remove('busy'); btn.disabled=false; btn.style.minWidth=''; } }
 // Savage finds a map by its file name: mymap.s2z must hold world/mymap/mymap.*. So when the file name differs from the name
 // inside the map, every file inside is renamed to match (the folders, the -hd copy, and each mapname.* file).
 async function renameMapBytes(bytes,name){ const z=await readZip(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength));
@@ -4813,8 +4838,9 @@ async function renameMapBytes(bytes,name){ const z=await readZip(bytes.buffer.sl
   const files=[]; for(const n of z.names) if(!n.endsWith('/')) files.push([ren(n),await z.read(n)]);
   return new Uint8Array(await (await zipStore(files)).arrayBuffer()); }   // a real map file exists (opened, or made and saved once)
 $('#expJpg').onclick=async()=>saveFile(fname().toLowerCase()+'_overhead.jpg',await blobOf(exportCanvas(R),'image/jpeg',.92));
-$('#expMap').onclick=async()=>{ if(!builtMap()) return exportEditorMap({only:'s2z'}).catch(e=>toast(e.message)); const n=fname().toLowerCase(), b=await curMapBytes(); if(b) saveFile(n+'.s2z',new Blob([await renameMapBytes(b,n)])); };
-$('#expAll').onclick=()=>builtMap()?expAllZip():exportEditorMap().catch(e=>toast(e.message));
+$('#expMap').onclick=()=>busyBtn($('#expMap'),builtMap()?'Saving…':'Building…',async()=>{ if(!builtMap()) return exportEditorMap({only:'s2z'}); const n=fname().toLowerCase(), b=await curMapBytes(); if(b) await saveFile(n+'.s2z',new Blob([await renameMapBytes(b,n)])); });
+const saveAll=btn=>busyBtn(btn,builtMap()?'Saving…':'Building map…',()=>builtMap()?expAllZip():exportEditorMap());
+$('#expAll').onclick=()=>saveAll($('#expAll'));
 async function expAllZip(){ const n=fname().toLowerCase(), jpg=new Uint8Array(await (await blobOf(exportCanvas(R),'image/jpeg',.92)).arrayBuffer()), js=new TextEncoder().encode(projectJSON());
   const parts=[[n+'_overhead.jpg',jpg],[n+'_minimap.json',js]]; let note='';
   // a map you uploaded and changed: the updated map goes in too, ready for the world folder
@@ -5131,8 +5157,9 @@ async function exportEditorMap(opt={}){ try{ const ck=mapCheck(), ne=ck?ck.issue
   const W=editorSize();
   let base=(S.name||map.name||'mymap');
   if(/^new\d+$/i.test(base)) base='mymap';                                   // never overwrite the editor's own starter maps
-  else if(!map.blank && base.toLowerCase()===String(map.name).toLowerCase()) base+='_remade';   // or the map you loaded
+  else if(!map.blank && !map.fromImage && base.toLowerCase()===String(map.name).toLowerCase()) base+='_remade';   // or the map you loaded
   const name=base.toLowerCase().replace(/[^a-z0-9_]+/g,'_').replace(/^_+|_+$/g,'')||'mymap';
+  await buildStep(5);
   // walls (background) become raised ground about 400 high, softened over about a tile so cliffs become slopes
   const f=new Float32Array(N); for(let i=0;i<N;i++) f[i]=finalMask[i]?0:1;
   const soft=S.wallSlope?boxBlur(f,Math.max(1,Math.round(R/W*.5))):f;
@@ -5181,6 +5208,7 @@ async function exportEditorMap(opt={}){ try{ const ck=mapCheck(), ne=ck?ck.issue
     const bt=BASES.map(b=>clamp(Math.round(b.y/cellPx-1),0,W-1)*W+clamp(Math.round(b.x/cellPx),0,W-1));
     const linked=()=>{ const seen=new Uint8Array(W*W), q=[bt[0]]; seen[bt[0]]=1; while(q.length){ const i=q.pop(), x=i%W; for(const j of [x>0?i-1:-1,x<W-1?i+1:-1,i-W,i+W]) if(j>=0&&j<W*W&&!seen[j]&&gr(j)){ seen[j]=1; q.push(j); } } return bt.every(t=>seen[t]); };
     for(const px of comps){ if(px.some(i=>busy.has(i))) continue; const was=px.map(i=>TH[i]); for(const i of px) TH[i]=S.wallH; if(bt.length&&!linked()) px.forEach((i,k)=>TH[i]=was[k]); } }
+  await buildStep(15);
   // Every base, mine and flag must be reachable on the terrain the game really uses: the drawing is turned into
   // one height point per tile, and a narrow gap in the drawing can close up when it is. Anything left cut off
   // gets a two-tile-wide way dug to the nearest ground that is connected (tunnels count as connections).
@@ -5218,6 +5246,7 @@ async function exportEditorMap(opt={}){ try{ const ck=mapCheck(), ne=ck?ck.issue
       for(let oy=-1;oy<=1&&!near;oy++) for(let ox=-1;ox<=1;ox++){ const x=tx+ox, y=ty+oy; if(x>=0&&y>=0&&x<W&&y<W&&TH[y*W+x]>=hiT){ near=true; break; } }
       if(near) add.push(i); }
     for(const i of add) TH[i]=lift; }
+  await buildStep(25);
   // Caves use the editor's carve system: each tunnel is a capsule (two end points and a radius) cut through the
   // terrain. Its ends reach past the wall into open ground, so every tunnel has an entrance and an exit.
   const carves=[], ends={}; for(const ic of icons) if(ic.link&&ic.t==='cave'&&iconVisible(ic)) (ends[ic.link]=ends[ic.link]||[]).push(ic);
@@ -5380,11 +5409,13 @@ async function exportEditorMap(opt={}){ try{ const ck=mapCheck(), ne=ck?ck.issue
     for(let i=wfFrom;i<lines.length;i++) WF_LINES.add(i); WF_SETS.push([X-ux*350*K,Y-uy*350*K,850*K]); return true; };
   const WF_LINES=new Set(), WF_SETS=[];
   const put=(nm,x,y,rot,sc,extra)=>{ nm=String(nm).toLowerCase().replace(/[^a-z0-9_]/g,'')||'rock_1'; lines.push(`${REF_RE.test(nm)?'createReference':'createObject'} ${nm} ${(x/R*W*100).toFixed(1)} ${((R-y)/R*W*100).toFixed(1)} ${groundZ(x,y).toFixed(1)} ${(((rot%360)+360)%360).toFixed(1)} ${sc.toFixed(3)} 0.0 0.0`); if(extra) lines.push(extra); made++; };
+  await buildStep(40);
   // the loaded map's command centres (team bases) come along, in their original order
   let team=0; for(const o of BASES){ team++; const x=o.x, y=o.y; put('command_center',x,y,o.rot,o.sc||.75,`refset team ${team}`); }
   if(S.wfRich!==false){ const ks=[]; for(const ic of icons){ if(!iconVisible(ic)||(ic.src==='map'&&!ic.moved)||(objFor(ic)||[])[0]!=='waterfall') continue; const f=cliffFoot(ic.x,ic.y); if(!f) continue;
       const up=(f[2]-90)*Math.PI/180; ks.push(room(wx(f[0]),wy(f[1]),Math.cos(up),Math.sin(up)).K); }
     const big=ks.filter(k=>k>=WF_SIMPLE); if(big.length) WF_K=Math.min(...big); }   // narrow spots get the simple fall instead, and don't shrink the others
+  await buildStep(45);
   // waterfall set-pieces first: they reshape the cliff around them, and everything else must then sit on the final ground
   const wfFirst=icons.filter(ic=>S.wfRich!==false&&iconVisible(ic)&&(ic.src!=='map'||ic.moved)&&(objFor(ic)||[])[0]==='waterfall'&&!(ic.link&&ic.t==='cave'));
   for(const ic of wfFirst){ const f=cliffFoot(ic.x,ic.y); if(!f){ skipped++; continue; } if(!fallSet(f[0],f[1],f[2])) skipped++; }
@@ -5400,6 +5431,7 @@ async function exportEditorMap(opt={}){ try{ const ck=mapCheck(), ne=ck?ck.issue
     put(o[0],x,y,rot,o[1]);
     if(o[0]==='waterfall') put('waterfallsound',x,y,0,1); }
   for(let y=0;y<W;y++) for(let x=0;x<W;x++) dv.setFloat32(8+(y*W+x)*4,TH[(W-1-y)*W+x]/1000,true);   // again: waterfall pools are dug in
+  await buildStep(55);
   // scenery and creatures to suit the style, kept clear of bases, mines, flags and your own icons
   const basesPx=BASES.map(b=>[b.x,b.y]);
   let scn={props:0,npcs:0};
@@ -5408,6 +5440,7 @@ async function exportEditorMap(opt={}){ try{ const ck=mapCheck(), ne=ck?ck.issue
     for(const ic of icons){ if(!iconVisible(ic)) continue; const o=objFor(ic); if(!o) continue; keep.push([ic.x,ic.y,/^(redstone|gold|spawnflag|sawmill|infirmary)/.test(o[0])?2.4:/^cave$/.test(o[0])&&ic.link?2.4:/waterfall|cave|bridge|stairs|ladder/.test(o[0])?1.6:.9]); }
     for(const p of wfPts) keep.push([p[0],p[1],1]);
     scn=addScenery(put,{W,groundZ,keep,bases:basesPx,seed:name}); }
+  await buildStep(68);
   // Nav points (navFloodFillPoint), as XR maps have: spread over the playable ground about 3 tiles apart,
   // clear of walls, pools and objects
   // ambient sounds, the way real maps do it: one Monkit (or Oschore) sound over every group of 2 or more of them,
@@ -5449,6 +5482,7 @@ async function exportEditorMap(opt={}){ try{ const ck=mapCheck(), ne=ck?ck.issue
       got.push([X,Y]); lines.push(`createReference navFloodFillPoint ${X.toFixed(1)} ${Y.toFixed(1)} ${gz([X,Y]).toFixed(1)} 158.0 1.000 0.0 0.0`); }
     navN=got.length; }
   const tex=S.scnTex?sceneTextures(TH,W,basesPx,name):null;
+  await buildStep(78);
   // Occluders, as most real maps have (83% of them; about 10 on a 64×64 map): upright invisible panels inside
   // the walls that let the game skip drawing what is hidden behind them. Each runs along the middle of a thick
   // stretch of wall, its top just under the wall top, its foot well below the ground, and never across a tunnel.
@@ -5501,6 +5535,7 @@ async function exportEditorMap(opt={}){ try{ const ck=mapCheck(), ne=ck?ck.issue
         if(u.key==='f'){ const a=j>0?u.k0+1:u.k0, b=j<runs.length-1?u.k1-1:u.k1; if(b>a) panel(a,b,foot,runs.length===1); }   // gap of one step beside each tunnel
         /* over a tunnel: no panel at all, so nothing ever passes through one */ } }
     lines.push(...out2); }
+  await buildStep(85);
   // the waterfall's rocks and water never stick up above the cliff they belong to (lower walls than XR_AISLOP's would leave them poking out)
   { const WS=W*100, HT={waterfall:681,waterfallsplitstream:180,waterfallrapids:120,pillar_rock1:204,monolith_rock1:42}, toPx=(X,Y)=>[X/WS*R,R-Y/WS*R];
     for(let i=0;i<lines.length;i++){ if(WF_LINES.has(i)) continue; const p=lines[i].split(' '); if(p.length<7||!/^create(Object|Reference)$/.test(p[0])) continue; const hgt=HT[p[1].toLowerCase()]; if(!hgt) continue;
@@ -5547,6 +5582,7 @@ async function exportEditorMap(opt={}){ try{ const ck=mapCheck(), ne=ck?ck.issue
     if(fixed) console.log(`waterfalls moved out of the cliff: ${fixed}`); }
   if(tex&&map.texPaint&&map.texPaint.sm.length===W*W){ const P=map.texPaint; for(const [k,a] of [['sm',P.sm],['sm2',P.sm2],['am',P.am],['am2',P.am2]]) if(tex[k]&&a) tex[k].set(a,8);   // terrain types painted in 3D on this map's last download
     let t=new TextDecoder('latin1').decode(tex.shdref); for(const [i,pth] of Object.entries(P.shd)) if(!new RegExp('^'+i+' = ','m').test(t)) t+=`${i} = ${pth}\n`; tex.shdref=new TextEncoder().encode(t); }
+  await buildStep(88);
   const z=await readZip(Uint8Array.from(atob(EDITOR1[W]),c=>c.charCodeAt(0)).buffer), out=[];
   for(const n of z.names){ if(n.endsWith('/')) continue;
     const nn=n.replace(new RegExp('new'+W,'g'),name);
@@ -5559,6 +5595,7 @@ async function exportEditorMap(opt={}){ try{ const ck=mapCheck(), ne=ck?ck.issue
     else if(tex){ const ext=(n.match(/\.(shdref|sm|sm2|sm3|am|am2|cm)$/i)||[])[1]; if(ext) data=tex[ext.toLowerCase()]; }
     out.push([nn,data]); }
   if(carves.length) out.push([`world/${name}/${name}.carve`,new TextEncoder().encode(carves.join('\n')+'\n')]);
+  await buildStep(92);
   // The game draws maps from an 8× finer "-hd" copy of the terrain. If a map has none, it makes one itself, and
   // its smoothing sinks the ground into a trench at the foot of every cliff. So the map ships its own -hd copy,
   // stretched without any overshoot: the ground stays perfectly flat right up to the walls.
@@ -5581,6 +5618,7 @@ async function exportEditorMap(opt={}){ try{ const ck=mapCheck(), ne=ck?ck.issue
     for(const k of ['shdref','objpos','carve']){ const e=file(k); if(e) hd.push([hdir+'.'+k,e[1]]); }
     const cfg=file('cfg'); if(cfg){ let t=new TextDecoder('latin1').decode(cfg[1]); t=/set world_scale/.test(t)?t.replace(/set world_scale[^\n]*/,'set world_scale "0.125"'):t+'\nset world_scale "0.125"\n'; hd.push([hdir+'.cfg',new TextEncoder().encode(t)]); }
     out.push(...hd); }
+  await buildStep(97);
   const s2z=new Uint8Array(await (await zipStore(out)).arrayBuffer());
   // switch the preview to the map that was just made (Ctrl+Z goes back to your drawing), so the minimap
   // is drawn from the real terrain the game will use — then put that overhead in the zip as well
@@ -5632,11 +5670,11 @@ function syncPlan(){
   return {moved,removed,added,ter};
 }
 $('#syncMap').onclick=()=>{ if(!syncable()) return toast('Upload a .s2z map first'); if(!S.syncOn) return; const P=syncPlan(); window._syncPlan=P;
-  const nT=P.ter.length, nB=terBrushCount(), nTP=terPaintCount(); if(!P.moved.length&&!P.removed.length&&!P.added.length&&!nT&&!nB&&!nTP) return toast('Nothing to update: the minimap matches the map');
+  const nT=P.ter.length, nB=terBrushCount(), nTP=terPaintCount(); const nTun=tunnelsChanged(); if(!P.moved.length&&!P.removed.length&&!P.added.length&&!nT&&!nB&&!nTP&&!nTun) return toast('Nothing to update: the minimap matches the map');
   $('#syncName').textContent=map.srcName;
   const row=(n,w)=>n?`<div>• <b>${n}</b> ${w}</div>`:''; const rs=P.removed.reduce((a,oi)=>(a[map.objs[oi].n]=(a[map.objs[oi].n]||0)+1,a),{});
   $('#syncList').innerHTML=row(P.moved.length,'object'+(P.moved.length===1?'':'s')+' moved or turned')+row(P.added.length,'new object'+(P.added.length===1?'':'s')+' added')
-    +row(P.removed.length,'object'+(P.removed.length===1?'':'s')+' removed'+(P.removed.length?` <span class="hint">(${Object.entries(rs).slice(0,4).map(([k,v])=>v+' '+k).join(', ')}${Object.keys(rs).length>4?'…':''})</span>`:''))+row(nB,'height point'+(nB===1?'':'s')+' reshaped with the terrain brush')+(nTP?'<div>• <b>terrain types</b> painted in 3D</div>':'');
+    +row(P.removed.length,'object'+(P.removed.length===1?'':'s')+' removed'+(P.removed.length?` <span class="hint">(${Object.entries(rs).slice(0,4).map(([k,v])=>v+' '+k).join(', ')}${Object.keys(rs).length>4?'…':''})</span>`:''))+row(nB,'height point'+(nB===1?'':'s')+' reshaped with the terrain brush')+(nTP?'<div>• <b>terrain types</b> painted in 3D</div>':'')+(nTun?'<div>• <b>tunnels</b> drawn, moved or removed</div>':'');
   $('#syncTer').checked=false; $('#syncTerWrap').style.display=nT?'flex':'none'; $('#syncTerN').textContent=`${P.ter.filter(t=>t[2]).length} height points raised, ${P.ter.filter(t=>!t[2]).length} lowered`;
   try{ const ck=mapCheck(), ne=ck?ck.issues.filter(i=>i.sev==='err').length:0, nw=ck?ck.issues.length-ne:0; $('#syncCheck').innerHTML=ck&&(ne||nw)?`<div style="color:${ne?'#ff9d8c':'#ffcf7a'}">${ne?'⛔':'⚠'} The map check found ${ne?ne+' problem'+(ne===1?'':'s'):''}${ne&&nw?' and ':''}${nw?nw+' thing'+(nw===1?'':'s')+' to look at':''}. <a href="#" id="syncCheckGo">Show me</a></div>`:''; const go=$('#syncCheckGo'); if(go) go.onclick=e=>{ e.preventDefault(); $('#syncModal').classList.remove('open'); chkOpen('prob'); }; }catch(e){ $('#syncCheck').innerHTML=''; }
   $('#syncModal').classList.add('open'); setTimeout(()=>$('#syncNo').focus(),0); };
@@ -5721,6 +5759,9 @@ async function syncWrite(P,withTer,opt){
     if(a.n==='command_center') out.push(`refset team ${++team}`); }
   const objTxt=new TextEncoder().encode(out.join(nl)+nl);
   for(const f of files) if(f[0].toLowerCase().endsWith('.objpos')) f[1]=objTxt;          // the -hd copy too
+  if(tunnelsChanged()){ const eol=files.some(f=>/\.(objpos|cfg)$/i.test(f[0])&&new TextDecoder('latin1').decode(f[1]).includes('\r\n'))?'\r\n':'\n', txt=new TextEncoder().encode(tunnelCarves((X,Y)=>gz(X,Y,h1)).join(eol)+eol); let n=0;   // your tunnels: drawn, moved or deleted
+    for(const f of files) if(/\.carve$/i.test(f[0])){ f[1]=txt; n++; }
+    if(!n){ const base=hmE[0].replace(/\.hm$/i,''); files.push([base+'.carve',txt]); const hd=files.find(f=>isHd(f[0])&&/\.hm$/i.test(f[0])); if(hd) files.push([hd[0].replace(/\.hm$/i,'.carve'),txt]); } }
   for(const f of files) if(/^world\//i.test(f[0])) f[0]=f[0].toLowerCase();   // the folders and files inside the map too
   const zipB=await zipStore(files); if(opt&&opt.bytes) return zipB;
   const where=await saveMapBack(map.srcName.replace(/\.zip$/i,'.s2z'),zipB); if(!where) return;
@@ -5952,7 +5993,7 @@ $('#ppPhoto').onclick=()=>photoAllowed()&&openPhoto(icons[selected]&&icons[selec
 $('#phClose').onclick=closePhoto;
 $('#ownPicBtn').onclick=()=>{ if(!map||!map.ownPic) return; if(map.picture){ map._pic=map.picture; map.picture=null; } else { map.picture=map._pic||null; } baseKey=null; updateOwnPicBtn(); buildCatChecks(); render(); drawUI(); updateStatus(); toast(map.picture?'Showing the map\'s own minimap':'Drawing a new minimap from the map'); };
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ if(popSpin) popSpin.kick(); if(pbSpin) pbSpin.kick(); } });
-$('#photoSaveBtn').onclick=()=>$('#expAll').click();   // Save All: the same as Download all under Export
+$('#photoSaveBtn').onclick=()=>saveAll($('#photoSaveBtn'));   // Save All: the same as Download all under Export
 // a map opened from a project (or the minimap of an uploaded map) has no .s2z to write into: say so, rather than quietly building a new map_remade from the minimap
 function noMapFile(){ if(photoSource()||!(map&&!map.blank&&!map.sample&&!map.fromImage&&(map.fromFile||map.objs&&map.objs.length))) return false;
   toast(`${map.name} was opened without its .s2z, so there's no map file to save into. Upload ${String(map.fromFile||map.name+'.s2z').toLowerCase()} (with your project, if you have one) and save again. Download All under Export builds a new map from the minimap instead.`); return true; }
@@ -6012,10 +6053,19 @@ function phMiniDraw(){ const box=document.getElementById('phMini'); if(!box||!bo
 // prop options in 3D: the same switches as the Props section and Settings
 const PH_OPT_LINK=[['#phOptMir','#propsMirChk'],['#phOptCliff','#snapCliffChk'],['#phOptSnap','#snapPropChk']];
 function phOptSync(){ for(const [a,b] of PH_OPT_LINK){ const s=$(b); if(s) $(a).checked=s.checked; } }
-$('#phOptBtn').onclick=e=>{ e.stopPropagation(); phOptSync(); $('#phViewMenu').classList.remove('open'); $('#phOpts').classList.toggle('open'); };
+$('#phOptBtn').onclick=e=>{ e.stopPropagation(); phOptSync(); $('#phViewMenu').classList.remove('open'); $('#phCamMenu').classList.remove('open'); $('#phOpts').classList.toggle('open'); };
 $('#phOpts').addEventListener('pointerdown',e=>e.stopPropagation());
 ['#phViewBtn','#phOptBtn'].forEach(q=>$(q).addEventListener('pointerdown',e=>e.stopPropagation()));   // a click on the button itself only toggles
-$('#phViewBtn').onclick=e=>{ e.stopPropagation(); $('#phOpts').classList.remove('open'); $('#phViewMenu').classList.toggle('open'); };
+['#phCamBtn'].forEach(q=>$(q).addEventListener('pointerdown',e=>e.stopPropagation()));
+$('#phCamBtn').onclick=e=>{ e.stopPropagation(); $('#phOpts').classList.remove('open'); $('#phViewMenu').classList.remove('open'); camSync(); $('#phCamMenu').classList.toggle('open'); };
+$('#phCamMenu').addEventListener('pointerdown',e=>e.stopPropagation());
+document.addEventListener('pointerdown',()=>$('#phCamMenu').classList.remove('open'));
+function camSync(){ $('#camLook').value=Math.round(CAM.look*100); $('#camLookV').textContent=Math.round(CAM.look*100)+'%'; $('#camFly').value=Math.round(CAM.fly*100); $('#camFlyV').textContent=Math.round(CAM.fly*100)+'%'; $('#camInv').checked=!!CAM.inv; }
+$('#camLook').oninput=e=>{ CAM.look=+e.target.value/100; camSave(); camSync(); };
+$('#camFly').oninput=e=>{ CAM.fly=+e.target.value/100; camSave(); camSync(); };
+$('#camInv').onchange=e=>{ CAM.inv=e.target.checked; camSave(); };
+$('#camReset').onclick=()=>{ CAM.look=1; CAM.fly=1; CAM.inv=false; camSave(); camSync(); };
+$('#phViewBtn').onclick=e=>{ e.stopPropagation(); $('#phOpts').classList.remove('open'); $('#phCamMenu').classList.remove('open'); $('#phViewMenu').classList.toggle('open'); };
 $('#phViewMenu').addEventListener('pointerdown',e=>e.stopPropagation());
 $('#phViewMenu').addEventListener('click',()=>setTimeout(phViewMark,0));
 document.addEventListener('pointerdown',()=>$('#phViewMenu').classList.remove('open'));
@@ -6051,7 +6101,7 @@ window.addEventListener('resize',()=>{ if(PH.on&&PH.fit){ PH.fit(); if(PH.real) 
   cv.addEventListener('wheel',e=>{ e.preventDefault(); if(!PH.cam) return; PH.cam.dist=clamp(PH.cam.dist*(e.deltaY>0?1.12:.89),60,PH.ter.WS*1.6); phDraw(); },{passive:false});
   const keys=new Set(); let kraf=0;
   const tick=()=>{ kraf=0; if(!PH.on||![...keys].some(phMoveKey)) return; const K=KEYS3, k=c=>keys.has(c)?1:0, f=k(K.fwd)+k('ArrowUp')-k(K.back)-k('ArrowDown'), r=k(K.right)+k('ArrowRight')-k(K.left)-k('ArrowLeft');
-    if(PH.real){ if(!PR.R||!PR.d){ kraf=requestAnimationFrame(tick); return; } const sp=(keys.has('ShiftLeft')||keys.has('ShiftRight')?3:1)*Math.max(14,Math.min(60,(PR.R.eye[2]-PR.hAt(PR.R.eye[0],PR.R.eye[1]))*.03)), u=k(K.up)+(phFree('Space')?k('Space'):0)-k(K.down)-(phFree('KeyC')?k('KeyC'):0);
+    if(PH.real){ if(!PR.R||!PR.d){ kraf=requestAnimationFrame(tick); return; } const sp=CAM.fly*(keys.has('ShiftLeft')||keys.has('ShiftRight')?3:1)*Math.max(14,Math.min(60,(PR.R.eye[2]-PR.hAt(PR.R.eye[0],PR.R.eye[1]))*.03)), u=k(K.up)+(phFree('Space')?k('Space'):0)-k(K.down)-(phFree('KeyC')?k('KeyC'):0);
       if(f||r||u) phFly(f*sp,r*sp,u*sp*.7); kraf=requestAnimationFrame(tick); return; }
     if(f||r) phMove(r*9,f*9); if(k('KeyQ')) PH.cam.yaw+=.03; if(k('KeyE')) PH.cam.yaw-=.03; phDraw(); kraf=requestAnimationFrame(tick); };
   window.addEventListener('keydown',e=>{ if(!PH.on) return; { const t=e.target||{}; if(/INPUT|TEXTAREA|SELECT/.test(t.tagName||'')&&!/range|checkbox|radio|button/.test(t.type||'')){ if(e.key==='Escape'||e.key==='Enter') t.blur(); e.stopImmediatePropagation(); return; } } if(e.key==='Escape'){ closePhoto(); e.stopImmediatePropagation(); e.preventDefault(); return; }
@@ -6956,7 +7006,7 @@ $('#welcome').addEventListener('pointerdown',e=>e.stopPropagation());
 $('#welcome').addEventListener('wheel',e=>e.stopPropagation(),{passive:true});
 updateWelcome();
 $('#newMapBtn').onclick=e=>{ e.stopPropagation(); if(!$('#nmSeed').value) $('#nmSeed').value=randomSeed(); $('#newModal').classList.add('open'); };
-$('#quickGenBtn').addEventListener('click',()=>showUploads(null)); $('#quickGenBtn').onclick=e=>{ e.stopPropagation(); $('#nmSeed').value=randomSeed(); newMap('gen'); };
+$('#quickGenBtn').addEventListener('click',()=>showUploads(null)); $('#quickGenBtn').onclick=e=>{ e.stopPropagation(); $('#nmSeed').value=randomSeed(); busyBtn($('#quickGenBtn'),'',()=>newMap('gen')); };
 $('#newClose').onclick=()=>$('#newModal').classList.remove('open');
 $('#newModal').addEventListener('click',e=>{ if(e.target.id==='newModal') $('#newModal').classList.remove('open'); else e.stopPropagation(); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') $('#newModal').classList.remove('open'); });
