@@ -385,7 +385,7 @@ a.proj:hover{background:var(--panel2)}
       <div class="nm-row"><label for="nmSeed">Seed</label><input type="text" id="nmSeed" maxlength="40" spellcheck="false"><button class="btn" id="nmDice" title="Random seed" style="padding:4px 9px">&#127922;</button></div>
       <div class="nm-row"><label for="nmTeams">Teams</label><select id="nmTeams"><option value="2" selected>2 teams</option><option value="3">3 teams</option><option value="4">4 teams</option></select></div>
       <div class="nm-row"><label for="nmSeason">Season</label><select id="nmSeason"><option value="random" selected>Random</option><option value="spring">Spring</option><option value="summer">Summer</option><option value="autumn">Autumn</option><option value="winter">Winter</option></select></div>
-      <div class="nm-row"><label for="nmLayout">Layout</label><select id="nmLayout"><option value="random" selected>Random</option><option value="lanes">Lanes</option><option value="open">Open field</option><option value="rooms">Rooms &amp; corridors</option><option value="ring">Ring</option><option value="blocks">Square rooms</option><option value="pinwheel">Open square, L-walls</option><option value="caves">Caves</option></select></div>
+      <div class="nm-row"><label for="nmLayout">Layout</label><select id="nmLayout"><option value="random" selected>Random</option><option value="lanes">Lanes</option><option value="open">Open field</option><option value="rooms">Rooms &amp; corridors</option><option value="ring">Ring</option><option value="blocks">Square rooms</option><option value="pinwheel">Open square, L-walls</option><option value="alcove">Walled field (small)</option><option value="spine">Bars &amp; spine (small)</option><option value="caves">Caves</option></select></div>
       <div class="nm-row"><label for="nmLanes">Lanes / routes</label><select id="nmLanes"><option value="0" selected>Random</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div>
       <div class="nm-row"><label for="nmWidth">Path width</label><select id="nmWidth"><option value="0" selected>Random</option><option value="0.75">Narrow</option><option value="1.15">Medium</option><option value="1.7">Wide</option></select></div>
       <div class="nm-row"><label for="nmStyle">Look</label><select id="nmStyle"><option value="random" selected>Random mix</option><option value="preset">Random preset, as it is</option><option value="keep">Keep my current style</option></select></div>
@@ -4812,7 +4812,12 @@ function projOntoMap(p){ if(!p||p.app!=='savage-minimap-maker') throw new Error(
   for(const ic of mine){ delete ic.wx; delete ic.wy; delete ic.wrot; delete ic.h3; delete ic.del3; delete ic.wsc; delete ic.zoff;
     if(ic.src==='map'){ // the same object in the map now: keep how you styled its icon
       const f=fresh.find(q=>q.t===ic.t&&(q.n||'')===(ic.n||'')&&near(q,ic,3)); if(f){ for(const k of ['sc','urot','op','zo','col']) if(ic[k]!=null) f[k]=ic[k]; tweaked++; } continue; }
-    if(ic.t==='cave'&&ic.link&&fresh.some(q=>q.t==='cave'&&q.link&&near(q,ic,6))) continue;          // that tunnel is already in the map
+    if(ic.t==='cave'&&ic.link){ const pair=mine.filter(o=>o.t==='cave'&&o.link===ic.link), d=Math.max(8,R*.03);   // that tunnel is already in the map (its ends come back a little inside the mouths): both ends go
+      if(pair.some(o=>fresh.some(q=>q.t==='cave'&&q.link&&near(q,o,d)))) continue;
+      // or the map's tunnel runs through both of its ends (the download pushes the ends out to clear ground)
+      const segD=(o,a,b)=>{ const dx=b.x-a.x, dy=b.y-a.y, L2=dx*dx+dy*dy||1, u=Math.max(0,Math.min(1,((o.x-a.x)*dx+(o.y-a.y)*dy)/L2)); return Math.hypot(o.x-a.x-dx*u,o.y-a.y-dy*u); };
+      const mt={}; for(const q of fresh) if(q.t==='cave'&&q.link) (mt[q.link]=mt[q.link]||[]).push(q);
+      if(pair.length===2&&Object.values(mt).some(m=>m.length===2&&pair.every(o=>segD(o,m[0],m[1])<d))) continue; }
     const o=SYNC_SKIP.test(ic.t)||ic.link||ic.t==='stamp'?null:(ic.t==='base'?['command_center']:ic.t==='prop'?[ic.n]:objFor(ic));
     if(o&&o[0]&&fresh.some(q=>q.src==='map'&&near(q,ic,3)&&String((q.t==='prop'?q.n:(objFor(q)||[q.n])[0])||'').toLowerCase()===String(o[0]).toLowerCase())) continue;   // already saved into the map
     delete ic.oi; ic.src='user'; icons.push(ic); kept++; }
@@ -5307,16 +5312,18 @@ async function exportEditorMap(opt={}){ try{ const ck=mapCheck(), ne=ck?ck.issue
     const [ux,uy]=dir(P[0],P[1]), [vx2,vy2]=dir(P[P.length-2],P[P.length-1]), ext=r*.6;                              // poke each end a little further out into the open
     // each end must come out on open ground: poke it a little further out if that is open, otherwise keep it
     // where the cave icon is, or slide it along the tunnel until it is
-    const clear=(q,sx,sy)=>{ if(gz(q)>1) return false; const th=Math.atan2(sy,sx);                 // the round end of the carve, and its sides, must be in open ground
-      for(let a2=-1.75;a2<=1.75;a2+=.35){ const dx=Math.cos(th+a2), dy=Math.sin(th+a2); if(gz([q[0]+dx*(r+60),q[1]+dy*(r+60)])>1||gz([q[0]+dx*r*.55,q[1]+dy*r*.55])>1) return false; } return true; };
+    let rr=r, aw=1.75, tol=0;   // the last try allows gentle slopes at the mouth. If an end won't come out cleanly at full size, the tunnel is made a little narrower rather than left out
+    const clear=(q,sx,sy)=>{ const z0=gz(q), lim=tol?Math.max(1,z0)+tol:1; if(z0>(tol?tol:1)) return false; const th=Math.atan2(sy,sx);                 // the round end of the carve, and its sides, must be in open ground
+      for(let a2=-aw;a2<=aw+1e-9;a2+=aw/5){ const dx=Math.cos(th+a2), dy=Math.sin(th+a2); if(gz([q[0]+dx*(rr+60),q[1]+dy*(rr+60)])>lim||gz([q[0]+dx*rr*.55,q[1]+dy*rr*.55])>lim) return false; } return true; };
     const endOn=(p,sx,sy)=>{ for(let d=0;d<=500;d+=20){ const q=[p[0]+sx*(ext+d),p[1]+sy*(ext+d)]; if(clear(q,sx,sy)) return q; }
       for(let d=20;d<=200;d+=20){ const q=[p[0]-sx*d,p[1]-sy*d]; if(clear(q,sx,sy)) return q; } return null; };
     const ra=roomAt(a), rb=roomAt(b);                                                 // an end inside a cave room stays there
-    a=ra?a:endOn(a,-ux,-uy); b=rb?b:endOn(b,vx2,vy2); if(!a||!b) continue;
+    { const a0=a, b0=b; for(const [rf,w,tl] of [[1,1.75,0],[.8,1.5,0],[.65,1.3,0],[.6,1.1,25]]){ rr=Math.max(40,Math.round(r*rf)); aw=w; tol=tl; a=ra?a0:endOn(a0,-ux,-uy); b=rb?b0:endOn(b0,vx2,vy2); if(a&&b) break; } }
+    if(!a||!b) continue; const rUse=rr, Fu=rUse<r?Math.min(F,Math.round(rUse*8/17)):F;
     P[0]=a; P[P.length-1]=b; const g=(ra||rb||{}).g||nextGroup++;
     // a bent tunnel is a chain of pieces; where two pieces of exactly the same size meet, their walls lie on top of each other
     // round the joint and the game draws them full of holes. So every other piece is 3 wider (same floor), which can't be seen.
-    for(let k=1;k<P.length;k++){ const [sx,sy]=dir(P[k-1],P[k]), rk=r+(k%2?0:3); tunnels.push({a:P[k-1],b:P[k],ux:sx,uy:sy,zc:F>0?F+FLOOR_LIFT:rk,r:rk,f:F,g}); } }   // floor a hair above the ground (see FLOOR_LIFT)
+    for(let k=1;k<P.length;k++){ const [sx,sy]=dir(P[k-1],P[k]), rk=rUse+(k%2?0:3); tunnels.push({a:P[k-1],b:P[k],ux:sx,uy:sy,zc:Fu>0?Fu+FLOOR_LIFT:rk,r:rk,f:Fu,g}); } }   // floor a hair above the ground (see FLOOR_LIFT)
   for(const m of rooms) tunnels.push({a:[m.x,m.y],b:[m.x,m.y],ux:1,uy:0,zc:m.f>0?m.f+FLOOR_LIFT:m.r,r:m.r,f:m.f,g:m.g,room:true});               // ground level: tunnel floor just below the ground
   for(const T of tunnels) carves.push(`carve capsule ${T.a[0].toFixed(3)} ${T.a[1].toFixed(3)} ${T.zc.toFixed(3)} ${T.b[0].toFixed(3)} ${T.b[1].toFixed(3)} ${T.zc.toFixed(3)} ${T.r.toFixed(3)}${T.f>0?` floor ${T.f.toFixed(3)}`:''}${T.g?` group ${T.g}`:''}`);
   // ground you reshaped with the 3D terrain brush on this map's last download comes along (it's kept per height point)
@@ -5616,6 +5623,15 @@ async function exportEditorMap(opt={}){ try{ const ck=mapCheck(), ne=ck?ck.issue
     if(fixed) console.log(`waterfalls moved out of the cliff: ${fixed}`); }
   if(tex&&map.texPaint&&map.texPaint.sm.length===W*W){ const P=map.texPaint; for(const [k,a] of [['sm',P.sm],['sm2',P.sm2],['am',P.am],['am2',P.am2]]) if(tex[k]&&a) tex[k].set(a,8);   // terrain types painted in 3D on this map's last download
     let t=new TextDecoder('latin1').decode(tex.shdref); for(const [i,pth] of Object.entries(P.shd)) if(!new RegExp('^'+i+' = ','m').test(t)) t+=`${i} = ${pth}\n`; tex.shdref=new TextEncoder().encode(t); }
+  { // two of the same tree or bush on one spot (two nudged off a wall to the same place): keep one
+    const VD=/tree|pine|palm|bush|birch|oak|redwood|cedar|fir_|spruce|willow|fern|shrub|sapling/i, seen=new Map(); let k=0, dropped=0;
+    for(let i=0;i<lines.length;i++){ const l=lines[i], p=l.split(' ');
+      if(/^create(Object|Reference) /.test(l)&&VD.test(p[1])&&!/mine|sound/i.test(p[1])){ const key=p[1].toLowerCase()+'|'+Math.round(+p[2]/40)+'|'+Math.round(+p[3]/40), X=+p[2], Y=+p[3];
+        let dup=false; for(const dx of [-1,0,1]) for(const dy of [-1,0,1]){ const q=seen.get(p[1].toLowerCase()+'|'+(Math.round(X/40)+dx)+'|'+(Math.round(Y/40)+dy)); if(q&&q.some(([a,b])=>Math.hypot(a-X,b-Y)<25)) dup=true; }
+        if(dup){ dropped++; if(lines[i+1]&&/^refset /.test(lines[i+1])) i++; continue; }
+        if(!seen.has(key)) seen.set(key,[]); seen.get(key).push([X,Y]); }
+      lines[k++]=l; }
+    lines.length=k; if(dropped) console.log('doubled-up scenery left out: '+dropped); }
   await buildStep(88);
   const z=await readZip(Uint8Array.from(atob(EDITOR1[W]),c=>c.charCodeAt(0)).buffer), out=[];
   for(const n of z.names){ if(n.endsWith('/')) continue;
@@ -6336,22 +6352,32 @@ function generateLayout(seedStr,opt){
   const lerp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t], J=a=>(rnd()-.5)*2*a, pick=a=>a[Math.floor(rnd()*a.length)];
   const range=(a,b)=>a+rnd()*(b-a), dist=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
   // which layouts suit how many teams: Far West's square rooms are a two-team design, the L-wall square needs 2 or 4
-  const okL=l=>!(l==='blocks'&&T!==2)&&!(l==='pinwheel'&&T===3);
+  const okL=l=>!(l==='blocks'&&T!==2)&&!(l==='pinwheel'&&T===3)&&!((l==='alcove'||l==='spine')&&(T!==2||(opt.size||64)>64));   // the two small-map layouts: 2 teams, 32 or 64
   // the L-wall square (4t IL) is kept rare: about 1 map in 20 for 2 teams, 1 in 13 for 4
   const pool=T===4?['classic','classic','classic','lanes','lanes','lanes','open','open','rooms','rooms','ring','caves','pinwheel']:T===3?['classic','classic','lanes','lanes','lanes','open','rooms','rooms','ring','ring','caves']
     :opt.flavour==='xr'?['classic','classic','classic','lanes','lanes','lanes','rooms','rooms','caves','caves','blocks','classic','lanes','rooms','caves','blocks','classic','lanes','rooms','pinwheel']
-    :['classic','classic','classic','classic','classic','classic','lanes','lanes','lanes','lanes','lanes','lanes','open','open','rooms','rooms','rooms','ring','ring','caves','caves','blocks','blocks','pinwheel'];
-  const layout=opt.layout==='random'||!okL(opt.layout)?pick(pool):opt.layout;
-  const lanes=opt.lanes||pick(opt.flavour==='xr'?[3,3,4,4,5]:layout==='lanes'?[2,2,3,3,3,4,5]:[2,2,3,3,4]);   // a single lane only when you ask for it: hardly any real maps are one long corridor   // xr_ maps have more routes (median 3), ts_ fewer (2)
+    :['classic','classic','classic','classic','classic','classic','lanes','lanes','lanes','lanes','lanes','lanes','open','open','rooms','rooms','rooms','ring','ring','caves','caves','blocks','blocks','pinwheel',
+      ...((opt.size||64)<64?['alcove','alcove','alcove','alcove','spine','spine','spine','spine']:(opt.size||64)===64?['alcove','spine']:[])];   // small maps: the ts_mini2 and razz kinds turn up often
+  // Random with a set number of lanes: the Lanes layout, which is drawn with exactly that many
+  const layout=opt.layout==='random'&&opt.lanes>0?'lanes':opt.layout==='random'||!okL(opt.layout)?pick(pool):opt.layout;
+  const lanes=Math.min((opt.size||64)<64?3:5,opt.lanes||pick(opt.flavour==='xr'?[3,3,4,4,5]:layout==='lanes'?((opt.size||64)<64?[2,2,3]:[2,2,3,3,3,4,5]):[2,2,3,3,4]));   // 32×32 maps: 3 lanes at most, there isn't room for more   // a single lane only when you ask for it: hardly any real maps are one long corridor   // xr_ maps have more routes (median 3), ts_ fewer (2)
   const wS=opt.width||range(.75,1.8), sizeK=Math.pow(64/opt.size,opt.size<64?.12:.3), W0=.03*wS*sizeK;   // 32×32 maps keep more wall, like the real small maps
   // bases as on 2,011 real two-team maps: 57% corner to corner, 25% top/bottom, 18% left/right, about 0.15 in from the edge
   const ov=rnd(), orient=ov<.57?'diag':ov<.82?'vert':'horiz';
   let A=orient==='diag'?[range(.12,.26),1-range(.12,.26)]:orient==='horiz'?[range(.09,.2),range(.32,.68)]:[range(.32,.68),1-range(.09,.2)];
+  const vr=makeRng(seedNum(seedStr+'|vary'));   // extra variety, drawn on its own so the rest of a seed's map stays as it was
+  if(orient==='diag'&&vr()<.5) A=[1-A[0],A[1]];   // corner to corner either way: bottom-left to top-right, or top-left to bottom-right
   // the community favourites (Eden2, Lost Winter, Forgotten, Haven) put the bases corner to corner and far apart;
   // Morning has them side to side
   if(T===2&&layout==='classic') A=rnd()<.8?[range(.13,.2),1-range(.13,.2)]:[range(.18,.25),range(.42,.58)];
   if(T===2&&layout==='blocks') A=rnd()<.5?[.5,range(.15,.2)]:[range(.15,.2),.5];                      // ts_farwest: bases in the middle of opposite sides
   if(layout==='pinwheel') A=[range(.13,.17),range(.13,.17)];                                      // ts_4t_il: corner to corner
+  // the two small-map layouts are drawn with your base bottom-left, then flipped any of eight ways (each keeps the map fair)
+  const D8=Math.floor(vr()*8), d8=([x,y])=>{ let p=[x,y]; if(D8&1) p=[1-p[0],p[1]]; if(D8&2) p=[p[1],p[0]]; if(D8&4) p=[1-p[0],1-p[1]]; return p; };
+  const smallK=Math.pow(32/(opt.size||64),.5), tile1=1/(opt.size||64);
+  let alc=null, spn=null;
+  if(T===2&&layout==='alcove'){ const m=.05+rnd()*.03; alc={m,a:m+range(.09,.12)}; A=d8([alc.a,1-alc.a]); }
+  if(T===2&&layout==='spine'){ const yb=range(.74,.82), x0=range(.12,.2); spn={yb,x0}; A=d8([x0+.02,yb]); }
   // three teams: a triangle round the middle, one base at the top or bottom (as 3_trillian and 3_unfair);
   // four teams: the corners, as on most 4-team maps, or now and then the middle of each side
   if(T===3){ const a0=(rnd()<.5?-1:1)*Math.PI/2+J(.12), r0=range(.32,.355); A=[.5+Math.cos(a0)*r0,.5+Math.sin(a0)*r0]; }
@@ -6370,14 +6396,55 @@ function generateLayout(seedStr,opt){
         const y=.5*((2*p1[1])+(-p0[1]+p2[1])*t+(2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2+(-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3);
         disc(x,y,w*(.7+.6*fbm(x*8,y*8,2,sN+3)),v); } } };
   const both=(fn)=>{ for(let k=0;k<(noSym?1:T);k++) fn(p=>rotK(p,k)); };
-  let blocksFix=null;            // draw something and its turned copies
+  let blocksFix=null; const hints=[];   // hints: spots a layout keeps for mines (your side; turned for the others)
+  // draw something and its turned copies
   const lanePaths=[];
-  if(layout==='lanes'){
+  const smallLanes=layout==='lanes'&&T===2&&(opt.size||64)<64&&lanes>=2; let divMask=null, drawnG=null;
+  if(smallLanes){
+    // small maps (32×32): drawn lanes run into each other, so it's done the other way round: an open field split by
+    // thick walls running between the bases. 2 lanes: one wall down the middle; 3 lanes: two, which bend the same way so
+    // the middle lane bends too and the bases can't see down it. The lanes meet in an open space round each base.
+    const tl=1/(opt.size||64), m=.06, ux=(B[0]-A[0])/len, uy=(B[1]-A[1])/len;
+    // the walls that stand free, counted as if every lane were 2 tiles narrower on each side and the border were as thick as it
+    // ends up: so a lane that gets pinched shut later (a narrow bit is walled up) already counts as shut here
+    const islands=()=>{ const H=G.slice(), bw=Math.ceil(.09*R); for(let y=0;y<R;y++) for(let x=0;x<R;x++) if(Math.min(x,y,R-1-x,R-1-y)<bw) H[y*R+x]=0;
+      const dW=distField(H,true), thr=2*tl*R, W=i=>!(H[i]&&dW[i]>thr), seen=new Uint8Array(N); let n=0;
+      for(let s0=0;s0<N;s0++){ if(!W(s0)||seen[s0]) continue; let edge=false, c=0; const q=[s0]; seen[s0]=1;
+        while(q.length){ const i=q.pop(), x=i%R; c++; if(x===0||x===R-1||i<R||i>=N-R) edge=true; for(const j of [x>0?i-1:-1,x<R-1?i+1:-1,i-R,i+R]) if(j>=0&&j<N&&W(j)&&!seen[j]){ seen[j]=1; q.push(j); } }
+        if(!edge&&c>N*.002) n++; } return n; };
+    let Lw=range(6.5,8)*tl, Ww=range(4.5,6)*tl, amp=(lanes===3?range(.1,.15):range(.04,.13))*(vr()<.5?1:-1), Ls=len/2-range(.13,.17);
+    const bulge=vr()<.35?range(1.2,1.5):1, shape=vr(), corner=vr()<.6, rocks=Math.floor(vr()*3), rk=[0,1,2].map(()=>[vr(),vr(),vr(),vr()]);
+    for(let tryN=0;tryN<14;tryN++){
+      G.fill(0); const o=lanes===3?(Lw+Ww)/2:0;
+      for(let y=0;y<R;y++) for(let x=0;x<R;x++){ const u=x/R, v=y/R, w=(fbm(u*2.4,v*2.4,3,sN+41)-.5)*.08; if(Math.min(u,v,1-u,1-v)>m+Math.max(0,w)) G[y*R+x]=1; }
+      let ampU=amp; const P=s0=>{ const t=s0/Ls, lat=o+ampU*(shape<.6?Math.sin(Math.PI*t):t*Math.abs(t)*1.4); return [C[0]+ux*s0+px[0]*lat,C[1]+uy*s0+px[1]*lat]; };   // an S bend, or a sweep
+      // the outside lanes need room too: the wall's bend is eased off until it keeps a lane's width from the edge everywhere
+      for(let k=0;k<8;k++){ let ok=true; for(let s0=-Ls;s0<=Ls&&ok;s0+=tl){ const q=P(s0); if(Math.min(q[0],q[1],1-q[0],1-q[1])-m-.03<Lw+Ww*.5*bulge) ok=false; } if(ok) break; ampU*=.75; }
+      if(Math.abs(px[0]*px[1])>.3&&corner){ const k=[A[0]<.5?0:1,A[1]<.5?0:1], off=[1-k[0],k[1]], cr=.08+rk[0][0]*.05; both(f=>{ const z=f(off); disc(z[0],z[1],cr,0); }); }   // sometimes the empty corners are rounded off
+      for(let k=0;k<rocks;k++){ const r4=rk[k], e=[.25+r4[0]*.5,r4[1]<.5?m:1-m], q=r4[2]<.5?e:[e[1],e[0]], rb=(2+r4[3]*1.2)*tl; both(f=>{ const z=f(q); disc(z[0],z[1],rb,0); }); }   // rock bulging in from the edge
+      const pre=G.slice();
+      for(let s0=-Ls;s0<=Ls;s0+=tl*.5){ const t=Math.abs(s0/Ls), r=Ww/2*(1+(bulge-1)*Math.max(0,1-t*2))*(t>.85?1-(t-.85)*2:1); const q=P(s0); both(f=>{ const z=f(q); disc(z[0],z[1],r,0); }); }
+      divMask=new Uint8Array(N); for(let i=0;i<N;i++) if(pre[i]&&!G[i]) divMask[i]=1;
+      lanePaths.length=0; for(let k=-1;k<=1;k+=2) lanePaths.push([A,[C[0]+px[0]*k*(o+Lw),C[1]+px[1]*k*(o+Lw)],B]); if(lanes===3) lanePaths.push([A,P(0),B]);
+      if(islands()===lanes-1) break;   // each wall stands free (one touching the edge would close a lane off): else shorter, straighter, slimmer
+      Ls*=.93; amp*=.8; Ww*=.95; if(tryN>=6) Lw=Math.max(5.5*tl,Lw*.95); }
+    drawnG=G.slice();
+  }
+  else if(layout==='lanes'){
     const offs={1:[0],2:[range(.5,.9)],3:[0,range(.7,1.1)],4:[range(.3,.5),range(.9,1.2)],5:[0,range(.45,.6),range(1,1.25)]}[lanes];
     const spread=range(.24,.4), wig=range(.02,.08), nCtl=2+Math.floor(rnd()*3);
     for(const k of offs){ const w=W0*range(.8,1.3);
       if(k===0){ const pts=[A], one=offs.length===1, zz=range(.11,.17), sg=rnd()<.5?1:-1;   // a map with just one lane zig-zags round corners, like AISlop, instead of running straight
-          const nc=one?Math.max(3,nCtl):nCtl; for(let c=1;c<=nc;c++){ const t=c/(nc+1)*.5; pts.push(clampP(lerp(A,C,t*2).map((v,i)=>v+px[i]*(one?sg*(c%2?1:-1)*zz*(.8+rnd()*.4):J(wig*1.5))))); }
+          // one lane comes in different shapes: zig-zag round corners (like AISlop), one long bend, a wide swing out past an empty
+          // corner, a hook that doubles back, or (on bigger maps) tight switchbacks
+          const shp=one?(['zig','bend','swing','hook','snake'][Math.floor(vr()*5)]):'';
+          const style=shp==='snake'&&(opt.size||64)<64?'swing':shp;
+          if(!one||style==='zig'){ const nc=one?Math.max(3,nCtl):nCtl; for(let c=1;c<=nc;c++){ const t=c/(nc+1)*.5; pts.push(clampP(lerp(A,C,t*2).map((v,i)=>v+px[i]*(one?sg*(c%2?1:-1)*zz*(.8+rnd()*.4):J(wig*1.5))))); } }
+          else { const at2=(f,o)=>clampP(lerp(A,C,f).map((v,i)=>v+px[i]*o)), a=vr;
+            if(style==='bend'){ const amp=.18+a()*.12; for(const f of [.2,.4,.6,.8]) pts.push(at2(f,sg*amp*Math.sin(Math.PI*f)*(.9+a()*.2))); }
+            else if(style==='swing'){ const amp=.3+a()*.1; pts.push(at2(.12,sg*amp*.55),at2(.35,sg*amp),at2(.62,sg*amp*.9),at2(.85,sg*amp*.4)); }
+            else if(style==='hook'){ const amp=.22+a()*.1; pts.push(at2(.25,sg*amp),at2(.55,sg*amp*1.25),at2(.8,sg*amp*.2),at2(.7,-sg*amp*.45)); }
+            else { const n=5+Math.floor(a()*2), amp=.07+a()*.04; for(let c=1;c<=n;c++) pts.push(at2(c/(n+1),sg*(c%2?1:-1)*amp)); } }
         if(T===2){ const full=[...pts,C,...pts.slice().reverse().map(rot)]; spline(full,w); lanePaths.push(full); }
         else { const half=[...pts,C]; both(f=>spline(half.map(f),w)); lanePaths.push(half); } }
       else { // for 3 or 4 teams the lanes join neighbouring bases and bow in towards the middle
@@ -6477,6 +6544,43 @@ function generateLayout(seedStr,opt){
       if(got>=tot*.99) break; len*=.86; arm*=.85; }
     lanePaths.push([A,C,B]);
   }
+  else if(layout==='alcove'&&alc){ // ts_mini2 kind: one open field; a wall comes in from the edge beside each base, making a pocket
+    const {m}=alc, rectF=(x0,y0,x1,y1,v)=>both(f=>{ const a=f(d8([x0,y0])), b=f(d8([x1,y1])); const xa=Math.max(0,Math.floor(Math.min(a[0],b[0])*R)), xb=Math.min(R-1,Math.ceil(Math.max(a[0],b[0])*R)), ya=Math.max(0,Math.floor(Math.min(a[1],b[1])*R)), yb2=Math.min(R-1,Math.ceil(Math.max(a[1],b[1])*R));
+        for(let y=ya;y<=yb2;y++) for(let x=xa;x<=xb;x++) G[y*R+x]=v; });
+    const pw=Math.max(6.5*tile1,.15)+range(0,.06), t=Math.max(3.8*tile1,range(.045,.06)), kind=pick(['top','top','side']);
+    let len=range(.42,.64), sc=1; const l2=range(.38,.56), sGap=range(.02,.08);
+    for(let tryN=0;tryN<8;tryN++){
+      rectF(m,m,1-m,1-m,1);
+      const wx=m+pw;   // the pocket: between the edge and the wall
+      if(kind==='top'){ rectF(wx,m,wx+t,m+len,0); hints.push(d8([m+pw*.5,m+.075]));
+        if(rnd()<.6){ const d=rnd()<.5?1:-1, nl=range(.04,.08); rectF(Math.min(wx+t/2,wx+t/2+d*nl),m+len-t,Math.max(wx+t/2,wx+t/2+d*nl),m+len,0); } }   // a little foot on the end of the wall
+      if(kind==='side'){ const wy=m+pw+sGap;   // a wall in from the side: its pocket faces the middle
+        rectF(m,wy,m+l2*sc,wy+t,0); hints.push(d8([m+.075,wy-pw*.5])); }
+      if(rnd()<.45){ const bx=range(.5,.68), bl=range(.12,.22)*sc; rectF(bx,m,bx+t,m+bl,0); }   // a short wall in from the far edge too, making a bay
+      if(rnd()<.35){ const r0=Math.max(1.7*tile1,range(.03,.055)); rectF(.5-r0,.5-r0,.5+r0,.5+r0,0); }                 // sometimes a block in the very middle
+      for(let k=0,nb=Math.floor(rnd()*3);k<nb;k++){ const ex=range(.3,.7), ew=Math.max(3.2*tile1,range(.04,.07)), ed=Math.max(2.5*tile1,range(.03,.05));   // rock jutting in from the edge here and there
+        if(rnd()<.5) rectF(ex,m,ex+ew,m+ed,0); else rectF(m,ex,m+ed,ex+ew,0); }
+      const dW=distField(G,true), lim=Math.max(2.4*tile1,.035)*R, okP=i=>G[i]&&dW[i]>lim, seen=new Uint8Array(N);
+      let st=-1, bd=0; const ax0=Math.floor(A[0]*R), ay0=Math.floor(A[1]*R), rr=Math.ceil(.15*R); for(let y=Math.max(0,ay0-rr);y<Math.min(R,ay0+rr);y++) for(let x=Math.max(0,ax0-rr);x<Math.min(R,ax0+rr);x++){ const i=y*R+x; if(dW[i]>bd&&G[i]){ bd=dW[i]; st=i; } }   // start from the most open spot near the base
+      let got=st>=0&&okP(st)?fill([st],seen,okP):0, tot=0; for(let i=0;i<N;i++) if(okP(i)) tot++;
+      if(got>=tot*.99) break; hints.length=0; G.fill(0); len*=.88; sc*=.85;
+      if(tryN===7){ rectF(m,m,1-m,1-m,1); } }   // nothing worked: just the open field
+    lanePaths.push([A,C,B]);
+  }
+  else if(layout==='spine'&&spn){ // razz kind: a long strip for each team along one side, joined by a path through the middle
+    const {yb,x0}=spn, x1=range(.8,.88), sl=range(-.06,.06), wb=range(.055,.08)*smallK*Math.min(1.2,Math.max(.85,wS)), ws=wb*range(.8,1.05);
+    const P=pts=>pts.map(d8), bow=range(-.05,.05);
+    const bar=[[x0,yb+sl],[.5,yb+bow],[x1,yb-sl]];
+    both(f=>spline(P(bar).map(f),wb));
+    for(const e of [bar[0],bar[2]]) both(f=>disc(...f(d8(e)),wb*range(1.15,1.5)));                   // a round room at each end of the strip
+    const sx=range(.36,.64), jog=rnd()<.5?range(.04,.12)*(rnd()<.5?1:-1):0;   // the path joining the strips: straight, slanted, or with a jog
+    const sp=jog?[[sx,yb],[sx,.62],[.5+jog,.55],C]:[[sx,yb],C];
+    both(f=>spline(P(sp).map(f),ws));
+    if(opt.lanes>=2){ const sx2=sx<.5?range(.7,.8):range(.2,.3); both(f=>spline(P([[sx2,yb],[sx2,.5],[1-sx2,1-yb]]).map(f),ws*.85)); }   // more lanes asked for: a second path
+    if(rnd()<.5){ const hx=rnd()<.5?x0+.04:x1-.04, hd=range(.08,.14); both(f=>spline(P([[hx,yb],[hx,yb-hd]]).map(f),wb*.8)); }   // a short spur off the strip
+    hints.push(d8([x1-.02,yb-sl]),d8([.5,yb+bow]));
+    lanePaths.push([A,...P(sp),C,B]);
+  }
   else if(layout==='ring'){
     const rr=T===3?range(.18,.24):range(.2,.32), rw=W0*range(.9,1.4), n=120, wob=range(0,.05), ring=[];
     for(let i=0;i<=n;i++){ const a=i/n*Math.PI*2, r=rr+wob*Math.sin(a*3+sN); ring.push([.5+Math.cos(a)*r,.5+Math.sin(a)*r]); }
@@ -6496,9 +6600,9 @@ function generateLayout(seedStr,opt){
     const mid=clampP(lerp(A,C,.5).map((v,i)=>v+px[i]*J(.2))); both(f=>spline([f(A),f(mid),C],W0)); lanePaths.push([A,mid,C]);
     if(lanes>=2){ const side=T===2?clampP(lerp(A,B,.5).map((v,i)=>v+px[i]*.3)):lerp(lerp(A,B,.5),C,range(.15,.35)); both(f=>spline([f(A),f(side),f(B)],W0*.8)); }
   }
-  const baseR=range(.07,.1)*sizeK; if(layout!=='pinwheel'&&layout!=='blocks') for(const b of BASES) disc(...b,baseR);
+  const baseR=range(.07,.1)*sizeK; if(layout!=='pinwheel'&&layout!=='blocks'&&layout!=='alcove') for(const b of BASES) disc(...b,baseR);
   // soften, roughen, make fair, add the border
-  const crisp=layout==='blocks'||layout==='pinwheel';                                               // square, man-made layouts keep their straight edges
+  const crisp=layout==='blocks'||layout==='pinwheel'||layout==='alcove';                                               // square, man-made layouts keep their straight edges
   let f=new Float32Array(N); for(let i=0;i<N;i++) f[i]=G[i]; f=boxBlur(f,crisp?1:2+Math.floor(rnd()*3));
   const rough=crisp?range(.03,.08):range(.15,.4), rf=range(18,34);
   for(let y=0;y<R;y++) for(let x=0;x<R;x++){ const i=y*R+x; G[i]=f[i]+(fbm(x/rf,y/rf,3,sN+9)-.5)*rough>.5?1:0; }
@@ -6516,7 +6620,7 @@ function generateLayout(seedStr,opt){
   // ---- objects, in fair pairs
   let g=new Float32Array(N); for(let i=0;i<N;i++) g[i]=G[i]; const open=boxBlur(g,9), near=boxBlur(g,10);
   const at=p=>Math.floor(clamp(p[1],0,.999)*R)*R+Math.floor(clamp(p[0],0,.999)*R);
-  const objs=[], placed=[], pair=(t,p,extra={})=>{ for(const q0 of orbit(p)){ const q=noSym&&q0!==p?offSym(q0):q0; if(!q) continue; objs.push({t,p:q,...extra}); placed.push(q); } };
+  const objs=[], placed=[], pair=(t,p,extra={})=>{ const got=[]; for(const q0 of orbit(p)){ const q=noSym&&q0!==p?offSym(q0):q0; if(!q||got.some(g=>dist(g,q)<.004)) continue; got.push(q); objs.push({t,p:q,...extra}); placed.push(q); } };   // one right in the middle isn't doubled
   const offSym=q=>{ for(let tr=0;tr<30;tr++){ const v=[clamp(q[0]+J(.07),.06,.94),clamp(q[1]+J(.07),.06,.94)]; if(G[at(v)]) return v; } return G[at(q)]?q:null; };   // symmetry off: the other side's copy lands somewhere near, not in the mirrored spot   // one for every team
   const cand=[]; for(let i=0;i<5000;i++){ const p=[range(.08,.92),range(.08,.92)]; if(G[at(p)]&&open[at(p)]>.8) cand.push(p); }
   const best=(score)=>{ let bp=null,bs=-1e9; for(const p of cand){ const sc=score(p); if(sc>bs){ bs=sc; bp=p; } } return bp; };
@@ -6564,9 +6668,12 @@ function generateLayout(seedStr,opt){
   const FLAG=[[.42,.08,24],[.42,.22,17],[.42,.4,16],[.42,.6,12],[.2,.05,3],[.2,.22,5],[.2,.42,6],[.2,.6,4],[.02,.45,2],[.02,.6,3],[-.15,.6,3]];
   { const h=homeSpot(); if(h){ pair('redstone',h); mines-=T; } }          // 1 home mine each, as on 70% of maps
   if(mines%T){ const s0=minSep; while(!mineOk(C)&&minSep>.1) minSep-=.03; if(!mineOk(C)) minSep=s0; }   // the middle one always fits
-  if(mines%T&&mineOk(C)){ disc(.5,.5,Math.max(.035,5.5/(opt.size||64))); objs.push({t:'redstone',p:C}); placed.push(C); mines--; }   // the middle mine gets an open square round it, ~11 tiles across   // an odd one out goes in the middle
+  if(mines%T&&mineOk(C)&&!(smallLanes&&lanes===2)){ disc(.5,.5,Math.max(.035,5.5/(opt.size||64))); objs.push({t:'redstone',p:C}); placed.push(C); mines--; }   // the middle mine gets an open square round it, ~11 tiles across   // an odd one out goes in the middle
+  for(const h of hints){ if(mines<T) break; const q=clampP(h); if(G[at(q)]&&mineOk(q)){ pair('redstone',q); mines-=T; } }   // the layout's own mine spots first (the pockets)
   while(mines>=T){ const p=spot(RS); if(!p){ if(midSep>.2){ midSep-=.03; continue; } if(minSep>.1){ minSep-=.03; continue; } break; } pair('redstone',p); mines-=T; }   // a small or narrow map: let them in a little closer rather than drop a mine
-  for(let k=0;k<opt.gold/2;k++){ const p=(k===0&&rnd()<.4&&homeSpot())||spot(GOLD_AWAY); if(p) pair('gold',p); }   // ~40% of gold sits by a base
+  for(let k=0;k<opt.gold/2;k++){ const s0=minSep; let p=(k===0&&rnd()<.4&&homeSpot())||spot(GOLD_AWAY);   // ~40% of gold sits by a base
+    while(!p&&minSep>.07){ minSep-=.025; p=spot(GOLD_AWAY)||homeSpot(); }   // no room: let it sit a little closer to the mines rather than leave it out
+    minSep=s0; if(p) pair('gold',p); }
   if(opt.flags%2){ // a single flag goes where neither side is closer: on the middle line, at the most open spot near the centre
     const p=T===2?best(q=>-Math.abs(dist(q,A)-dist(q,B))*25-dist(q,C)*1.5+Math.min(spacing(q),.1)*3):(disc(.5,.5,.03),C); if(p){ objs.push({t:'flag',p}); placed.push(p); } }
   for(let k=0;k<Math.floor(opt.flags/2);k++){ const p=spot(FLAG,.15); if(p) pair('flag',p); }
@@ -6618,7 +6725,8 @@ function generateLayout(seedStr,opt){
   keepReach();
   // ---- proper lanes: no passage narrower than about 6 tiles (real maps' lanes are 5-10 tiles across). Every
   // narrow stretch is opened out around its middle line, on both teams' sides, never into the map border.
-  if(!crisp){ const tile=R/(opt.size||64), half=(opt.size<64?3:4)*tile, edge=2.2*tile, dW=distField(G,true), add=[];   // small maps: lanes from about 6 tiles
+  const wF=(opt.width?(opt.width<1?.8:opt.width<1.5?1:1.35):1)*(opt.lanes===1&&(opt.size||64)<64?.85:1);   // a single lane on a 32×32 map is kept a little slimmer, so its bends stay bends   // Path width: Narrow about 6 tiles, Medium 8, Wide 11 (a bit less on 32×32 maps)
+  if(!crisp&&!smallLanes){ const tile=R/(opt.size||64), half=Math.max(2.6,(opt.size<64?3:4)*wF)*tile, edge=2.2*tile, dW=distField(G,true), add=[];   // small maps: lanes from about 6 tiles
     const cellS=Math.max(2,Math.floor(half*.35)), taken=new Set();                         // every middle-line pixel is looked at (a one-pixel line was missed before)
     for(let y=1;y<R-1;y++) for(let x=1;x<R-1;x++){ const i=y*R+x, d=dW[i]; if(!G[i]||d>=half) continue;
       if(d<dW[i-1]||d<dW[i+1]||d<dW[i-R]||d<dW[i+R]) continue; const key=Math.floor(x/cellS)+','+Math.floor(y/cellS); if(taken.has(key)) continue; taken.add(key); add.push([x,y]); }        // on the middle line of a narrow bit
@@ -6733,27 +6841,39 @@ function generateLayout(seedStr,opt){
     const walkDist=p=>{ const D=new Float32Array(S4*S4).fill(1e9), q=[]; const s0=Math.floor(p[1]*S4)*S4+Math.floor(p[0]*S4); if(!gw[s0]) return D; D[s0]=0; q.push(s0);
       for(let h=0;h<q.length;h++){ const i=q[h], x=i%S4; for(const j of [x>0?i-1:-1,x<S4-1?i+1:-1,i-S4,i+S4]) if(j>=0&&j<S4*S4&&gw[j]&&D[j]>D[i]+1){ D[j]=D[i]+1; q.push(j); } } return D; };
     const nearWall=p=>{ for(let a=0;a<6.28;a+=.52){ if(!G[at([p[0]+Math.cos(a)*.022,p[1]+Math.sin(a)*.022])]) return true; } return false; };
-    const ends=[]; for(let k=0;k<1500&&ends.length<160;k++){ const p=[range(.08,.92),range(.08,.92)]; if(G[at(p)]&&nearWall(p)&&!nearBase(p,.1)&&placed.every(q=>dist(q,p)>.05)) ends.push(p); }
+    const ends=[]; for(let k=0;k<3000&&ends.length<260;k++){ const p=[range(.08,.92),range(.08,.92)]; if(G[at(p)]&&nearWall(p)&&!nearBase(p,.1)&&placed.every(q=>dist(q,p)>.05)) ends.push(p); }
     // open ground round each tunnel mouth (about 2.5 tiles out, and to the sides), so the carve never cuts into another wall
-    const tl=1/(opt.size||64), openEnd=(p,q)=>{ const th=Math.atan2(p[1]-q[1],p[0]-q[0]);
-      for(let a=-1.75;a<=1.75;a+=.35) for(const d of [tl,2.6*tl]){ const u=[p[0]+Math.cos(th+a)*d,p[1]+Math.sin(th+a)*d]; if(u[0]<0||u[1]<0||u[0]>=1||u[1]>=1||!G[at(u)]) return false; } return true; };
-    const used=[];
-    for(let c=0;c<opt.caves;c++){ let bestP=null,bs=0;
-      for(let t=0;t<40;t++){ const p=ends[Math.floor(rnd()*ends.length)]; if(!p) break; const D=walkDist(p);
-        for(const q of ends){ const L0=dist(p,q); if(L0<.16||L0>.38) continue;
+    // each mouth must come out on clear ground the way the map download checks it: the round end of the tunnel and its sides
+    // in the open, at the mouth or a little further out (the download pushes the end out until it is)
+    const tl=1/(opt.size||64), rTs=(opt.size||64)>=128?170:(opt.size||64)>=64?130:100, wu0=1/((opt.size||64)*100), gOK=u=>u[0]>=0&&u[1]>=0&&u[0]<1&&u[1]<1&&G[at(u)];
+    const openEnd=(p,q)=>{ const th=Math.atan2(p[1]-q[1],p[0]-q[0]), cx=Math.cos(th), cy=Math.sin(th);
+      for(let d=0;d<=400;d+=40){ const c=[p[0]+cx*(rTs*.6+d)*wu0,p[1]+cy*(rTs*.6+d)*wu0]; if(!gOK(c)) continue; let ok=true;
+        for(let a=-1.75;a<=1.75&&ok;a+=.35){ const dx=Math.cos(th+a), dy=Math.sin(th+a); if(!gOK([c[0]+dx*(rTs+60)*wu0,c[1]+dy*(rTs+60)*wu0])||!gOK([c[0]+dx*rTs*.55*wu0,c[1]+dy*rTs*.55*wu0])) ok=false; }
+        if(ok) return true; } return false; };
+    const used=[], rT=rTs;   // tunnel size: a little narrower on smaller maps, whose walls are thinner
+    for(let c=0;c<opt.caves;c++){ let bestP=null,bs=0,bestH=null,bh=0;
+      const order=ends.map((p,i)=>[rnd(),p]).sort((u,v)=>u[0]-v[0]).map(u=>u[1]);   // try every mouth, not just a few: good spots are rare on smaller maps
+      for(let t=0;t<order.length;t++){ const p=order[t], D=walkDist(p);
+        for(const q of ends){ const L0=dist(p,q); if(L0<.14||L0>.42) continue;
           let wall=0, flips=0, prev=1; for(let k=1;k<40;k++){ const g0=G[at(lerp(p,q,k/40))]?1:0; if(!g0) wall++; if(g0!==prev) flips++; prev=g0; } if(wall<24||flips!==2) continue;   // through exactly one wall
-          { const nx=-(q[1]-p[1])/L0, ny=(q[0]-p[0])/L0, side=(140+160)/((opt.size||64)*100), inner=1.0*tl/L0; let hole=false;   // solid rock on both sides of the tunnel all the way
+          { const nx=-(q[1]-p[1])/L0, ny=(q[0]-p[0])/L0, side=(rT+60)/((opt.size||64)*100), inner=1.0*tl/L0; let hole=false;   // solid rock on both sides of the tunnel all the way
             for(let k=1;k<80&&!hole;k++){ const t=k/80; if(G[at(lerp(p,q,t))]||G[at(lerp(p,q,Math.max(0,t-inner)))]||G[at(lerp(p,q,Math.min(1,t+inner)))]) continue;
               const c=lerp(p,q,t); for(const sg of [-1,1]){ const u=[c[0]+nx*side*sg,c[1]+ny*side*sg]; if(u[0]<0||u[1]<0||u[0]>=1||u[1]>=1||G[at(u)]) hole=true; } }
-            if(hole) continue; }
+            var holeHit=hole; }
           if(!openEnd(p,q)||!openEnd(q,p)) continue;                                               // each mouth opens onto clear ground
           const wd=D[Math.floor(q[1]*S4)*S4+Math.floor(q[0]*S4)]/S4; if(wd>5) continue;          // must be reachable both ends
           const mid=lerp(p,q,.5); if(dist(mid,rot(mid))<.12) continue;                            // keep the mirrored tunnel separate
           if(used.some(u=>orbit(p).some(v=>dist(u,v)<.08)||orbit(q).some(v=>dist(u,v)<.08))) continue;
-          const sc=wd/L0*(.8+rnd()*.4); if(sc>bs){ bs=sc; bestP=[p,q]; } } }
-      if(!bestP||bs<1.8) break;                                                                   // only where it is a real shortcut
+          const sc=wd/L0*(.8+rnd()*.4); if(holeHit){ if(sc>bh){ bh=sc; bestH=[p,q]; } } else if(sc>bs){ bs=sc; bestP=[p,q]; } } }
+      // nowhere with solid rock all along: take the best wall with a pocket of ground beside it and fill the pocket in, so the tunnel stays inside rock
+      if((!bestP||bs<1.4)&&bestH&&bh>=1.4){ const [p,q]=bestH, L0=dist(p,q), nx=-(q[1]-p[1])/L0, ny=(q[0]-p[0])/L0, sd=(rT+90)/((opt.size||64)*100), save=G.slice();
+        for(let k=1;k<80;k++){ const c=lerp(p,q,k/80); if(G[at(c)]) continue; for(const sg of [-1,1]) for(const f of [.35,.7,1]){ const u=[c[0]+nx*sd*sg*f,c[1]+ny*sd*sg*f]; if(placed.some(z=>orbit(u).some(v=>dist(v,z)<.045))) continue; both(g=>disc(...g(u),sd*.45,0)); } }
+        if(T>2) symAnd();
+        const seen=new Uint8Array(N); fill([at(A)],seen,G); const k0=Math.ceil(R/(opt.size||64)), reach=z=>{ const cx=Math.floor(z[0]*R), cy=Math.floor(z[1]*R); for(let y=Math.max(0,cy-k0);y<=Math.min(R-1,cy+k0);y++) for(let x=Math.max(0,cx-k0);x<=Math.min(R-1,cx+k0);x++) if(seen[y*R+x]) return true; return false; };
+        if(BASES.every(reach)&&objs.every(o=>reach(o.p))&&reach(p)&&reach(q)&&orbit(p).every(reach)&&orbit(q).every(reach)){ bestP=bestH; bs=bh; } else G.set(save); }
+      if(!bestP||bs<1.4) break;                                                                   // only where it is a real shortcut
       const [p,q]=bestP; caveN++;
-      for(let k=0;k<T;k++){ const u=rotK(p,k), v=rotK(q,k); const id=1+Math.floor(rnd()*9e5); objs.push({t:'cave',p:u,link:id,sc:.6},{t:'cave',p:v,link:id,sc:.6}); placed.push(u,v); used.push(u,v); } } }
+      for(let k=0;k<T;k++){ const u=rotK(p,k), v=rotK(q,k); const id=1+Math.floor(rnd()*9e5); objs.push({t:'cave',p:u,link:id,sc:.6,tr:rT,cg:caveN},{t:'cave',p:v,link:id,sc:.6,tr:rT,cg:caveN}); placed.push(u,v); used.push(u,v); } } }
   // ---- no lanes too narrow to walk through (on real maps a path is at least ~3 tiles wide): a sliver of ground thinner
   // than that is filled back in with wall, or, when something can only be reached through it, opened out to a proper width
   const thinFix=()=>{ const tile=R/(opt.size||64), r=1.6*tile, dW=distField(G,true), core=distField(i=>dW[i]>=r), thin=[];
@@ -6780,7 +6900,8 @@ function generateLayout(seedStr,opt){
         for(const [u,v] of L){ const p=rs[u], q=rs[v], d=dist(p,q); if(d>.14) return [lerp(p,q,.04/d),lerp(q,p,.04/d)]; } } return null; };
     for(let round=0;round<16;round++){ const line=seenLine()||mineLine(); if(!line) break; const [p,q]=line; let done=false;
       const dW=distField(G,true);
-      for(const relax of [0,1]) { for(const t of [.5,.44,.56,.38,.62,.32,.68,.26,.74,.2,.8]) { for(const rr of [.07,.055,.045,.035]){ const c=lerp(p,q,t).map(v=>v+J(.01)), r=rr*Math.min(1.2,Math.pow(64/(opt.size||64),.2));
+      // (a set number of lanes: no islands, which would make a new way round; a wall pushed out from the side instead)
+      if(!(opt.lanes===1||smallLanes)) for(const relax of [0,1]) { for(const t of [.5,.44,.56,.38,.62,.32,.68,.26,.74,.2,.8]) { for(const rr of [.07,.055,.045,.035]){ const c=lerp(p,q,t).map(v=>v+J(.01)), r=rr*Math.min(1.2,Math.pow(64/(opt.size||64),.2));
           if(BASES.some(b=>orbit(c).some(cc=>dist(cc,b)<r+(relax?.065:.1)))) continue;
           if(objs.some(o=>orbit(c).some(cc=>dist(cc,o.p)<r+(relax?.03:.035)))) continue;
           if(!relax&&dW[at(c)]<r*R+3.2*tile&&dW[at(c)]>r*R) continue;           // no thin gap left between the island and a wall (joining the wall is fine; a sliver is filled in afterwards)
@@ -6831,6 +6952,64 @@ function generateLayout(seedStr,opt){
   for(const o of objs) if(o.t!=='cave'&&!G[at(o.p)]) both(f=>disc(...f(o.p),.03));   // a mine, gold or flag always keeps ground under it
   if(baseFix()){ losFix(); thinFix(); baseFix(); }
   for(const o of objs) if(o.t!=='cave'&&!G[at(o.p)]) both(f=>disc(...f(o.p),.03));
+  // ---- 1 lane asked for: one way between the bases. A wall island with ground all round it makes a loop (two ways
+  // round it), so each one is joined to the outside wall across its narrowest gap. The island stays, so it still blocks the view.
+  if(opt.lanes===1){ const tile=R/(opt.size||64), rB=Math.max(1.6*tile,2.2)/R;
+    const reachBad=()=>{ const seen=new Uint8Array(N); fill([at(A)],seen,G); const k=Math.ceil(tile*.8);
+      const ok=p=>{ const cx=Math.floor(p[0]*R), cy=Math.floor(p[1]*R); for(let y=Math.max(0,cy-k);y<=Math.min(R-1,cy+k);y++) for(let x=Math.max(0,cx-k);x<=Math.min(R-1,cx+k);x++) if(seen[y*R+x]) return true; return false; };
+      return BASES.filter(b=>!ok(b)).length+objs.filter(o=>!ok(o.p)).length+baseReach().length; };
+    const bad0=reachBad(), reachOK=()=>reachBad()<=bad0;   // a change may not cut anything off that could be reached before
+    const keep=new Uint8Array(N);   // no wall right by a base, mine, gold mine, flag or tunnel mouth
+    for(const b of BASES) for(let i=0;i<N;i++) if(Math.hypot((i%R)/R-b[0],Math.floor(i/R)/R-b[1])<.075) keep[i]=1;
+    for(const o of objs){ const r=(o.t==='cave'?3:2.5)*tile, cx=o.p[0]*R, cy=o.p[1]*R; for(let y=Math.max(0,Math.floor(cy-r));y<=Math.min(R-1,Math.ceil(cy+r));y++) for(let x=Math.max(0,Math.floor(cx-r));x<=Math.min(R-1,Math.ceil(cx+r));x++) if((x-cx)**2+(y-cy)**2<=r*r) keep[y*R+x]=1; }
+    const skip=new Uint8Array(N), tried={};
+    for(let round=0;round<150;round++){
+      // the wall islands: wall not joined to the map's edge
+      const lab=new Int32Array(N).fill(-1); let isl=null;
+      for(let s0=0;s0<N&&!isl;s0++){ if(G[s0]||lab[s0]>=0||skip[s0]) continue; const cells=[s0]; lab[s0]=s0; let edge=false;
+        for(let q=0;q<cells.length;q++){ const i=cells[q], x=i%R; if(x===0||x===R-1||i<R||i>=N-R) edge=true; for(const j of [x>0?i-1:-1,x<R-1?i+1:-1,i-R,i+R]) if(j>=0&&j<N&&!G[j]&&lab[j]<0){ lab[j]=s0; cells.push(j); } }
+        if(!edge) isl={id:s0,cells}; else for(const i of cells) skip[i]=1; }
+      if(!isl) break;
+      // the shortest way across the ground from the island to any other wall (or the map's edge)
+      const prev=new Int32Array(N).fill(-2), Q=[]; let hit=-1;
+      for(const i of isl.cells){ const x=i%R; for(const j of [x>0?i-1:-1,x<R-1?i+1:-1,i-R,i+R]) if(j>=0&&j<N&&G[j]&&prev[j]===-2&&!keep[j]){ prev[j]=-1; Q.push(j); } }
+      for(let q=0;q<Q.length&&hit<0;q++){ const i=Q[q], x=i%R;
+        for(const j of [x>0?i-1:-1,x<R-1?i+1:-1,i-R,i+R]){ if(j<0||j>=N){ hit=i; break; } if(!G[j]){ if(lab[j]!==isl.id){ hit=i; break; } continue; } if(prev[j]===-2&&!keep[j]){ prev[j]=i; Q.push(j); } }
+        if(hit<0&&(x===0||x===R-1||i<R||i>=N-R)) hit=i; }
+      const bad=()=>{ // can't be joined to the outside wall without cutting a base off (the rock in the middle of a mirrored map: joining it on both sides
+        // cuts the ring in two): turn it into open ground instead, so there's no way round it
+        { const save=G.slice(); for(const i of isl.cells){ const q=[(i%R+.5)/R,(Math.floor(i/R)+.5)/R]; for(let k=0;k<(noSym?1:T);k++) G[at(rotK(q,k))]=1; }   // and its turned copies, so it stays fair
+          if(reachOK()) return; G.set(save); }
+        for(const i of isl.cells) skip[i]=1; };
+      const again=()=>{ tried[isl.id]=(tried[isl.id]||0)+1; if(tried[isl.id]>=4) return bad();   // that gap didn't work: try another one
+        const r=Math.ceil(3*tile); for(const [px,py] of path){ const cx=px*R, cy=py*R; for(let y=Math.max(0,Math.floor(cy-r));y<=Math.min(R-1,Math.ceil(cy+r));y++) for(let x=Math.max(0,Math.floor(cx-r));x<=Math.min(R-1,Math.ceil(cx+r));x++) keep[y*R+x]=1; } };
+      if(hit<0){ bad(); continue; }
+      const path=[]; for(let i=hit;i>=0;i=prev[i]) path.push([(i%R+.5)/R,(Math.floor(i/R)+.5)/R]);
+      const save=G.slice(); both(f=>{ for(const p of path) disc(...f(p),rB,0); }); if(T>2) symAnd();
+      if(!reachOK()){ G.set(save); again(); } } }
+  // ---- a set number of lanes on a small map: the walls between the lanes are put back if anything opened them, and any
+  // other rock standing free in the ground (it would make an extra way round) becomes ground. Never under a mine or base.
+  if(smallLanes&&divMask){ const tile=R/(opt.size||64), save=G.slice(), keepOut=new Uint8Array(N);
+    for(const pnt of [...BASES,...objs.map(o=>o.p)]){ const r=(BASES.includes(pnt)?.07*R:2*tile), cx=pnt[0]*R, cy=pnt[1]*R; for(let y=Math.max(0,Math.floor(cy-r));y<=Math.min(R-1,Math.ceil(cy+r));y++) for(let x=Math.max(0,Math.floor(cx-r));x<=Math.min(R-1,Math.ceil(cx+r));x++) if((x-cx)**2+(y-cy)**2<=r*r) keepOut[y*R+x]=1; }
+    const holes=(fillFree)=>{ const sn2=new Uint8Array(N); let n=0; for(let s0=0;s0<N;s0++){ if(G[s0]||sn2[s0]) continue; let edge=false, div=false; const cells=[s0]; sn2[s0]=1;
+        for(let q=0;q<cells.length;q++){ const i=cells[q], x=i%R; if(divMask[i]) div=true; if(x===0||x===R-1||i<R||i>=N-R) edge=true; for(const j of [x>0?i-1:-1,x<R-1?i+1:-1,i-R,i+R]) if(j>=0&&j<N&&!G[j]&&!sn2[j]){ sn2[j]=1; cells.push(j); } }
+        if(!edge){ if(fillFree&&!div) for(const i of cells) G[i]=1; else if(cells.length>N*.002) n++; } } return n; };
+    const k=Math.ceil(tile*.8), reachOK=()=>{ const sn=new Uint8Array(N); fill([at(A)],sn,G); const ok=pnt=>{ const cx=Math.floor(pnt[0]*R), cy=Math.floor(pnt[1]*R); for(let y=Math.max(0,cy-k);y<=Math.min(R-1,cy+k);y++) for(let x=Math.max(0,cx-k);x<=Math.min(R-1,cx+k);x++) if(sn[y*R+x]) return true; return false; };
+      return BASES.every(ok)&&objs.every(o=>ok(o.p)); };
+    const putBack=()=>{ for(let i=0;i<N;i++) if(divMask[i]&&!keepOut[i]) G[i]=0; holes(true); };
+    putBack();
+    if(holes(false)!==lanes-1||!reachOK()){ // a lane shut by something added later (a wall pushed across it, a narrow bit walled up): those come out again
+      const bw=.1*R; for(let i=0;i<N;i++){ const x=i%R, y=(i/R)|0; if(!G[i]&&drawnG[i]&&!divMask[i]&&Math.min(x,y,R-1-x,R-1-y)>bw) G[i]=1; }
+      putBack(); }
+    if(holes(false)!==lanes-1||!reachOK()) G.set(save); }
+  // ---- tunnels: each end must still come out on clear ground after all the changes above, or the download would have to leave it out
+  { const rTs2=(opt.size||64)>=128?170:(opt.size||64)>=64?130:100, wu=1/((opt.size||64)*100), dWt=distField(G,true), slope=R/(opt.size||64)*.9, gok=u=>u[0]>=0&&u[1]>=0&&u[0]<1&&u[1]<1&&G[at(u)]&&dWt[at(u)]>slope;   // ground that isn't on the slope up to a wall
+    const endOK=(p,q)=>{ const th=Math.atan2(p[1]-q[1],p[0]-q[0]), cx=Math.cos(th), cy=Math.sin(th);
+      for(let d=0;d<=400;d+=40){ const c=[p[0]+cx*(rTs2*.6+d)*wu,p[1]+cy*(rTs2*.6+d)*wu]; if(!gok(c)) continue; let ok=true;
+        for(let a2=-1.3;a2<=1.3&&ok;a2+=.26){ const dx=Math.cos(th+a2), dy=Math.sin(th+a2); if(!gok([c[0]+dx*(rTs2*.6+40)*wu,c[1]+dy*(rTs2*.6+40)*wu])) ok=false; } if(ok) return true; } return false; };
+    const L2={}; for(const o of objs) if(o.t==='cave'&&o.link) (L2[o.link]=L2[o.link]||[]).push(o);
+    const drop=new Set(); for(const pr of Object.values(L2)) if(pr.length===2&&(!endOK(pr[0].p,pr[1].p)||!endOK(pr[1].p,pr[0].p))) drop.add(pr[0].cg);   // a tunnel goes for every team, or none
+    if(drop.size){ for(let i=objs.length-1;i>=0;i--) if(objs[i].t==='cave'&&drop.has(objs[i].cg)) objs.splice(i,1); caveN=Math.max(0,caveN-drop.size); } }
   // ---- the look: style, trees and water that go together
   const look=opt.look;
   g=new Float32Array(N); for(let i=0;i<N;i++) g[i]=G[i]; const nearE=boxBlur(g,10);
@@ -6839,7 +7018,7 @@ function generateLayout(seedStr,opt){
   while(want>0&&tries++<8000){ const p=[range(.08,.92),range(.08,.92)], i=at(p);
     if(!G[i]||nearE[i]>.72||nearE[i]<.42||!free(p)) continue;
     const kind=pick(look.trees), n=1+Math.floor(rnd()*3);
-    for(let c=0;c<n&&want>0;c++){ const q=[p[0]+J(.025),p[1]+J(.025)]; if(!G[at(q)]) continue; pair(kind,q,{sc:.62+rnd()*.33}); want--; } }
+    for(let c=0;c<n&&want>0;c++){ const q=[p[0]+J(.025),p[1]+J(.025)]; if(!G[at(q)]||placed.some(z=>dist(z,q)<.007)) continue; pair(kind,q,{sc:.62+rnd()*.33}); want--; } }
   // 0–5 waterfalls/ponds in the walls: mirrored pairs, plus one the same distance from both bases when the count is odd
   const wetW=look.water>=2?[1,3,4]:look.water===1?[3,5,3]:[6,3,1];   // at most 2
   if(layout==='classic') wetW[0]=0;
@@ -6900,7 +7079,9 @@ const NM_TIPS={
     ring:'A loop around the map, sometimes with an open middle',
     caves:'Rough, natural caverns of different sizes joined by uneven passages',
     blocks:'Square rooms joined by straight corridors, bases in the middle of opposite sides',
-    pinwheel:'One big open square split by thin L-shaped walls turning round the middle'},
+    pinwheel:'One big open square split by thin L-shaped walls turning round the middle',
+    alcove:'One big open field with walls in from the edge making pockets, often with mines tucked in them (like ts_mini2). 2 teams, 32×32 or 64×64',
+    spine:'Two long strips, one for each team, joined by a path through the middle (like razz). 2 teams, 32×32 or 64×64'},
   nmTeams:{'':'How many teams the map is made for. The layout is built for that many: every team gets the same share, turned round the middle',
     2:'Two teams, bases facing each other (the usual Savage map)',3:'Three teams, bases in a triangle round the middle, like 3_trillian and 3_unfair',4:'Four teams, bases in the corners, like the 4-team maps'},
   nmSeason:{'':'The time of year the map is set in: picks the style, ground, trees and water to match',
@@ -7029,14 +7210,15 @@ async function newMap(kind){ S.cats.tree=true;   // a new map always starts with
   m.objs=(L.bases||[L.A,L.B]).map(p=>({n:'command_center',x:p[0]*n*100,y:(1-p[1])*n*100,z:0,rot:faceMid(p),sc:.75}));
   setMap(m,{autoTheme:false}); afterMapChange(bm);
   for(let i=0;i<N;i++) paint[i]=L.G[i]?1:-1;
-  icons=thinWaterfalls(L.objs.map(o=>{ const ic=o.t.startsWith('stamp:')?{t:'stamp',k:o.t.slice(6)}:{t:o.t}; return {...ic,x:o.p[0]*R,y:o.p[1]*R,rot:o.rot||0,sc:o.sc||1,src:'user',...(o.link?{link:o.link}:{})}; }));
+  icons=thinWaterfalls(L.objs.map(o=>{ const ic=o.t.startsWith('stamp:')?{t:'stamp',k:o.t.slice(6)}:{t:o.t}; return {...ic,x:o.p[0]*R,y:o.p[1]*R,rot:o.rot||0,sc:o.sc||1,src:'user',...(o.link?{link:o.link}:{}),...(o.tr?{tr:o.tr}:{})}; }));
   m.objs.forEach((o,k)=>icons.push({t:'base',team:k+1,x:o.x/(n*100)*R,y:R-o.y/(n*100)*R,rot:o.rot,sc:1,src:'map',n:'command_center'}));
   genCreatures(L,n,seed);                                                    // creatures beside the paths (shown with the NPC tick box)
   S.title=''; S.name=''; for(const c of ['redstone','gold','flag','tree']) S.cats[c]=true;
   if(!keepStyle){ const ti=THEMES.findIndex(t=>t.name===look.style); if(ti>=0) applyTheme(ti,true); if(mix) remixLook(makeRng(seedNum(seed+'|remix'))); }
   baseKey=null; syncInputs(); buildCatChecks(); updateStatus(); setMode('select'); render(); drawUI();
-  const LN={classic:'favourite-style map',lanes:'lanes',open:'open field',rooms:'rooms & corridors',ring:'ring',caves:'caves',blocks:'square rooms',pinwheel:'L-wall square'};
-  toast(`Seed “${seed}”: ${L.teams}-team ${flavour==='xr'?'XR-style ':''}${look.style} ${LN[L.layout]}${L.layout==='lanes'?` (${L.lanes} lane${L.lanes>1?'s':''})`:''}, ${icons.filter(i=>i.t==='redstone').length} redstone, ${icons.filter(i=>i.t==='gold').length} gold${L.caves?`, ${L.caves*L.teams} tunnels`:''}${opt.caves&&L.caves<opt.caves?' (no room for more caves)':''}. Same seed + settings makes it again.`);
+  const LN={classic:'favourite-style map',lanes:'lanes',open:'open field',rooms:'rooms & corridors',ring:'ring',caves:'caves',blocks:'square rooms',pinwheel:'L-wall square',alcove:'walled field',spine:'bars & spine'};
+  const lNote=opt.layout!=='random'&&L.layout!==opt.layout?` (${LN[opt.layout]} doesn't work with ${L.teams} teams, so it picked ${LN[L.layout]})`:'';
+  toast(`Seed “${seed}”: ${L.teams}-team ${flavour==='xr'?'XR-style ':''}${look.style} ${LN[L.layout]}${L.layout==='lanes'?` (${L.lanes} lane${L.lanes>1?'s':''})`:''}${lNote}, ${icons.filter(i=>i.t==='redstone').length} redstone, ${icons.filter(i=>i.t==='gold').length} gold${L.caves?`, ${L.caves*L.teams} tunnels`:''}${opt.caves&&L.caves<opt.caves?(L.caves?' (no room for more tunnels)':' (no room for a tunnel on this one: try another seed or a bigger map)'):''}. Same seed + settings makes it again.`);
 }
 $('#wNew').onclick=e=>{ e.stopPropagation(); $('#newMapBtn').click(); };
 $('#wDice').onclick=e=>{ e.stopPropagation(); $('#quickGenBtn').click(); };
@@ -7049,7 +7231,10 @@ $('#quickGenBtn').addEventListener('click',()=>showUploads(null)); $('#quickGenB
 $('#newClose').onclick=()=>$('#newModal').classList.remove('open');
 $('#newModal').addEventListener('click',e=>{ if(e.target.id==='newModal') $('#newModal').classList.remove('open'); else e.stopPropagation(); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') $('#newModal').classList.remove('open'); });
-for(const b of $$('[data-nsize]')) b.onclick=()=>{ nmSize=+b.dataset.nsize; $$('[data-nsize]').forEach(x=>x.classList.toggle('on',x===b)); };
+// 32×32 maps have room for 3 lanes at most: 4 and 5 are greyed out there
+function nmLaneCap(){ const sel=$('#nmLanes'); if(!sel) return; const cap=nmSize<64?3:5; for(const o of sel.options){ const v=+o.value; o.disabled=v>cap; o.title=v>cap?'Not enough room on a 32×32 map':''; } if(+sel.value>cap) sel.value=String(cap); }
+for(const b of $$('[data-nsize]')) b.onclick=()=>{ nmSize=+b.dataset.nsize; $$('[data-nsize]').forEach(x=>x.classList.toggle('on',x===b)); nmLaneCap(); };
+nmLaneCap();
 
 $('#nmDice').onclick=()=>{ $('#nmSeed').value=randomSeed(); };
 // a redstone count to suit the teams and size, from real maps (2 teams about 3 per base; 3 teams 3 each; 4 teams 2 each and one in the middle)
