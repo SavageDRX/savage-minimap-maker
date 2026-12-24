@@ -516,6 +516,13 @@ body.ph-open .subbar{display:none}
 .subbar .hdr-acts .tool{padding:6px 9px}
 .railcol #tools .tool{min-height:48px}
 
+.dc-on{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--text)}
+.dc-seg{display:flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.dc-seg button{flex:1;padding:7px 4px;background:var(--panel2);border:0;color:var(--mute);font:500 12.5px Inter,sans-serif;cursor:var(--cur,pointer)}
+.dc-seg button+button{border-left:1px solid var(--line)}
+.dc-seg button.on{background:var(--accent);color:var(--onacc)}
+.optcol #sub-tunnel{gap:10px}
+
 </style>
 </head>
 <body>
@@ -7422,10 +7429,10 @@ $('#nmGen').onclick=()=>{ $('#newModal').classList.remove('open'); newMap('gen')
   const $i=id=>document.getElementById(id), uiCv=$i('ui');
   if(!uiCv||typeof R==='undefined') return;
   const mk=()=>{ const c=document.createElement('canvas'); c.width=c.height=R; return c; };
-  const CA=mk(), CB=mk(), CC=mk(), CO=mk(), LIVE=mk(), LMK=mk(), MK=mk(), TMP=mk();   // ground-only paint, free paint, paths, ground paint clipped, live stroke, masks, scratch
+  const CA=mk(), CB=mk(), CC=mk(), CO=mk(), CD=mk(), CE=mk(), LIVE=mk(), LMK=mk(), MK=mk(), TMP=mk();   // ground paint, free paint, paths, ground paint clipped, background paint (raw, clipped), live stroke, masks, scratch
   const X=c=>c.getContext('2d');
   let DECO=[], live=null, dirty=true, clipDirty=true, lastFM=null, lastShade=null, lastHT=null, groundCan=null, shadeCan=null;
-  const TOOL={tex:null,op:85,soft:55,sc:100,clip:true,hills:true};
+  const TOOL={tex:null,op:85,soft:55,sc:100,on:1,hills:true};   // on: 1 walkable ground, 2 background, 0 anywhere
   const SC={on:false,sp:16,vary:25,turn:false,ground:true};
   const PSTY={
     dirt:  {name:'Dirt road', kind:'tex',  tex:'western_ng_dirt',       sc:60, edge:'#2e2010', w:10},
@@ -7461,7 +7468,7 @@ $('#nmGen').onclick=()=>{ $('#newModal').classList.remove('open'); newMap('gen')
   function colour(it,mask,clip){ const t=X(TMP), pt=pattern(t,it.k,it.sc); if(!pt) return null;
     t.globalCompositeOperation='source-over'; t.globalAlpha=1; t.clearRect(0,0,R,R); t.fillStyle=pt; t.fillRect(0,0,R,R);
     if(it.hl){ const sc=shadeImg(); if(sc){ t.globalCompositeOperation='soft-light'; t.drawImage(sc,0,0); } }
-    t.globalCompositeOperation='destination-in'; t.drawImage(mask,0,0); if(clip) t.drawImage(ground(),0,0); t.globalCompositeOperation='source-over'; return TMP; }
+    t.globalCompositeOperation='destination-in'; t.drawImage(mask,0,0); if(clip===1) t.drawImage(ground(),0,0); if(clip===2){ t.globalCompositeOperation='destination-out'; t.drawImage(ground(),0,0); } t.globalCompositeOperation='source-over'; return TMP; }
   function eraseInto(cv,mask,op){ const g=X(cv); g.save(); g.globalCompositeOperation='destination-out'; g.globalAlpha=op; g.drawImage(mask,0,0); g.restore(); }
 
   // ---------- paths ----------
@@ -7474,7 +7481,7 @@ $('#nmGen').onclick=()=>{ $('#newModal').classList.remove('open'); newMap('gen')
     g.save(); g.lineCap='round'; g.lineJoin='round';
     if(st.kind==='tex'){ g.globalAlpha=.55; g.strokeStyle=st.edge; g.lineWidth=w+3; trace(g,q); g.stroke(); g.globalAlpha=1;
       const m=X(MK); m.clearRect(0,0,R,R); m.save(); m.lineCap='round'; m.lineJoin='round'; m.strokeStyle='#000'; m.lineWidth=w; trace(m,q); m.stroke(); m.restore();
-      const c=colour({k:st.tex,sc:st.sc,hl:true},MK,false); if(c) g.drawImage(c,0,0); else { g.strokeStyle='#7a6142'; g.lineWidth=w; trace(g,q); g.stroke(); } }
+      const c=colour({k:st.tex,sc:st.sc,hl:true},MK,0); if(c) g.drawImage(c,0,0); else { g.strokeStyle='#7a6142'; g.lineWidth=w; trace(g,q); g.stroke(); } }
     else if(st.kind==='water'){ g.strokeStyle='rgba(236,226,190,.55)'; g.lineWidth=w+4; trace(g,q); g.stroke();
       g.strokeStyle=S.waterCol||'#2f5d7a'; g.lineWidth=w; trace(g,q); g.stroke();
       g.strokeStyle='rgba(255,255,255,.16)'; g.lineWidth=Math.max(1,w*.35); trace(g,q); g.stroke(); }
@@ -7485,22 +7492,24 @@ $('#nmGen').onclick=()=>{ $('#newModal').classList.remove('open'); newMap('gen')
         if(Math.hypot(p.x-a[0]-dx*u,p.y-a[1]-dy*u)<lim) return i; } } return -1; }
 
   // ---------- the layer ----------
-  function rebuild(){ for(const c of [CA,CB,CC]) X(c).clearRect(0,0,R,R);
+  const layerOf=it=>it.cl===1?CA:it.cl===2?CD:CB;
+  function rebuild(){ for(const c of [CA,CB,CC,CD]) X(c).clearRect(0,0,R,R);
     for(const it of DECO){ if(it.y==='line'){ drawPath(it,CC); continue; } const m=maskOf(it,MK);
-      if(it.er){ eraseInto(CA,m,it.op/100); eraseInto(CB,m,it.op/100); continue; }
-      const c=colour(it,m,false); if(!c) continue; const g=X(it.cl?CA:CB); g.save(); g.globalAlpha=it.op/100; g.drawImage(c,0,0); g.restore(); }
+      if(it.er){ eraseInto(CA,m,it.op/100); eraseInto(CB,m,it.op/100); eraseInto(CD,m,it.op/100); continue; }
+      const c=colour(it,m,0); if(!c) continue; const g=X(layerOf(it)); g.save(); g.globalAlpha=it.op/100; g.drawImage(c,0,0); g.restore(); }
     dirty=false; clipDirty=true; }
   window.decoDraw=function(ctx){ if(!DECO.length&&!live) return;
     if(!dirty&&DECO.some(it=>it.hl)&&(lastShade!==shade||lastHT!==S.hillT)) dirty=true;
     if(dirty) rebuild();
-    if(clipDirty||lastFM!==finalMask){ const o=X(CO); o.clearRect(0,0,R,R); o.drawImage(CA,0,0); o.globalCompositeOperation='destination-in'; o.drawImage(ground(),0,0); o.globalCompositeOperation='source-over'; clipDirty=false; }
-    ctx.drawImage(CO,0,0); ctx.drawImage(CB,0,0); ctx.drawImage(CC,0,0); if(live&&live.y!=='scatter') ctx.drawImage(LIVE,0,0); };
+    if(clipDirty||lastFM!==finalMask){ const gm=ground(), o=X(CO), e=X(CE); o.clearRect(0,0,R,R); o.drawImage(CA,0,0); o.globalCompositeOperation='destination-in'; o.drawImage(gm,0,0); o.globalCompositeOperation='source-over';
+      e.clearRect(0,0,R,R); e.drawImage(CD,0,0); e.globalCompositeOperation='destination-out'; e.drawImage(gm,0,0); e.globalCompositeOperation='source-over'; clipDirty=false; }
+    ctx.drawImage(CE,0,0); ctx.drawImage(CO,0,0); ctx.drawImage(CB,0,0); ctx.drawImage(CC,0,0); if(live&&live.y!=='scatter') ctx.drawImage(LIVE,0,0); };
   window.decoClear=function(){ DECO=[]; live=null; dirty=true; };
   window.decoSave=function(){ return DECO.length?DECO:undefined; };
   window.decoLoad=function(d){ DECO=[]; dirty=true; if(!Array.isArray(d)) return;
     const pts=a=>(Array.isArray(a)?a:[]).slice(0,6000).filter(q=>Array.isArray(q)&&q.length===2&&q.every(v=>typeof v==='number'&&isFinite(v))).map(q=>[clamp(q[0],-50,R+50),clamp(q[1],-50,R+50)]);
     for(const it of d.slice(0,4000)){ if(!it||typeof it!=='object') continue;
-      if(it.y==='tex'&&typeof it.k==='string'&&Object.prototype.hasOwnProperty.call(DRX_TEXIDX,it.k)) DECO.push({y:'tex',k:it.k,r:num(it.r,1,120,18),op:num(it.op,1,100,85),soft:num(it.soft,0,100,55),sc:num(it.sc,10,800,100),cl:it.cl?1:0,hl:it.hl?1:0,er:it.er?1:0,p:pts(it.p)});
+      if(it.y==='tex'&&typeof it.k==='string'&&Object.prototype.hasOwnProperty.call(DRX_TEXIDX,it.k)) DECO.push({y:'tex',k:it.k,r:num(it.r,1,120,18),op:num(it.op,1,100,85),soft:num(it.soft,0,100,55),sc:num(it.sc,10,800,100),cl:it.cl===2?2:it.cl?1:0,hl:it.hl?1:0,er:it.er?1:0,p:pts(it.p)});
       else if(it.y==='tex'&&it.er) DECO.push({y:'tex',k:'',r:num(it.r,1,120,18),op:num(it.op,1,100,100),soft:num(it.soft,0,100,55),sc:100,cl:0,hl:0,er:1,p:pts(it.p)});
       else if(it.y==='line'&&Object.prototype.hasOwnProperty.call(PSTY,it.st)) DECO.push({y:'line',st:it.st,w:num(it.w,1,60,10),p:pts(it.p)}); } };
 
@@ -7517,12 +7526,15 @@ $('#nmGen').onclick=()=>{ $('#newModal').classList.remove('open'); newMap('gen')
   const texBox=document.createElement('div'); texBox.className='subtools'; texBox.id='sub-texture'; texBox.style.display='none';
   texBox.innerHTML=`<input type="search" id="dcFind" placeholder="Find a texture: grass, snow, rock…" autocomplete="off"><div id="dcTex" class="dc-tex"></div><div class="dc-name" id="dcName">Loading the game's textures…</div>`
     +sl('dcSz','Brush size',3,80)+sl('dcOp','Opacity',5,100)+sl('dcSoft','Softness',0,100)+sl('dcSc','Texture size',25,400)
-    +ck('dcClip','Only on walkable ground',true)+ck('dcHills',"Keep the hills' shading",true)
+    +`<div class="dc-on"><span>Paint on</span><div class="dc-seg" id="dcOn" role="group" aria-label="Paint on"><button type="button" data-on="1">Ground</button><button type="button" data-on="2">Background</button><button type="button" data-on="0">Anywhere</button></div></div>`+ck('dcHills',"Keep the hills' shading",true)
     +`<p class="hint">Right-drag rubs paint out · <kbd>[</kbd> <kbd>]</kbd> resize · Ctrl+Z undoes a stroke. Paint shows on the minimap picture; to paint the real ground, use the Map Editor.</p><button class="btn" id="dcClear" type="button">Clear all paint</button>`;
   const pathBox=document.createElement('div'); pathBox.className='subtools'; pathBox.id='sub-paths'; pathBox.style.display='none';
   pathBox.innerHTML=`<div class="dc-styles" id="pthStyles"></div>`+sl('pthW','Width',2,40)
     +`<p class="hint">Drag to draw a path. It smooths itself out. Right-click a path to delete it · <kbd>[</kbd> <kbd>]</kbd> width.</p><button class="btn" id="pthClear" type="button">Clear all paths</button>`;
   if(subSel){ subSel.after(pathBox); subSel.after(texBox); }
+  const tunBox=document.createElement('div'); tunBox.className='subtools'; tunBox.id='sub-tunnel'; tunBox.style.display='none';
+  tunBox.innerHTML=sl('tunSz','Tunnel size',85,170)+`<p class="hint">New tunnels use this size. Wider ones are easier to walk through.</p>`;
+  if(subSel) subSel.after(tunBox);
   const scat=document.createElement('div'); scat.className='dc-scat'; scat.id='scatBox';
   scat.innerHTML=ck('scOn','Scatter: brush lots of them at once',false)+`<div id="scOpts" hidden>`+sl('scSz','Brush size',3,80)+sl('scSp','Spacing',6,60)+sl('scVar','Size variety',0,60)
     +ck('scTurn','Turn each one randomly',false)+ck('scGround','Only on walkable ground',true)+`<p class="hint">Drag over the map to scatter the icon you're placing. Right-drag removes that kind of icon.</p></div>`;
@@ -7534,9 +7546,14 @@ $('#nmGen').onclick=()=>{ $('#newModal').classList.remove('open'); newMap('gen')
   bindSl('dcOp',()=>TOOL.op,v=>TOOL.op=v,v=>v+'%'); bindSl('dcSoft',()=>TOOL.soft,v=>TOOL.soft=v,v=>v+'%'); bindSl('dcSc',()=>TOOL.sc,v=>TOOL.sc=v,v=>v+'%');
   const showScSz=bindSl('scSz',()=>brush,v=>setBrush(v),v=>v+'px');
   bindSl('scSp',()=>SC.sp,v=>SC.sp=v,v=>v+'px'); bindSl('scVar',()=>SC.vary,v=>SC.vary=v,v=>'±'+v+'%');
+  const caveIn=document.querySelector('[data-k="caveRad"]');
+  const showTun=bindSl('tunSz',()=>clamp(Math.round(+S.caveRad||170),85,170),v=>{ v=Math.round(v/5)*5; if(caveIn){ caveIn.value=v; caveIn.dispatchEvent(new Event('input',{bubbles:true})); } else S.caveRad=v; },v=>v);
+  { const ti=$i('tunSz'); if(ti) ti.step=5; }
   const showW=bindSl('pthW',()=>PATH.w[PATH.st],v=>PATH.w[PATH.st]=v,v=>v+'px');
   const onCk=(id,f)=>{ const el=$i(id); if(el) el.addEventListener('change',()=>f(el.checked)); };
-  onCk('dcClip',v=>TOOL.clip=v); onCk('dcHills',v=>TOOL.hills=v); onCk('scTurn',v=>SC.turn=v); onCk('scGround',v=>SC.ground=v);
+  const markOn=()=>document.querySelectorAll('#dcOn [data-on]').forEach(b=>{ const on=+b.dataset.on===TOOL.on; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false'); });
+  document.querySelectorAll('#dcOn [data-on]').forEach(b=>b.onclick=()=>{ TOOL.on=+b.dataset.on; markOn(); }); markOn();
+  onCk('dcHills',v=>TOOL.hills=v); onCk('scTurn',v=>SC.turn=v); onCk('scGround',v=>SC.ground=v);
   onCk('scOn',v=>{ SC.on=v; $i('scOpts').hidden=!v; drawUI(); });
 
   // texture picker: the same list of the game's ground textures as the Map Editor's Paint
@@ -7565,6 +7582,7 @@ $('#nmGen').onclick=()=>{ $('#newModal').classList.remove('open'); newMap('gen')
   if(placeBtn){ const bp=mkTool('paths','Paths','Draw roads, rivers and footpaths','M4 20c4-1 4-6 8-7s5-6 8-9M4 20h.01M20 4h.01'); placeBtn.after(bp);
     placeBtn.after(mkTool('texture','Paint','Paint the game\'s ground textures onto the minimap','M18 3l3 3-9.5 9.5-3-3zM8.5 12.5 6 15c-2 0-3 1.5-3 3.5V21h2.5c2 0 3.5-1 3.5-3l2.5-2.5')); }
   const _sm=setMode; setMode=function(m){ _sm(m); texBox.style.display=m==='texture'?'flex':'none'; pathBox.style.display=m==='paths'?'flex':'none';
+    tunBox.style.display=m==='tunnel'?'flex':'none'; if(m==='tunnel') showTun();
     if(m==='texture'){ buildTex(); showSz(); } if(m==='paths') showW(); if(m==='place') showScSz(); drawUI(); };
 
   // ---------- pointer ----------
@@ -7585,9 +7603,9 @@ $('#nmGen').onclick=()=>{ $('#newModal').classList.remove('open'); newMap('gen')
     const p=pt(e), q=[Math.round(p.x*10)/10,Math.round(p.y*10)/10];
     if(mode==='texture'){ if(e.button===0&&!TOOL.tex) return toast('Pick a texture first');
       uiCv.setPointerCapture(e.pointerId); pushUndo(); const er=e.button===2;
-      live={y:'tex',k:er?'':TOOL.tex,r:brush,op:er?100:TOOL.op,soft:TOOL.soft,sc:TOOL.sc,cl:TOOL.clip?1:0,hl:TOOL.hills?1:0,er:er?1:0,p:[q]};
+      live={y:'tex',k:er?'':TOOL.tex,r:brush,op:er?100:TOOL.op,soft:TOOL.soft,sc:TOOL.sc,cl:TOOL.on,hl:TOOL.hills?1:0,er:er?1:0,p:[q]};
       const m=X(LMK); m.clearRect(0,0,R,R); dabLine(m,q,q,live.r,live.soft);
-      if(er){ const tm=X(MK); tm.clearRect(0,0,R,R); dabLine(tm,q,q,live.r,live.soft); eraseInto(CA,MK,1); eraseInto(CB,MK,1); clipDirty=true; } else liveTex(); redraw(); return; }
+      if(er){ const tm=X(MK); tm.clearRect(0,0,R,R); dabLine(tm,q,q,live.r,live.soft); eraseInto(CA,MK,1); eraseInto(CB,MK,1); eraseInto(CD,MK,1); clipDirty=true; } else liveTex(); redraw(); return; }
     if(mode==='paths'){ if(e.button===2){ const i=pathAt(p); if(i<0) return; pushUndo(); DECO.splice(i,1); dirty=true; render(); toast('Path deleted (Ctrl+Z to undo)'); return; }
       uiCv.setPointerCapture(e.pointerId); live={y:'line',st:PATH.st,w:PATH.w[PATH.st],p:[q]}; X(LIVE).clearRect(0,0,R,R); drawPath(live,LIVE); redraw(); return; }
     uiCv.setPointerCapture(e.pointerId); pushUndo(); live={y:'scatter',er:e.button===2,n:0,last:p}; live.er?unscatterAt(p):scatterAt(p); render(); },true);
@@ -7596,14 +7614,14 @@ $('#nmGen').onclick=()=>{ $('#newModal').classList.remove('open'); newMap('gen')
     const l=live.p[live.p.length-1], q=[Math.round(p.x*10)/10,Math.round(p.y*10)/10]; if(Math.hypot(q[0]-l[0],q[1]-l[1])<(live.y==='line'?2:1)) return;
     live.p.push(q); if(live.p.length>6000) return;
     if(live.y==='tex'){ dabLine(X(LMK),l,q,live.r,live.soft);
-      if(live.er){ const tm=X(MK); tm.clearRect(0,0,R,R); dabLine(tm,l,q,live.r,live.soft); eraseInto(CA,MK,1); eraseInto(CB,MK,1); clipDirty=true; } else liveTex(); }
+      if(live.er){ const tm=X(MK); tm.clearRect(0,0,R,R); dabLine(tm,l,q,live.r,live.soft); eraseInto(CA,MK,1); eraseInto(CB,MK,1); eraseInto(CD,MK,1); clipDirty=true; } else liveTex(); }
     else { X(LIVE).clearRect(0,0,R,R); drawPath(live,LIVE); }
     redraw(); },true);
   const finish=()=>{ if(!live) return; const it=live; live=null; X(LIVE).clearRect(0,0,R,R);
     if(it.y==='scatter'){ if(!it.n) undoStack.pop(); else toast(it.er?`Removed ${it.n} (Ctrl+Z to undo)`:`Scattered ${it.n} (Ctrl+Z to undo)`); render(); return; }
     if(it.y==='line'){ let L=0; for(let k=1;k<it.p.length;k++) L+=Math.hypot(it.p[k][0]-it.p[k-1][0],it.p[k][1]-it.p[k-1][1]); if(L<4){ render(); return; }
       pushUndo(); it.p=tunSimplify(it.p,.6); DECO.push(it); drawPath(it,CC); }
-    else { DECO.push(it); if(!it.er){ const c=colour(it,LMK,false); if(c){ const g=X(it.cl?CA:CB); g.save(); g.globalAlpha=it.op/100; g.drawImage(c,0,0); g.restore(); clipDirty=true; } else dirty=true; } }
+    else { DECO.push(it); if(!it.er){ const c=colour(it,LMK,0); if(c){ const g=X(layerOf(it)); g.save(); g.globalAlpha=it.op/100; g.drawImage(c,0,0); g.restore(); clipDirty=true; } else dirty=true; } }
     autoDirty=true; render(); };
   uiCv.addEventListener('pointerup',finish,true); uiCv.addEventListener('pointercancel',finish,true);
   window.addEventListener('keydown',e=>{ if(mode!=='paths'||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||'')) return;
@@ -7687,6 +7705,8 @@ $('#nmGen').onclick=()=>{ $('#newModal').classList.remove('open'); newMap('gen')
       b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+P.d+'"/></svg>'+P.label;
       b.addEventListener('click',()=>showPanel(panel===P.id?null:P.id)); tools.insertBefore(b,gap);
     }
+    // Style sits right under Move
+    const mv=tools.querySelector('[data-mode="select"]'), stb=tools.querySelector('[data-panel="style"]'); if(mv&&stb) mv.after(stb);
   }
   function showPanel(id){ panel=id&&views[id]?id:null;
     if(toolView) toolView.hidden=!!panel;
