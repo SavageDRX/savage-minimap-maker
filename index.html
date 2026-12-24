@@ -365,7 +365,7 @@ body.ph-open .hdr-acts{display:none}
 #projPop{top:calc(100% + 6px)}
 
 /* four columns: tools · options · map · style */
-.wrap{flex:1;min-height:0;display:grid;grid-template-columns:70px 290px minmax(0,1fr) 360px;gap:0;padding:0;align-items:stretch;justify-content:stretch}
+.wrap{flex:1;min-height:0;display:grid;grid-template-columns:70px 320px minmax(0,1fr);gap:0;padding:0;align-items:stretch;justify-content:stretch}
 .railcol{background:var(--deep);border-right:1px solid var(--line);overflow-y:auto;overflow-x:visible;padding:8px 0}
 .railcol #tools{flex-direction:column;flex-wrap:nowrap;align-items:center;gap:4px;margin:0;height:100%}
 .railcol #tools>[data-help]{order:-1;margin:0 0 2px}
@@ -416,11 +416,11 @@ body.ph-open .hdr-acts{display:none}
 .rightcol{background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;gap:0;scrollbar-width:thin}
 .rightcol>.card{border:0;border-radius:0;background:transparent;padding:14px}
 .rightcol>.card>.opt-head{margin-bottom:12px}
-.rightcol .row:has(select){flex-wrap:wrap}
-.rightcol .row:has(select) label.t{flex:1 1 auto!important;width:auto!important;min-width:0}
-.rightcol .row:has(select) select{order:5;flex:1 1 100%!important}
-.rightcol .ctl{grid-template-columns:118px 1fr 40px}
-.rightcol .ctl.two{grid-template-columns:118px 1fr}
+.optview .row:has(select){flex-wrap:wrap}
+.optview .row:has(select) label.t{flex:1 1 auto!important;width:auto!important;min-width:0}
+.optview .row:has(select) select{order:5;flex:1 1 100%!important}
+.optview .ctl{grid-template-columns:118px 1fr 40px}
+.optview .ctl.two{grid-template-columns:118px 1fr}
 
 /* the 3D map editor sits under the same top bar */
 #photoMode{top:var(--hdr)}
@@ -430,7 +430,7 @@ body.ph-open .hdr-acts{display:none}
 #phView,#phView2{top:50px;height:calc(100% - 50px)}
 #phTerPanel{left:0;top:50px;bottom:0;max-height:none;width:290px;border-radius:0;border-width:0 1px 0 0;box-shadow:none}
 
-@media (max-width:1180px){.wrap{grid-template-columns:70px 260px minmax(0,1fr) 330px}header h1{font-size:13px}#socBtn,#projWrap{display:none}}
+@media (max-width:1180px){.wrap{grid-template-columns:70px 290px minmax(0,1fr)}header h1{font-size:13px}#socBtn,#projWrap{display:none}}
 @media (max-width:980px){
   body{height:auto;overflow:auto;display:block}
   header{flex-wrap:wrap;height:auto;padding:8px 12px}
@@ -453,6 +453,23 @@ body.nomap #welcome .wcard{max-width:420px;padding:26px 26px 20px}
 body.nomap #welcome h2{font-size:24px}
 body.nomap #zoomBox{display:none}
 @media (max-width:980px){body.nomap .stage .canvasbox{height:calc(100vh - var(--hdr))}}
+
+/* style settings live in the left panel: one tool-strip button per section */
+.wrap>.rightcol{display:none}
+.optview{display:flex;flex-direction:column;gap:12px;flex:1;min-height:0}
+.optview[hidden]{display:none}
+.optview>details{border:0;padding:0;margin:0}
+.optview>details>summary{display:none}
+.optview .startbtns{margin:0}
+.optview .row{margin-bottom:0}
+#optIcons[hidden]{display:none}
+#optIcons details{border-top:1px solid var(--line);padding-top:8px}
+.railcol .railsep{width:36px;height:1px;background:var(--line);margin:6px 0;flex:none}
+body.panel-open .railcol #tools .tool.on:not(.panelbtn){background:transparent;color:var(--accent2);border-color:transparent;box-shadow:inset 3px 0 0 var(--accent)}
+.railcol #tools .panelbtn svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.optview>*{flex-shrink:0}
+#optIcons>details>summary{display:none}
+#optIcons>details>.ctl.two:first-of-type,#optIcons>details>.ctl.two:first-of-type+p.hint{display:none}
 
 </style>
 </head>
@@ -7378,10 +7395,55 @@ $('#nmGen').onclick=()=>{ $('#newModal').classList.remove('open'); newMap('gen')
     tunnel:'Drag across a wall to draw a tunnel under it. Pick a tunnel with Move to change its size.',
     place:''
   };
+  // ---- move the style sections into the left panel, each opened by a tool-strip button
+  const rc=document.querySelector('.rightcol>.card'), optcol=document.querySelector('.optcol'), tools=$i('tools');
+  const views={}; let toolView=null, iconsBox=null, panel=null;
+  const PANELS=[
+    {id:'style',label:'Style',title:'Map & style',d:'M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-2 0-3 3 0 4-1 3-3 3-5c0-4-4-7-9-7zM7.5 11.5h.01M10 7.5h.01M15 7.5h.01'},
+    {id:'area',label:'Area',title:'Playable area',sec:'Playable area',d:'M3 7h18v10H3zM3 12h18M9 7v5M15 12v5'},
+    {id:'look',label:'Shading',title:'Look & shading',sec:'Look',d:'M12 3v18M12 3a9 9 0 0 0 0 18M5 8h7M4 12h8M5 16h7'},
+    {id:'props',label:'Props',title:'Props',sec:'Props',d:'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5'},
+    {id:'text',label:'Text',title:'Title & credit',sec:'Title',d:'M5 5h14M12 5v14M9 19h6'},
+    {id:'export',label:'Export',title:'Export',sec:'Export',d:'M12 3v12M7 10l5 5 5-5M4 21h16'}
+  ];
+  if(rc&&optcol&&tools){
+    const head=optcol.querySelector('.opt-head');
+    toolView=document.createElement('div'); toolView.className='optview'; toolView.id='optToolView';
+    [...optcol.children].filter(c=>c!==head).forEach(c=>toolView.appendChild(c));
+    optcol.appendChild(toolView);
+    const dets=[...rc.querySelectorAll(':scope>details')];
+    const det=n=>dets.find(d=>{ const sm=d.querySelector(':scope>summary'); return sm&&sm.textContent.trim().toLowerCase().startsWith(n.toLowerCase()); });
+    const keepOpen=d=>{ d.open=true; d.addEventListener('toggle',()=>{ if(!d.open) d.open=true; }); };
+    // icon settings sit under the Icons tool
+    const ic=det('Icons'); if(ic){ iconsBox=document.createElement('div'); iconsBox.id='optIcons'; keepOpen(ic); iconsBox.appendChild(ic);
+      const st=toolView.querySelector('.statusrow'); toolView.insertBefore(iconsBox,st||null); }
+    const gap=tools.querySelector('.railgap'), sep=document.createElement('span'); sep.className='railsep'; tools.insertBefore(sep,gap);
+    for(const P of PANELS){
+      const v=document.createElement('div'); v.className='optview'; v.hidden=true; v.dataset.panel=P.id;
+      if(P.sec){ const d=det(P.sec); if(!d) continue; keepOpen(d); v.appendChild(d); }
+      else [...rc.children].filter(c=>c.tagName!=='DETAILS'&&!c.classList.contains('opt-head')).forEach(c=>v.appendChild(c));
+      optcol.appendChild(v); views[P.id]=v;
+      const b=document.createElement('button'); b.type='button'; b.className='tool panelbtn'; b.dataset.panel=P.id; b.title=P.title;
+      b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+P.d+'"/></svg>'+P.label;
+      b.addEventListener('click',()=>showPanel(panel===P.id?null:P.id)); tools.insertBefore(b,gap);
+    }
+  }
+  function showPanel(id){ panel=id&&views[id]?id:null;
+    if(toolView) toolView.hidden=!!panel;
+    for(const k in views) views[k].hidden=k!==panel;
+    document.querySelectorAll('#tools .panelbtn').forEach(b=>{ const on=b.dataset.panel===panel; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false'); });
+    document.body.classList.toggle('panel-open',!!panel);
+    syncTool(); }
   const title=$i('optTitle'), note=$i('optNote'), modes=[...document.querySelectorAll('#tools [data-mode]')];
-  function syncTool(){ const b=modes.find(x=>x.classList.contains('on')); if(!b||!title) return;
-    title.textContent=b.textContent.trim()||'Tools'; if(note) note.textContent=NOTES[b.dataset.mode]||''; }
-  modes.forEach(b=>new MutationObserver(syncTool).observe(b,{attributes:true,attributeFilter:['class']}));
+  let lastMode=null;
+  function syncTool(){ const b=modes.find(x=>x.classList.contains('on')); if(!title) return;
+    if(panel){ const P=PANELS.find(x=>x.id===panel); title.textContent=P?P.title:''; return; }
+    if(!b) return; title.textContent=b.textContent.trim()||'Tools'; if(note) note.textContent=NOTES[b.dataset.mode]||'';
+    if(iconsBox) iconsBox.hidden=b.dataset.mode!=='place'; }
+  function modeChanged(){ const b=modes.find(x=>x.classList.contains('on')), m=b&&b.dataset.mode;
+    if(m!==lastMode){ lastMode=m; if(panel){ showPanel(null); return; } } syncTool(); }
+  modes.forEach(b=>{ new MutationObserver(modeChanged).observe(b,{attributes:true,attributeFilter:['class']}); b.addEventListener('click',()=>{ if(panel) showPanel(null); }); });
+  lastMode=(modes.find(x=>x.classList.contains('on'))||{}).dataset?.mode||null;
   syncTool();
   // start screen: while the welcome card shows, it fills the page and the panels are hidden
   const wel=$i('welcome');
