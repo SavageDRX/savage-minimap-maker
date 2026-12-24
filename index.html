@@ -444,6 +444,16 @@ body.ph-open .hdr-acts{display:none}
   #photoMode{top:0}
 }
 
+/* start screen: no map yet, so the welcome card fills the page and the panels wait */
+body.nomap .railcol,body.nomap .optcol,body.nomap .rightcol,body.nomap .hdr-acts{display:none}
+body.nomap .wrap{grid-template-columns:minmax(0,1fr)}
+body.nomap .stage{padding:0;container-type:normal;background:none}
+body.nomap .stage .canvasbox{width:100%;height:100%;max-width:none;max-height:none;aspect-ratio:auto;border-radius:0;box-shadow:none}
+body.nomap #welcome .wcard{max-width:420px;padding:26px 26px 20px}
+body.nomap #welcome h2{font-size:24px}
+body.nomap #zoomBox{display:none}
+@media (max-width:980px){body.nomap .stage .canvasbox{height:calc(100vh - var(--hdr))}}
+
 </style>
 </head>
 <body>
@@ -7373,6 +7383,12 @@ $('#nmGen').onclick=()=>{ $('#newModal').classList.remove('open'); newMap('gen')
     title.textContent=b.textContent.trim()||'Tools'; if(note) note.textContent=NOTES[b.dataset.mode]||''; }
   modes.forEach(b=>new MutationObserver(syncTool).observe(b,{attributes:true,attributeFilter:['class']}));
   syncTool();
+  // start screen: while the welcome card shows, it fills the page and the panels are hidden
+  const wel=$i('welcome');
+  function syncStart(){ const on=!!(wel&&!wel.hidden&&getComputedStyle(wel).display!=='none'), was=document.body.classList.contains('nomap');
+    document.body.classList.toggle('nomap',on); if(was!==on) window.dispatchEvent(new Event('resize')); }
+  if(wel) new MutationObserver(syncStart).observe(wel,{attributes:true,attributeFilter:['hidden','style','class']});
+  syncStart();
   // the map area changed size: redraw the canvases at the new size
   window.dispatchEvent(new Event('resize'));
 })();
