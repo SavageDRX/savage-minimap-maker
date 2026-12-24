@@ -379,7 +379,6 @@ body.ph-open .hdr-acts{display:none}
 .railcol #xrayBtn.on{background:#38e1ff;color:#04222a;box-shadow:none}
 .railcol #gridBtn.on{background:var(--accent);color:var(--onacc);box-shadow:none}
 .railcol #mirrorWrap{display:flex}
-#mirrorPop{position:fixed;left:78px;top:auto;bottom:16px}
 
 .optcol{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin}
 .opt-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -489,13 +488,53 @@ body.ph-open .hdr-start{display:none}
 body.nomap .subbar .hdr-sep{display:none}
 body.ph-open .subbar{display:none}
 
+/* Paint, Paths and Scatter */
+.dc-tex{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:min-content;align-content:start;gap:5px;max-height:232px;overflow-y:auto;padding:2px;scrollbar-width:thin}
+.dc-t{position:relative;display:block;width:100%;height:0;padding:0 0 100%!important;min-height:0;border:2px solid transparent;border-radius:5px;background:var(--panel2);cursor:var(--cur,pointer);overflow:hidden}
+.dc-t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.dc-t:hover{border-color:var(--hover)}.dc-t.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.dc-name{font-size:12px;color:var(--mute);min-height:1.2em}
+.dc-sl{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;font-size:13px;color:var(--text)}
+.dc-sl input{grid-column:1/-1}
+.dc-sl output{color:var(--mute);font-size:12px;font-variant-numeric:tabular-nums}
+.dc-ck{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--text)}
+#dcFind{width:100%;background:var(--field);border:1px solid var(--line);color:var(--text);border-radius:7px;padding:7px 9px;font:13px Inter,sans-serif}
+.dc-styles{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.dc-ps{display:flex;align-items:center;gap:8px;padding:8px 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--text);font:500 12.5px Inter,sans-serif;cursor:var(--cur,pointer);text-align:left}
+.dc-ps:hover{border-color:var(--hover)}.dc-ps.on{border-color:var(--accent);background:var(--hl);color:var(--accent2)}
+.dc-sw{width:26px;height:10px;border-radius:5px;flex:none}
+.dc-sw-dirt{background:#7a6142;box-shadow:0 0 0 2px #2e2010}
+.dc-sw-road{background:#8a857a;box-shadow:0 0 0 2px #181614}
+.dc-sw-river{background:#3f6e8e;box-shadow:0 0 0 2px #e6dcb8}
+.dc-sw-stream{height:5px;background:#3f6e8e;box-shadow:0 0 0 2px #e6dcb8}
+.dc-sw-trail{height:3px;border-radius:0;background:repeating-linear-gradient(90deg,#c9a46a 0 5px,transparent 5px 9px)}
+.dc-scat{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
+#scOpts{display:flex;flex-direction:column;gap:10px}#scOpts[hidden]{display:none}
+.optcol #sub-texture,.optcol #sub-paths{gap:12px}
+.subbar #mirrorWrap{position:relative;display:inline-flex}
+.subbar #mirrorPop{position:absolute;left:0;top:calc(100% + 8px);bottom:auto;z-index:70}
+.subbar .hdr-acts .tool{padding:6px 9px}
+.railcol #tools .tool{min-height:48px}
+
 </style>
 </head>
 <body>
 <header>
   <img id="appLogo" role="button" tabindex="0" title="Back to the start" alt="Savage DRX Online Map Maker: back to the start" src="data:image/webp;base64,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" alt="" width="54" height="54">
   <div class="titlebox"><h1>Savage DRX Online Map Maker <span class="beta">BETA</span></h1><p>Make, edit and check Savage maps in 2D and 3D, then save the map and its minimap.</p></div>
-  <div class="edtabs" role="group" aria-label="Editor"><button type="button" id="tabMap" aria-pressed="false" title="The 3D map editor: shape the ground, paint it, place props">Map Editor</button><button type="button" id="tabMini" class="on" aria-pressed="true" title="The 2D minimap editor">Minimap Editor</button></div><div class="hdr-acts"><button class="tool ib" id="undo" title="Undo (Ctrl+Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button><button class="tool ib" id="redo" title="Redo (Ctrl+Y)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 14l5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/></svg></button></div><span class="hdr-gap"></span><div class="hdr-acts"><button class="tool" id="checkBtn" title="Find problems and check fairness"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l2.5 2.5L16 9"/><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg>Check</button><button class="tool ib" id="photoSaveBtn" title="Save the map, editable minimap and final minimap (.zip)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3"/><rect x="8" y="13" width="8" height="5" rx="1"/></svg>Save All</button></div>
+  <div class="edtabs" role="group" aria-label="Editor"><button type="button" id="tabMap" aria-pressed="false" title="The 3D map editor: shape the ground, paint it, place props">Map Editor</button><button type="button" id="tabMini" class="on" aria-pressed="true" title="The 2D minimap editor">Minimap Editor</button></div><div class="hdr-acts"><button class="tool ib" id="undo" title="Undo (Ctrl+Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button><button class="tool ib" id="redo" title="Redo (Ctrl+Y)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 14l5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/></svg></button></div><div class="hdr-acts hdr-view"><button class="tool" id="xrayBtn" title="Show hidden things like creatures and bases (X)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3" stroke-dasharray="2 2"/></svg>X-ray</button><button class="tool" id="gridBtn" title="Show a grid over the map (G)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg>Grid</button><span id="mirrorWrap"><button class="tool" id="mirrorBtn" title="Copy one half of the map onto the other"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20" stroke-dasharray="3 2"/><path d="M9 6L3 18h6zM15 6l6 12h-6z"/></svg>Mirror</button>
+        <div id="mirrorPop"><h3>Mirror copy</h3>
+          <p class="hint" style="margin:0 0 8px">Copies the walls, ground and icons from one half onto the other, for fair two-team maps. Ctrl+Z undoes it.</p>
+          <div class="mgrid">
+            <button class="btn" data-mirror="lr">Left &rarr; right</button><button class="btn" data-mirror="rl">Right &rarr; left</button>
+            <button class="btn" data-mirror="tb">Top &rarr; bottom</button><button class="btn" data-mirror="bt">Bottom &rarr; top</button>
+          </div>
+          <h3 style="margin-top:10px">Turned copy (180&deg;)</h3>
+          <p class="hint" style="margin:0 0 8px">The copy is turned round instead of flipped, so each team's base faces the other's — the usual layout for Savage maps.</p>
+          <div class="mgrid">
+            <button class="btn" data-mirror="lr180">Left &rarr; right</button><button class="btn" data-mirror="rl180">Right &rarr; left</button>
+            <button class="btn" data-mirror="tb180">Top &rarr; bottom</button><button class="btn" data-mirror="bt180">Bottom &rarr; top</button>
+          </div></div></span></div><span class="hdr-gap"></span><div class="hdr-acts"><button class="tool" id="checkBtn" title="Find problems and check fairness"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l2.5 2.5L16 9"/><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg>Check</button><button class="tool ib" id="photoSaveBtn" title="Save the map, editable minimap and final minimap (.zip)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3"/><rect x="8" y="13" width="8" height="5" rx="1"/></svg>Save All</button></div>
   <a id="socBtn" href="https://linktr.ee/SavageDRX" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Socials</a>
   <span id="projWrap"><button id="projBtn" type="button" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Other projects<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></button>
     <div id="projPop" role="menu">
@@ -623,19 +662,7 @@ body.ph-open .subbar{display:none}
       <button class="tool" data-mode="tunnel" title="Draw a tunnel under the walls (T)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2.5 21V12a9.5 9.5 0 0 1 19 0v9h-4.2v-8.6a5.3 5.3 0 0 0-10.6 0V21z"/><path d="M9 6.2l1.2 2.3M15 6.2l-1.2 2.3M5.6 9.4l2.2 1.4M18.4 9.4l-2.2 1.4" stroke="var(--panel,#1c1a17)" stroke-width="1.3" fill="none"/></svg>Tunnel</button>
       <button class="tool" data-mode="place" title="Place icons (I)"><img class="tool-ic" id="placeToolIc" alt="">Icons</button>
       <button class="tool hl" id="photoBtn" style="margin-left:auto" title="Open the 3D editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Editor</button>
-      <span class="railgap"></span><button class="tool" id="xrayBtn" title="Show hidden things like creatures and bases (X)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3" stroke-dasharray="2 2"/></svg>X-ray</button><button class="tool" id="gridBtn" title="Show a grid over the map (G)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg>Grid</button><span id="mirrorWrap"><button class="tool" id="mirrorBtn" title="Copy one half of the map onto the other"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20" stroke-dasharray="3 2"/><path d="M9 6L3 18h6zM15 6l6 12h-6z"/></svg>Mirror</button>
-        <div id="mirrorPop"><h3>Mirror copy</h3>
-          <p class="hint" style="margin:0 0 8px">Copies the walls, ground and icons from one half onto the other, for fair two-team maps. Ctrl+Z undoes it.</p>
-          <div class="mgrid">
-            <button class="btn" data-mirror="lr">Left &rarr; right</button><button class="btn" data-mirror="rl">Right &rarr; left</button>
-            <button class="btn" data-mirror="tb">Top &rarr; bottom</button><button class="btn" data-mirror="bt">Bottom &rarr; top</button>
-          </div>
-          <h3 style="margin-top:10px">Turned copy (180&deg;)</h3>
-          <p class="hint" style="margin:0 0 8px">The copy is turned round instead of flipped, so each team's base faces the other's — the usual layout for Savage maps.</p>
-          <div class="mgrid">
-            <button class="btn" data-mirror="lr180">Left &rarr; right</button><button class="btn" data-mirror="rl180">Right &rarr; left</button>
-            <button class="btn" data-mirror="tb180">Top &rarr; bottom</button><button class="btn" data-mirror="bt180">Bottom &rarr; top</button>
-          </div></div></span></div></nav>
+      <span class="railgap"></span></div></nav>
 <aside class="optcol" aria-label="Tool options"><div class="opt-head"><h2 id="optTitle">Move</h2><span class="opt-tab">Minimap Editor</span></div><p class="hint" id="optNote"></p><div class="subtools" id="sub-brush">
       <span class="shapes"><button class="tool on" data-shape="circle" title="Round brush"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="8"/></svg></button><button class="tool" data-shape="square" title="Square brush"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="4.5" y="4.5" width="15" height="15"/></svg></button><button class="tool" data-shape="tiles" title="Paint whole grid squares"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4zM12 4v16M4 12h16"/></svg></button></span>
       Brush size <span data-help="brush"></span> <input type="range" id="brush" min="3" max="80" value="18" style="width:150px"> <span id="brushv">18px</span>
@@ -2627,7 +2654,7 @@ async function openPhotoSimple(focusIc){ PH.real=false;
   for(let j=0;j<T.gh;j++) for(let i=0;i<T.gw;i++){ const k=j*T.gw+i; pos[k*3]=i*T.dx; pos[k*3+1]=j*T.dy; pos[k*3+2]=T.h[k]; uv[k*2]=i*T.dx/T.WS; uv[k*2+1]=1-j*T.dy/T.WS; }
   const idx=new Uint32Array((T.gw-1)*(T.gh-1)*6); let q=0; for(let j=0;j<T.gh-1;j++) for(let i=0;i<T.gw-1;i++){ const a=j*T.gw+i, b=a+1, c=a+T.gw, d=c+1; idx.set([a,b,d,a,d,c],q); q+=6; }
   const nrm=new Float32Array(nv*3); for(let j=0;j<T.gh;j++) for(let i=0;i<T.gw;i++){ const k=j*T.gw+i, hx=T.h[j*T.gw+Math.min(T.gw-1,i+1)]-T.h[j*T.gw+Math.max(0,i-1)], hy=T.h[Math.min(T.gh-1,j+1)*T.gw+i]-T.h[Math.max(0,j-1)*T.gw+i]; nrm[k*3]=-hx/(2*T.dx); nrm[k*3+1]=-hy/(2*T.dy); nrm[k*3+2]=1; }
-  const tc=document.createElement('canvas'); tc.width=tc.height=1024; tc.getContext('2d').drawImage(mapCan,0,0,1024,1024);
+  const tc=document.createElement('canvas'); tc.width=tc.height=1024; { const tcx=tc.getContext('2d'); tcx.drawImage(mapCan,0,0,1024,1024); if(window.decoDraw){ tcx.save(); tcx.scale(1024/R,1024/R); window.decoDraw(tcx); tcx.restore(); } }
   PH.ground={pos,uv,idx,nrm,img:tc,alpha:false};
   const {out,hAt}=photoObjects(); PH.hAt=hAt;
   const names=[...new Set(out.map(o=>o.n))]; const loaded={}; let done=0;
@@ -3481,7 +3508,7 @@ async function loadS2Z(file){
 }
 
 /* ---------------- Map processing ---------------- */
-function setMap(m, {keepEdits=false, autoTheme=true}={}){ if(typeof showUploads==='function') showUploads(null);
+function setMap(m, {keepEdits=false, autoTheme=true}={}){ if(!keepEdits&&window.decoClear) window.decoClear(); if(typeof showUploads==='function') showUploads(null);
   // normalise and flip (heightmap row 0 is the south edge)
   let mn=Infinity,mx=-Infinity; for(const v of m.raw){if(v<mn)mn=v;if(v>mx)mx=v;}
   const rng=(mx-mn)||1, W=m.W, H=m.H, hm=new Float32Array(W*H);
@@ -3898,6 +3925,7 @@ function doPixels(base,T,B,W){
 function compose(ctx,forScreen){
   ctx.clearRect(0,0,R,R);
   ctx.drawImage(mapCan,0,0);
+  if(window.decoDraw) window.decoDraw(ctx);
   drawIcons(ctx,forScreen);
   drawText(ctx);
 }
@@ -4913,7 +4941,7 @@ function rle(a){const out=[];let v=a[0],n=0;for(let i=0;i<a.length;i++){if(a[i]=
 function unrle(r){const a=new Int8Array(N);let p=0;for(let i=0;i+1<r.length&&p<N;i+=2){const v=r[i]>0?1:r[i]<0?-1:0, n=Math.max(0,Math.min(N-p,r[i+1]|0));a.fill(v,p,p+n);p+=n;}return a;}
 function projectJSON(){
   return JSON.stringify({app:'savage-minimap-maker',v:1,map:{name:map.name,W:map.W,H:map.H,raw:b64(new Uint8Array(map.raw.buffer.slice(0))),objs:map.objs,folders:map.folders,sample:!!map.sample,fromFile:(!map.blank&&map.srcName)||map.fromFile||undefined,picture:map.pictureURL||undefined},
-    settings:S,theme:themeIdx,paint:rle(paint),icons,userIcons:{...Object.fromEntries(icons.filter(ic=>ic.t==='stamp'&&String(ic.k).startsWith('u_')&&ICON_DATA[ic.k]).map(ic=>{ const {src,w,h,label}=ICON_DATA[ic.k]; return [ic.k,{src,w,h,label}]; })),...USER_ICONS}});
+    settings:S,theme:themeIdx,paint:rle(paint),icons,userIcons:{...Object.fromEntries(icons.filter(ic=>ic.t==='stamp'&&String(ic.k).startsWith('u_')&&ICON_DATA[ic.k]).map(ic=>{ const {src,w,h,label}=ICON_DATA[ic.k]; return [ic.k,{src,w,h,label}]; })),...USER_ICONS},deco:window.decoSave?window.decoSave():undefined});
 }
 function projUserIcons(p){
   if(p.userIcons&&typeof p.userIcons==='object'){ for(const [k,v] of Object.entries(p.userIcons).slice(0,500)) addUserIcon(k,v); buildPalette(); }
@@ -4947,7 +4975,7 @@ function projIcons(p){
 }
 // A map (.s2z) and its project (.json) uploaded together: the map's own objects, with the project's look and your own icons on top
 function projOntoMap(p){ if(!p||p.app!=='savage-minimap-maker') throw new Error('That JSON is not a minimap project.');
-  projUserIcons(p); projSettings(p); S.syncOn=false; S.cats.tree=true;
+  projUserIcons(p); projSettings(p); if(window.decoLoad) window.decoLoad(p.deco); S.syncOn=false; S.cats.tree=true;
   const ww=map.W*100, hh=map.H*100, mine=projIcons(p), fresh=icons.slice(); let kept=0, tweaked=0;
   const near=(a,b,d)=>Math.hypot(a.x-b.x,a.y-b.y)<d;
   for(const ic of mine){ delete ic.wx; delete ic.wy; delete ic.wrot; delete ic.h3; delete ic.del3; delete ic.wsc; delete ic.zoff;
@@ -4977,6 +5005,7 @@ async function loadProject(p){
   projUserIcons(p);
   projSettings(p);
   icons=projIcons(p);
+  if(window.decoLoad) window.decoLoad(p.deco);
   baseKey=null; buildCatChecks(); syncInputs(); updateStatus(); render();
 }
 
@@ -7387,6 +7416,209 @@ $('#nmBlank').onclick=()=>{ $('#newModal').classList.remove('open'); newMap('bla
 $('#nmGen').onclick=()=>{ $('#newModal').classList.remove('open'); newMap('gen'); };
 </script>
 <script>
+// ---- Paint (the game's own terrain textures), Paths (roads, rivers, footpaths) and Scatter for icons.
+// Paint and paths are kept as strokes (small to save and undo) and drawn on a layer between the minimap's ground and its icons.
+(function(){
+  const $i=id=>document.getElementById(id), uiCv=$i('ui');
+  if(!uiCv||typeof R==='undefined') return;
+  const mk=()=>{ const c=document.createElement('canvas'); c.width=c.height=R; return c; };
+  const CA=mk(), CB=mk(), CC=mk(), CO=mk(), LIVE=mk(), LMK=mk(), MK=mk(), TMP=mk();   // ground-only paint, free paint, paths, ground paint clipped, live stroke, masks, scratch
+  const X=c=>c.getContext('2d');
+  let DECO=[], live=null, dirty=true, clipDirty=true, lastFM=null, lastShade=null, lastHT=null, groundCan=null, shadeCan=null;
+  const TOOL={tex:null,op:85,soft:55,sc:100,clip:true,hills:true};
+  const SC={on:false,sp:16,vary:25,turn:false,ground:true};
+  const PSTY={
+    dirt:  {name:'Dirt road', kind:'tex',  tex:'western_ng_dirt',       sc:60, edge:'#2e2010', w:10},
+    road:  {name:'Stone road',kind:'tex',  tex:'pavement_ng_pavement4', sc:45, edge:'#181614', w:12},
+    river: {name:'River',     kind:'water',w:16},
+    stream:{name:'Stream',    kind:'water',w:6},
+    trail: {name:'Footpath',  kind:'trail',w:6}};
+  const PATH={st:'dirt',w:{dirt:10,road:12,river:16,stream:6,trail:6}};
+
+  // ---------- textures: the game's own, 256 px each, fetched once and kept by the browser ----------
+  const TEXIMG={};
+  function texImg(k){ const v=TEXIMG[k]; if(v instanceof Image) return v.complete&&v.naturalWidth?v:null; if(v) return null;
+    const c=DRX_TEXIDX[k]; if(c==null) return null; TEXIMG[k]='loading';
+    drxGet('tex'+c+'.json').then(j=>{ const u=j[k]; if(typeof u!=='string'||!/^data:image\//.test(u)) return; const im=new Image(); im.onload=()=>{ dirty=true; render(); }; im.src=u; TEXIMG[k]=im; }).catch(()=>{ delete TEXIMG[k]; });
+    return null; }
+  function pattern(ctx,k,sc){ const im=texImg(k); if(!im) return null; const p=ctx.createPattern(im,'repeat'), s=64/256*(sc/100);
+    if(p&&p.setTransform) p.setTransform(new DOMMatrix([s,0,0,s,0,0])); return p; }
+  function ground(){ if(groundCan&&lastFM===finalMask) return groundCan; lastFM=finalMask; groundCan=groundCan||mk();
+    const g=X(groundCan), im=g.createImageData(R,R), d=im.data, M=finalMask; for(let i=0;i<N;i++) d[i*4+3]=M&&M[i]?255:0; g.putImageData(im,0,0); return groundCan; }
+  function shadeImg(){ if(!shade) return null; if(shadeCan&&lastShade===shade&&lastHT===S.hillT) return shadeCan; lastShade=shade; lastHT=S.hillT; shadeCan=shadeCan||mk();
+    const g=X(shadeCan), im=g.createImageData(R,R), d=im.data, k=S.hillT/100*420;
+    for(let i=0;i<N;i++){ const v=clamp(128+(shade[i]-1)*k,0,255), j=i*4; d[j]=d[j+1]=d[j+2]=v; d[j+3]=255; } g.putImageData(im,0,0); return shadeCan; }
+
+  // ---------- brush strokes ----------
+  const dabs={}; let dabN=0;
+  function dab(r,soft){ const key=Math.round(r*2)+'|'+Math.round(soft); if(dabs[key]) return dabs[key]; if(++dabN>160){ for(const k in dabs) delete dabs[k]; dabN=1; }
+    const s=Math.ceil(r)*2+2, c=document.createElement('canvas'); c.width=c.height=s; const g=X(c), m=s/2, gr=g.createRadialGradient(m,m,Math.max(0,r*(1-soft/100)*.98),m,m,r);
+    gr.addColorStop(0,'rgba(0,0,0,1)'); gr.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=gr; g.beginPath(); g.arc(m,m,r,0,7); g.fill(); return dabs[key]=c; }
+  function dabLine(ctx,a,b,r,soft){ const d=dab(r,soft), h=d.width/2, L=Math.hypot(b[0]-a[0],b[1]-a[1]), n=Math.max(1,Math.ceil(L/Math.max(.75,r*.22)));
+    for(let k=(L?1:0);k<=n;k++){ const t=n?k/n:0; ctx.drawImage(d,a[0]+(b[0]-a[0])*t-h,a[1]+(b[1]-a[1])*t-h); } }
+  function maskOf(it,cv){ const g=X(cv); g.clearRect(0,0,R,R); const p=it.p; if(!p.length) return cv; dabLine(g,p[0],p[0],it.r,it.soft); for(let k=1;k<p.length;k++) dabLine(g,p[k-1],p[k],it.r,it.soft); return cv; }
+  // the texture, shaded like the hills under it, cut to the stroke's shape
+  function colour(it,mask,clip){ const t=X(TMP), pt=pattern(t,it.k,it.sc); if(!pt) return null;
+    t.globalCompositeOperation='source-over'; t.globalAlpha=1; t.clearRect(0,0,R,R); t.fillStyle=pt; t.fillRect(0,0,R,R);
+    if(it.hl){ const sc=shadeImg(); if(sc){ t.globalCompositeOperation='soft-light'; t.drawImage(sc,0,0); } }
+    t.globalCompositeOperation='destination-in'; t.drawImage(mask,0,0); if(clip) t.drawImage(ground(),0,0); t.globalCompositeOperation='source-over'; return TMP; }
+  function eraseInto(cv,mask,op){ const g=X(cv); g.save(); g.globalCompositeOperation='destination-out'; g.globalAlpha=op; g.drawImage(mask,0,0); g.restore(); }
+
+  // ---------- paths ----------
+  function smoothPts(p){ if(p.length<3) return p.slice(); const s=tunSimplify(p,1.4); if(s.length<3) return s; const out=[];
+    for(let i=0;i<s.length-1;i++){ const p0=s[Math.max(0,i-1)], p1=s[i], p2=s[i+1], p3=s[Math.min(s.length-1,i+2)], n=Math.max(2,Math.ceil(Math.hypot(p2[0]-p1[0],p2[1]-p1[1])/3));
+      for(let k=0;k<n;k++){ const t=k/n, t2=t*t, t3=t2*t, f=j=>.5*(2*p1[j]+(-p0[j]+p2[j])*t+(2*p0[j]-5*p1[j]+4*p2[j]-p3[j])*t2+(-p0[j]+3*p1[j]-3*p2[j]+p3[j])*t3); out.push([f(0),f(1)]); } }
+    out.push(s[s.length-1]); return out; }
+  function trace(g,q){ g.beginPath(); g.moveTo(q[0][0],q[0][1]); for(let k=1;k<q.length;k++) g.lineTo(q[k][0],q[k][1]); if(q.length===1) g.lineTo(q[0][0]+.01,q[0][1]); }
+  function drawPath(it,cv){ const st=PSTY[it.st]||PSTY.dirt, q=smoothPts(it.p); if(!q.length) return; const g=X(cv), w=it.w;
+    g.save(); g.lineCap='round'; g.lineJoin='round';
+    if(st.kind==='tex'){ g.globalAlpha=.55; g.strokeStyle=st.edge; g.lineWidth=w+3; trace(g,q); g.stroke(); g.globalAlpha=1;
+      const m=X(MK); m.clearRect(0,0,R,R); m.save(); m.lineCap='round'; m.lineJoin='round'; m.strokeStyle='#000'; m.lineWidth=w; trace(m,q); m.stroke(); m.restore();
+      const c=colour({k:st.tex,sc:st.sc,hl:true},MK,false); if(c) g.drawImage(c,0,0); else { g.strokeStyle='#7a6142'; g.lineWidth=w; trace(g,q); g.stroke(); } }
+    else if(st.kind==='water'){ g.strokeStyle='rgba(236,226,190,.55)'; g.lineWidth=w+4; trace(g,q); g.stroke();
+      g.strokeStyle=S.waterCol||'#2f5d7a'; g.lineWidth=w; trace(g,q); g.stroke();
+      g.strokeStyle='rgba(255,255,255,.16)'; g.lineWidth=Math.max(1,w*.35); trace(g,q); g.stroke(); }
+    else { const lw=Math.max(1.5,w*.45); g.setLineDash([w*1.1,w*.9]); g.strokeStyle='rgba(30,20,10,.55)'; g.lineWidth=lw+2; trace(g,q); g.stroke(); g.strokeStyle='rgba(232,208,156,.95)'; g.lineWidth=lw; trace(g,q); g.stroke(); }
+    g.restore(); }
+  function pathAt(p){ for(let i=DECO.length-1;i>=0;i--){ const it=DECO[i]; if(it.y!=='line') continue; const q=smoothPts(it.p), lim=it.w/2+4;
+      for(let k=0;k<q.length;k++){ const a=q[k], b=q[Math.min(q.length-1,k+1)], dx=b[0]-a[0], dy=b[1]-a[1], L2=dx*dx+dy*dy||1, u=clamp(((p.x-a[0])*dx+(p.y-a[1])*dy)/L2,0,1);
+        if(Math.hypot(p.x-a[0]-dx*u,p.y-a[1]-dy*u)<lim) return i; } } return -1; }
+
+  // ---------- the layer ----------
+  function rebuild(){ for(const c of [CA,CB,CC]) X(c).clearRect(0,0,R,R);
+    for(const it of DECO){ if(it.y==='line'){ drawPath(it,CC); continue; } const m=maskOf(it,MK);
+      if(it.er){ eraseInto(CA,m,it.op/100); eraseInto(CB,m,it.op/100); continue; }
+      const c=colour(it,m,false); if(!c) continue; const g=X(it.cl?CA:CB); g.save(); g.globalAlpha=it.op/100; g.drawImage(c,0,0); g.restore(); }
+    dirty=false; clipDirty=true; }
+  window.decoDraw=function(ctx){ if(!DECO.length&&!live) return;
+    if(!dirty&&DECO.some(it=>it.hl)&&(lastShade!==shade||lastHT!==S.hillT)) dirty=true;
+    if(dirty) rebuild();
+    if(clipDirty||lastFM!==finalMask){ const o=X(CO); o.clearRect(0,0,R,R); o.drawImage(CA,0,0); o.globalCompositeOperation='destination-in'; o.drawImage(ground(),0,0); o.globalCompositeOperation='source-over'; clipDirty=false; }
+    ctx.drawImage(CO,0,0); ctx.drawImage(CB,0,0); ctx.drawImage(CC,0,0); if(live&&live.y!=='scatter') ctx.drawImage(LIVE,0,0); };
+  window.decoClear=function(){ DECO=[]; live=null; dirty=true; };
+  window.decoSave=function(){ return DECO.length?DECO:undefined; };
+  window.decoLoad=function(d){ DECO=[]; dirty=true; if(!Array.isArray(d)) return;
+    const pts=a=>(Array.isArray(a)?a:[]).slice(0,6000).filter(q=>Array.isArray(q)&&q.length===2&&q.every(v=>typeof v==='number'&&isFinite(v))).map(q=>[clamp(q[0],-50,R+50),clamp(q[1],-50,R+50)]);
+    for(const it of d.slice(0,4000)){ if(!it||typeof it!=='object') continue;
+      if(it.y==='tex'&&typeof it.k==='string'&&Object.prototype.hasOwnProperty.call(DRX_TEXIDX,it.k)) DECO.push({y:'tex',k:it.k,r:num(it.r,1,120,18),op:num(it.op,1,100,85),soft:num(it.soft,0,100,55),sc:num(it.sc,10,800,100),cl:it.cl?1:0,hl:it.hl?1:0,er:it.er?1:0,p:pts(it.p)});
+      else if(it.y==='tex'&&it.er) DECO.push({y:'tex',k:'',r:num(it.r,1,120,18),op:num(it.op,1,100,100),soft:num(it.soft,0,100,55),sc:100,cl:0,hl:0,er:1,p:pts(it.p)});
+      else if(it.y==='line'&&Object.prototype.hasOwnProperty.call(PSTY,it.st)) DECO.push({y:'line',st:it.st,w:num(it.w,1,60,10),p:pts(it.p)}); } };
+
+  // undo and redo carry the layer too
+  const _snap=snap; snap=function(){ const s=_snap(); s.deco=JSON.stringify(DECO); return s; };
+  const _rs=restoreSnap; restoreSnap=function(s){ if(s&&typeof s.deco==='string'){ DECO=JSON.parse(s.deco); dirty=true; } _rs(s); };
+  const _fs=fullSnap; fullSnap=function(){ const f=_fs(); f.deco=JSON.stringify(DECO); return f; };
+  const _rf=restoreFull; restoreFull=function(f){ _rf(f); if(f&&typeof f.deco==='string'){ DECO=JSON.parse(f.deco); dirty=true; render(); } };
+
+  // ---------- panels ----------
+  const sl=(id,label,min,max)=>`<label class="dc-sl"><span>${label}</span><output id="${id}V"></output><input type="range" id="${id}" min="${min}" max="${max}"></label>`;
+  const ck=(id,label,on)=>`<label class="dc-ck"><input type="checkbox" id="${id}"${on?' checked':''}> ${label}</label>`;
+  const subSel=$i('sub-select');
+  const texBox=document.createElement('div'); texBox.className='subtools'; texBox.id='sub-texture'; texBox.style.display='none';
+  texBox.innerHTML=`<input type="search" id="dcFind" placeholder="Find a texture: grass, snow, rock…" autocomplete="off"><div id="dcTex" class="dc-tex"></div><div class="dc-name" id="dcName">Loading the game's textures…</div>`
+    +sl('dcSz','Brush size',3,80)+sl('dcOp','Opacity',5,100)+sl('dcSoft','Softness',0,100)+sl('dcSc','Texture size',25,400)
+    +ck('dcClip','Only on walkable ground',true)+ck('dcHills',"Keep the hills' shading",true)
+    +`<p class="hint">Right-drag rubs paint out · <kbd>[</kbd> <kbd>]</kbd> resize · Ctrl+Z undoes a stroke. Paint shows on the minimap picture; to paint the real ground, use the Map Editor.</p><button class="btn" id="dcClear" type="button">Clear all paint</button>`;
+  const pathBox=document.createElement('div'); pathBox.className='subtools'; pathBox.id='sub-paths'; pathBox.style.display='none';
+  pathBox.innerHTML=`<div class="dc-styles" id="pthStyles"></div>`+sl('pthW','Width',2,40)
+    +`<p class="hint">Drag to draw a path. It smooths itself out. Right-click a path to delete it · <kbd>[</kbd> <kbd>]</kbd> width.</p><button class="btn" id="pthClear" type="button">Clear all paths</button>`;
+  if(subSel){ subSel.after(pathBox); subSel.after(texBox); }
+  const scat=document.createElement('div'); scat.className='dc-scat'; scat.id='scatBox';
+  scat.innerHTML=ck('scOn','Scatter: brush lots of them at once',false)+`<div id="scOpts" hidden>`+sl('scSz','Brush size',3,80)+sl('scSp','Spacing',6,60)+sl('scVar','Size variety',0,60)
+    +ck('scTurn','Turn each one randomly',false)+ck('scGround','Only on walkable ground',true)+`<p class="hint">Drag over the map to scatter the icon you're placing. Right-drag removes that kind of icon.</p></div>`;
+  const subPlace=$i('sub-place'); if(subPlace) subPlace.appendChild(scat);
+
+  const bindSl=(id,get,set,fmt)=>{ const el=$i(id), out=$i(id+'V'); if(!el) return ()=>{}; const show=()=>{ el.value=get(); if(out) out.textContent=fmt?fmt(get()):get(); };
+    el.addEventListener('input',()=>{ set(+el.value); show(); drawUI(); }); show(); return show; };
+  const showSz=bindSl('dcSz',()=>brush,v=>setBrush(v),v=>v+'px');
+  bindSl('dcOp',()=>TOOL.op,v=>TOOL.op=v,v=>v+'%'); bindSl('dcSoft',()=>TOOL.soft,v=>TOOL.soft=v,v=>v+'%'); bindSl('dcSc',()=>TOOL.sc,v=>TOOL.sc=v,v=>v+'%');
+  const showScSz=bindSl('scSz',()=>brush,v=>setBrush(v),v=>v+'px');
+  bindSl('scSp',()=>SC.sp,v=>SC.sp=v,v=>v+'px'); bindSl('scVar',()=>SC.vary,v=>SC.vary=v,v=>'±'+v+'%');
+  const showW=bindSl('pthW',()=>PATH.w[PATH.st],v=>PATH.w[PATH.st]=v,v=>v+'px');
+  const onCk=(id,f)=>{ const el=$i(id); if(el) el.addEventListener('change',()=>f(el.checked)); };
+  onCk('dcClip',v=>TOOL.clip=v); onCk('dcHills',v=>TOOL.hills=v); onCk('scTurn',v=>SC.turn=v); onCk('scGround',v=>SC.ground=v);
+  onCk('scOn',v=>{ SC.on=v; $i('scOpts').hidden=!v; drawUI(); });
+
+  // texture picker: the same list of the game's ground textures as the Map Editor's Paint
+  let texBuilt=false;
+  function buildTex(){ if(texBuilt) return; texBuilt=true; const box=$i('dcTex'), list=terTypes();
+    for(const t of list){ const b=document.createElement('button'); b.type='button'; b.className='dc-t'; b.title=t.name; b.dataset.key=t.key; b.dataset.name=t.name.toLowerCase();
+      const im=document.createElement('img'); im.alt=''; b.appendChild(im); b.onclick=()=>pickTex(t); box.appendChild(b); }
+    const byFile={}; for(const t of list){ const c=DRX_TEXIDX[t.key]; (byFile[c]=byFile[c]||[]).push(t); }
+    let left=Object.keys(byFile).length;
+    for(const [c,ts] of Object.entries(byFile)) drxGet('tex'+c+'.json').then(j=>{ for(const t of ts){ const u=j[t.key]; if(typeof u==='string'&&/^data:image\//.test(u)){ const im=box.querySelector(`[data-key="${t.key}"] img`); if(im) im.src=u; } }
+      if(--left===0&&!TOOL.tex) $i('dcName').textContent='Pick a texture'; }).catch(()=>{ $i('dcName').textContent="Couldn't load the game's textures. Check your connection and try again."; texBuilt=false; box.innerHTML=''; });
+    if(!TOOL.tex){ const gr=list.find(t=>/grass/.test(t.key))||list[0]; if(gr) pickTex(gr); } }
+  function pickTex(t){ TOOL.tex=t.key; texImg(t.key); $i('dcName').textContent=t.name; document.querySelectorAll('#dcTex .dc-t').forEach(b=>b.classList.toggle('on',b.dataset.key===t.key)); }
+  $i('dcFind').addEventListener('input',e=>{ const q=e.target.value.trim().toLowerCase(); document.querySelectorAll('#dcTex .dc-t').forEach(b=>b.style.display=!q||b.dataset.name.includes(q)?'':'none'); });
+  const stylesBox=$i('pthStyles');
+  for(const [k,st] of Object.entries(PSTY)){ const b=document.createElement('button'); b.type='button'; b.className='dc-ps'; b.dataset.st=k; b.innerHTML=`<i class="dc-sw dc-sw-${k}"></i>${st.name}`;
+    b.onclick=()=>{ PATH.st=k; markStyle(); showW(); }; stylesBox.appendChild(b); if(st.kind==='tex') texImg(st.tex); }
+  function markStyle(){ stylesBox.querySelectorAll('.dc-ps').forEach(b=>b.classList.toggle('on',b.dataset.st===PATH.st)); } markStyle();
+  $i('dcClear').onclick=()=>{ if(!DECO.some(it=>it.y==='tex')) return toast('There is no paint to clear'); pushUndo(); DECO=DECO.filter(it=>it.y!=='tex'); dirty=true; render(); toast('Paint cleared (Ctrl+Z to undo)'); };
+  $i('pthClear').onclick=()=>{ if(!DECO.some(it=>it.y==='line')) return toast('There are no paths to clear'); pushUndo(); DECO=DECO.filter(it=>it.y!=='line'); dirty=true; render(); toast('Paths cleared (Ctrl+Z to undo)'); };
+
+  // tool strip buttons, after Icons
+  const placeBtn=document.querySelector('#tools [data-mode="place"]');
+  const mkTool=(m,label,title,d)=>{ const b=document.createElement('button'); b.className='tool'; b.dataset.mode=m; b.title=title; b.type='button';
+    b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>${label}`; b.onclick=()=>setMode(m); return b; };
+  if(placeBtn){ const bp=mkTool('paths','Paths','Draw roads, rivers and footpaths','M4 20c4-1 4-6 8-7s5-6 8-9M4 20h.01M20 4h.01'); placeBtn.after(bp);
+    placeBtn.after(mkTool('texture','Paint','Paint the game\'s ground textures onto the minimap','M18 3l3 3-9.5 9.5-3-3zM8.5 12.5 6 15c-2 0-3 1.5-3 3.5V21h2.5c2 0 3.5-1 3.5-3l2.5-2.5')); }
+  const _sm=setMode; setMode=function(m){ _sm(m); texBox.style.display=m==='texture'?'flex':'none'; pathBox.style.display=m==='paths'?'flex':'none';
+    if(m==='texture'){ buildTex(); showSz(); } if(m==='paths') showW(); if(m==='place') showScSz(); drawUI(); };
+
+  // ---------- pointer ----------
+  const mine=()=>mode==='texture'||mode==='paths'||(mode==='place'&&SC.on&&typeof placeType==='string'&&placeType!=='tunnel'&&!placeType.startsWith('prop:'));
+  let rq=0; const redraw=()=>{ if(rq) return; rq=requestAnimationFrame(()=>{ rq=0; if(!Hs) return; setViewT(vctx); compose(vctx,true); drawUI(); }); };
+  function liveTex(){ const g=X(LIVE); g.clearRect(0,0,R,R); const c=colour(live,LMK,live.cl); if(c){ g.globalAlpha=live.op/100; g.drawImage(c,0,0); g.globalAlpha=1; } }
+  function scatterAt(p){ const r=brush, sp=SC.sp, tries=Math.max(3,Math.round(r*r/(sp*sp)*1.3));
+    for(let k=0;k<tries;k++){ const a=Math.random()*Math.PI*2, d=Math.sqrt(Math.random())*r, x=p.x+Math.cos(a)*d, y=p.y+Math.sin(a)*d;
+      if(x<2||y<2||x>R-2||y>R-2) continue; if(SC.ground&&finalMask&&finalMask[(y|0)*R+(x|0)]!==1) continue;
+      let near=false; for(const ic of icons){ if(Math.abs(ic.x-x)<sp&&Math.abs(ic.y-y)<sp&&Math.hypot(ic.x-x,ic.y-y)<sp){ near=true; break; } } if(near) continue;
+      const ic={...newIcon({x,y}),src:'user'}; ic.sc=Math.round(clamp(1+(Math.random()*2-1)*SC.vary/100,.5,2.5)*100)/100;
+      if(SC.turn&&!LONG(ic.t)) ic.rot=Math.round(Math.random()*360); icons.push(ic); live.n++; } }
+  function sameKind(ic){ const n=newIcon({x:0,y:0}); return ic.src==='user'&&ic.t===n.t&&(n.t!=='stamp'||ic.k===n.k); }
+  function unscatterAt(p){ const r=brush, before=icons.length; icons=icons.filter(ic=>!(sameKind(ic)&&Math.hypot(ic.x-p.x,ic.y-p.y)<=r)); live.n+=before-icons.length; }
+  uiCv.addEventListener('contextmenu',e=>{ if(mine()){ e.preventDefault(); e.stopImmediatePropagation(); } },true);
+  uiCv.addEventListener('pointerdown',e=>{ if(!mine()||(e.button!==0&&e.button!==2)) return;
+    e.preventDefault(); e.stopImmediatePropagation(); grabFocus(); if(!map||!Hs) return toast('Load or make a map first');
+    const p=pt(e), q=[Math.round(p.x*10)/10,Math.round(p.y*10)/10];
+    if(mode==='texture'){ if(e.button===0&&!TOOL.tex) return toast('Pick a texture first');
+      uiCv.setPointerCapture(e.pointerId); pushUndo(); const er=e.button===2;
+      live={y:'tex',k:er?'':TOOL.tex,r:brush,op:er?100:TOOL.op,soft:TOOL.soft,sc:TOOL.sc,cl:TOOL.clip?1:0,hl:TOOL.hills?1:0,er:er?1:0,p:[q]};
+      const m=X(LMK); m.clearRect(0,0,R,R); dabLine(m,q,q,live.r,live.soft);
+      if(er){ const tm=X(MK); tm.clearRect(0,0,R,R); dabLine(tm,q,q,live.r,live.soft); eraseInto(CA,MK,1); eraseInto(CB,MK,1); clipDirty=true; } else liveTex(); redraw(); return; }
+    if(mode==='paths'){ if(e.button===2){ const i=pathAt(p); if(i<0) return; pushUndo(); DECO.splice(i,1); dirty=true; render(); toast('Path deleted (Ctrl+Z to undo)'); return; }
+      uiCv.setPointerCapture(e.pointerId); live={y:'line',st:PATH.st,w:PATH.w[PATH.st],p:[q]}; X(LIVE).clearRect(0,0,R,R); drawPath(live,LIVE); redraw(); return; }
+    uiCv.setPointerCapture(e.pointerId); pushUndo(); live={y:'scatter',er:e.button===2,n:0,last:p}; live.er?unscatterAt(p):scatterAt(p); render(); },true);
+  uiCv.addEventListener('pointermove',e=>{ if(!live) return; const p=pt(e);
+    if(live.y==='scatter'){ if(Math.hypot(p.x-live.last.x,p.y-live.last.y)<Math.max(3,brush*.4)) return; live.last=p; live.er?unscatterAt(p):scatterAt(p); render(); return; }
+    const l=live.p[live.p.length-1], q=[Math.round(p.x*10)/10,Math.round(p.y*10)/10]; if(Math.hypot(q[0]-l[0],q[1]-l[1])<(live.y==='line'?2:1)) return;
+    live.p.push(q); if(live.p.length>6000) return;
+    if(live.y==='tex'){ dabLine(X(LMK),l,q,live.r,live.soft);
+      if(live.er){ const tm=X(MK); tm.clearRect(0,0,R,R); dabLine(tm,l,q,live.r,live.soft); eraseInto(CA,MK,1); eraseInto(CB,MK,1); clipDirty=true; } else liveTex(); }
+    else { X(LIVE).clearRect(0,0,R,R); drawPath(live,LIVE); }
+    redraw(); },true);
+  const finish=()=>{ if(!live) return; const it=live; live=null; X(LIVE).clearRect(0,0,R,R);
+    if(it.y==='scatter'){ if(!it.n) undoStack.pop(); else toast(it.er?`Removed ${it.n} (Ctrl+Z to undo)`:`Scattered ${it.n} (Ctrl+Z to undo)`); render(); return; }
+    if(it.y==='line'){ let L=0; for(let k=1;k<it.p.length;k++) L+=Math.hypot(it.p[k][0]-it.p[k-1][0],it.p[k][1]-it.p[k-1][1]); if(L<4){ render(); return; }
+      pushUndo(); it.p=tunSimplify(it.p,.6); DECO.push(it); drawPath(it,CC); }
+    else { DECO.push(it); if(!it.er){ const c=colour(it,LMK,false); if(c){ const g=X(it.cl?CA:CB); g.save(); g.globalAlpha=it.op/100; g.drawImage(c,0,0); g.restore(); clipDirty=true; } else dirty=true; } }
+    autoDirty=true; render(); };
+  uiCv.addEventListener('pointerup',finish,true); uiCv.addEventListener('pointercancel',finish,true);
+  window.addEventListener('keydown',e=>{ if(mode!=='paths'||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||'')) return;
+    if(e.code==='BracketLeft'||e.code==='BracketRight'){ e.preventDefault(); e.stopImmediatePropagation(); PATH.w[PATH.st]=clamp(PATH.w[PATH.st]+(e.code==='BracketLeft'?-2:2),2,40); showW(); drawUI(); } },true);
+
+  // the brush outline under the mouse
+  const _dui=drawUI; drawUI=function(){ _dui(); if(!hover) return; let r=0, col='#fff';
+    if(mode==='texture'){ r=brush; col='#ffd86a'; if(document.activeElement!==$i('dcSz')) showSz(); }
+    else if(mode==='paths') r=Math.max(2,(PATH.w[PATH.st]||8)/2), col='#9fd4ff';
+    else if(mine()){ r=brush; col='#9cff7a'; }
+    if(!r) return; uctx.save(); uctx.beginPath(); uctx.arc(hover.x,hover.y,r,0,7); uctx.lineWidth=2.5/ZOOM; uctx.strokeStyle='rgba(0,0,0,.7)'; uctx.stroke(); uctx.lineWidth=1.2/ZOOM; uctx.strokeStyle=col; uctx.stroke(); uctx.restore(); };
+})();
+
+</script>
+<script>
 // ---- Editor layout: Map / Minimap tabs, and the options panel's heading
 (function(){
   const $i=id=>document.getElementById(id);
@@ -7411,7 +7643,9 @@ $('#nmGen').onclick=()=>{ $('#newModal').classList.remove('open'); newMap('gen')
     paint:'Paint walkable ground onto the map.',
     erase:'Paint walls and out-of-bounds background.',
     tunnel:'Drag across a wall to draw a tunnel under it. Pick a tunnel with Move to change its size.',
-    place:''
+    place:'',
+    texture:"Paint the game's own ground textures onto the minimap. Right-drag rubs paint out.",
+    paths:'Draw roads, rivers and footpaths. They smooth themselves out as you let go.'
   };
   // New map / random / Upload go in the top bar, beside the tabs
   { const sb=document.querySelector('.rightcol .startbtns'), ul=$i('upList'), tabs=document.querySelector('header .edtabs');
@@ -7419,6 +7653,7 @@ $('#nmGen').onclick=()=>{ $('#newModal').classList.remove('open'); newMap('gen')
     if(sb&&hdr){ const bar=document.createElement('div'); bar.className='subbar'; bar.setAttribute('role','toolbar'); bar.setAttribute('aria-label','Map');
       const w=document.createElement('div'); w.className='hdr-start'; w.appendChild(sb); if(ul) w.appendChild(ul); bar.appendChild(w);
       if(ur){ const sp=document.createElement('span'); sp.className='hdr-sep'; bar.appendChild(sp); bar.appendChild(ur); }
+      const vw=document.querySelector('header .hdr-view'); if(vw){ const sp=document.createElement('span'); sp.className='hdr-sep'; bar.appendChild(sp); bar.appendChild(vw); }
       hdr.after(bar); } }
   // ---- move the style sections into the left panel, each opened by a tool-strip button
   const rc=document.querySelector('.rightcol>.card'), optcol=document.querySelector('.optcol'), tools=$i('tools');
