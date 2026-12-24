@@ -470,6 +470,18 @@ body.panel-open .railcol #tools .tool.on:not(.panelbtn){background:transparent;c
 .optview>*{flex-shrink:0}
 #optIcons>details>summary{display:none}
 #optIcons>details>.ctl.two:first-of-type,#optIcons>details>.ctl.two:first-of-type+p.hint{display:none}
+/* New map / random / Upload live in the top bar; the upload list drops down under them */
+.hdr-start{position:relative;display:flex;align-items:center;flex:none}
+header .startbtns{display:flex;gap:6px;margin:0;flex:none}
+header .startbtns .btn{flex:none!important;padding:7px 12px!important;font-size:13px!important;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+header .startbtns #quickGenBtn{width:38px;justify-content:center;padding:6px 0!important;font-size:16px!important}
+header .startbtns [data-help],header .startbtns .info{display:none}
+header #upList{position:absolute;left:0;top:calc(100% + 8px);width:340px;margin:0;z-index:66;background:var(--panel);border:1px solid var(--accent);box-shadow:0 12px 30px rgba(0,0,0,.5);white-space:normal}
+body.ph-open .hdr-start{display:none}
+@media (max-width:1540px){#socBtn,#projBtn,#setBtn{font-size:0;gap:0;padding:7px 9px}#projBtn .chev{display:none}}
+.titlebox{flex:none}
+@media (max-width:1760px){header h1{font-size:13px;letter-spacing:.04em}}
+@media (max-width:1460px){.titlebox{display:none}}
 
 </style>
 </head>
@@ -7395,6 +7407,9 @@ $('#nmGen').onclick=()=>{ $('#newModal').classList.remove('open'); newMap('gen')
     tunnel:'Drag across a wall to draw a tunnel under it. Pick a tunnel with Move to change its size.',
     place:''
   };
+  // New map / random / Upload go in the top bar, beside the tabs
+  { const sb=document.querySelector('.rightcol .startbtns'), ul=$i('upList'), tabs=document.querySelector('header .edtabs');
+    if(sb&&tabs){ const w=document.createElement('div'); w.className='hdr-start'; w.appendChild(sb); if(ul) w.appendChild(ul); tabs.after(w); } }
   // ---- move the style sections into the left panel, each opened by a tool-strip button
   const rc=document.querySelector('.rightcol>.card'), optcol=document.querySelector('.optcol'), tools=$i('tools');
   const views={}; let toolView=null, iconsBox=null, panel=null;
